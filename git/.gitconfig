@@ -3,3 +3,5 @@
   email = un-defined@noreply.codeberg.org
 [init]
 	defaultBranch = main
+[core]
+	excludesFile = ~/.gitignore
