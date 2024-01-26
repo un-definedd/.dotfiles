@@ -43,3 +43,5 @@
 	email = "un-defined@noreply.codeberg.org"
 	name = "Keshav"
 	signingKey = "~/.ssh/git_signing.pub"
+[safe]
+	directory = *
