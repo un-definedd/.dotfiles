@@ -11,6 +11,10 @@ source $HOME/.config/fish/exports.fish
 if status is-interactive
     set -g fish_greeting # Disable greeting
 
+    if command -q starfish
+        starship init fish | source
+    end
+
     # Adding stuff to PATH
     if not type -q nixos-version
         set -gx PATH $XDG_DATA_HOME/fnm $PATH
@@ -40,6 +44,11 @@ if status is-interactive
     set -gx PATH $ANDROID_HOME/tools $PATH
     set -gx PATH $ANDROID_HOME/platform-tools $PATH
     set -gx PATH $XDG_CACHE_HOME/.bun/bin $PATH
+    set -gx PATH $HOME/programs/nvim/bin $PATH
+
+    if command -q pyenv
+        pyenv init - fish | source
+    end
 
     set -g windows_user skesh
 

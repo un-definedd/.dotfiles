@@ -19,10 +19,16 @@ alias sz="du -hsx * | sort -rh | head -10"
 
 alias lg='lazygit'
 
-alias cd='z'
-alias rm='trash'
-alias trs='trash-restore'
-alias tl='trash-list'
+if command -q zoxide
+    alias cd='z'
+end
+
+if command -q trash-list
+    alias rm='trash'
+    alias trs='trash-restore'
+    alias tl='trash-list'
+end
+
 alias mv="mv -iv"
 alias cp='cp -iv'
 alias ..='cd ..'
@@ -33,15 +39,20 @@ alias g='git'
 alias gs='git status'
 alias gc='git commit -m'
 alias gl='g lg'
-alias nup='pushd ~/.config/nix ; sudo nixos-rebuild switch --flake .#laptop ; popd'
-alias nfu='pushd ~/.config/nix ; nix flake update ; popd'
-alias ncl='sudo nix-collect-garbage -d'
+
+if command -q nixos-version
+    alias nup='pushd ~/.config/nix ; sudo nixos-rebuild switch --flake .#laptop ; popd'
+    alias nfu='pushd ~/.config/nix ; nix flake update ; popd'
+    alias ncl='sudo nix-collect-garbage -d'
+end
 alias yl='yt-dlp'
 
 # ----------------NODE-------------------
-alias ns='npm start'
-alias nrd='npm run dev'
-alias nr='npm run'
+if command -q npm
+    alias ns='npm start'
+    alias nrd='npm run dev'
+    alias nr='npm run'
+end
 
 # use batman if available
 if command -q batman
