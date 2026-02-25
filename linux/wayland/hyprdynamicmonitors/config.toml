@@ -33,7 +33,7 @@ power_state = "BAT"
 lid_state = "Closed"
 
 [[profiles.monitor-only-bat.conditions.required_monitors]]
-name = "DP-1"
+name = "DP-4"
 description = "Lenovo Group Limited R27q-30 U533MLPB"
 monitor_tag = "monitor1"
 
@@ -47,7 +47,7 @@ power_state = "AC"
 lid_state = "Closed"
 
 [[profiles.laptop-only-ac.conditions.required_monitors]]
-name = "DP-1"
+name = "DP-4"
 description = "Lenovo Group Limited R27q-30 U533MLPB"
 monitor_tag = "monitor1"
 

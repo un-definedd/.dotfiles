@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-EXTERNAL="DP-1"
+EXTERNAL="DP-4"
 power_state=ac
 
 if cat /sys/class/power_supply/AC*/online 2>/dev/null | grep -q 0; then
