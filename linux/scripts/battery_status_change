@@ -4,7 +4,7 @@ $HOME/.config/hypr/scripts/generate_monitor_config.sh
 
 case $1 in
 ac)
-	swww-daemon
+	awww-daemon
 	kdeconnectd
 	systemctl --user start syncthing.service
 	tailscale up
@@ -22,7 +22,7 @@ bat)
 	pkill syncthing
 	tailscale down
 	pkill kdeconnect
-	pkill swww
+	pkill awww
 	notify-send "Switched to Battery mode" --urgency=0
 	;;
 esac

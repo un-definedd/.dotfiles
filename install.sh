@@ -54,7 +54,7 @@ sudo systemctl enable --now bluetooth.service
 
 sudo systemctl enable --now cups.service
 
-paru -S hyprpicker hypridle rofi-wayland swappy swww wev wayland-protocols wl-clipboard wlr-randr cliphist libsecret hyprlock wlogout grim slurp nwg-displays waybar hyprpolkitagent gnome-keyring sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg vicinae-git
+paru -S hyprpicker hypridle rofi-wayland swappy awww-git wev wayland-protocols wl-clipboard wlr-randr cliphist libsecret hyprlock wlogout grim slurp nwg-displays waybar hyprpolkitagent gnome-keyring sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg vicinae-git
 
 ## HYPRLAND MODS
 paru -S hyprdynamicmonitors-bin

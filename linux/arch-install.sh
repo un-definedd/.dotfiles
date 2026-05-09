@@ -110,7 +110,7 @@ install_hyprland_desktop() {
         hyprpicker hypridle hyprlock wlogout
 
         # Wayland utilities
-        rofi-wayland swappy swww wev
+        rofi-wayland swappy awww-git wev
         wayland-protocols wl-clipboard wlr-randr
         cliphist grim slurp nwg-displays nwg-look waybar
         hyprpolkitagent swaync

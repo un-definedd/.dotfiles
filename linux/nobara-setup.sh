@@ -51,7 +51,7 @@ sudo dnf insall -y \
   hyprlock \
   hyprpolkitagent \
   swaync \
-  swww \
+  awww-git \
   xdg-desktop-portal-hyprland \
   waybar \
   wlogout \
