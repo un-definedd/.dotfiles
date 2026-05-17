@@ -26,3 +26,4 @@ linux:
     code/settings.json: ~/.config/Code/User/settings.json
     code/keybindings.json: ~/.config/Code/User/keybindings.json
     idea/.ideavimrc: ~/.ideavimrc
+    wallust: ~/.config/wallust

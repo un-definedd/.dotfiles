@@ -15,15 +15,15 @@ fi
 
 cp -f "$wall" /var/tmp/wallpaper
 
+wallust run "$wall" -qs
+
 if [[ $XDG_SESSION_TYPE == "x11" ]]; then
 	feh --bg-fill "$wall"
 else
 	awww img "$wall" --transition-type=fade --transition-fps=144 --transition-duration=2
 fi
 
-wal -qetsni "$wall" &> /dev/null
-
-cp -f "$HOME/.cache/wal/colors-cava.conf" "$HOME/.config/cava/config" && pkill -USR2 cava
+pkill -USR2 cava
 
 if [[ $XDG_SESSION_TYPE == "x11" ]]; then
 	betterlockscreen -u "$wall"

@@ -404,6 +404,7 @@ setup_development_runtimes() {
     if command -v cargo-binstall &> /dev/null; then
         log_info "Installing Rust tools..."
         cargo-binstall rotz -y || log_warning "Failed to install rotz"
+        cargo-binstall wallust -y || log_warning "Failed to install wallust"
     fi
 
     log_success "Development runtimes setup completed"

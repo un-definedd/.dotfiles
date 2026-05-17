@@ -1,5 +1,5 @@
 require("conf/env")
-dofile(os.getenv("HOME") .. "/.cache/wal/colors-hyprland.lua")
+require("conf/colors")
 require("conf/input")
 require("conf/general")
 require("conf/misc")
