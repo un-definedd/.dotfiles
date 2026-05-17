@@ -1,5 +1,5 @@
 [general]
-destination = "$HOME/.config/hypr/conf/monitor.conf"
+destination = "$HOME/.config/hypr/conf/monitor.lua"
 
 [power_events]
 
@@ -11,7 +11,7 @@ object_path = "/org/freedesktop/UPower/devices/line_power_AC0"
 
 ## LAPTOP-ONLY-BAT
 [profiles.laptop-only-bat]
-config_file = "hyprconfigs/laptop-only-bat.conf"
+config_file = "hyprconfigs/laptop-only-bat.lua"
 config_file_type = "static"
 
 [profiles.laptop-only-bat.conditions]
@@ -22,7 +22,7 @@ name = "eDP-1"
 
 ## LAPTOP-ONLY-AC
 [profiles.laptop-only-ac]
-config_file = "hyprconfigs/laptop-only-ac.conf"
+config_file = "hyprconfigs/laptop-only-ac.lua"
 config_file_type = "static"
 
 [profiles.laptop-only-ac.conditions]
@@ -33,7 +33,7 @@ name = "eDP-1"
 
 ## MONITOR-ONLY-BAT
 [profiles.monitor-only-bat]
-config_file = "hyprconfigs/monitor-only-bat.conf"
+config_file = "hyprconfigs/monitor-only-bat.lua"
 config_file_type = "static"
 
 [profiles.monitor-only-bat.conditions]
@@ -44,7 +44,7 @@ name = "DP-5"
 
 ## MONITOR-ONLY-AC
 [profiles.monitor-only-ac]
-config_file = "hyprconfigs/monitor-only-ac.conf"
+config_file = "hyprconfigs/monitor-only-ac.lua"
 config_file_type = "static"
 
 [profiles.monitor-only-ac.conditions]
@@ -54,5 +54,5 @@ power_state = "AC"
 name = "DP-5"
 
 [fallback_profile]
-config_file = "hyprconfigs/fallback.conf"
+config_file = "hyprconfigs/fallback.lua"
 config_file_type = "static"

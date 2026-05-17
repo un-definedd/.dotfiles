@@ -1,0 +1,13 @@
+hl.config({
+	decoration = {
+		rounding = 10,
+		rounding_power = 10,
+		blur = {
+			enabled = 1,
+			size = 2,
+			passes = 3,
+			new_optimizations = 1,
+			xray = 1,
+		},
+	},
+})

@@ -1,0 +1,1 @@
+/home/keshav/.config/hyprdynamicmonitors/hyprconfigs/monitor-only-ac.lua
