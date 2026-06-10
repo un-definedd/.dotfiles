@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-EXTERNAL="DP-4"
+EXTERNAL="DP-5"
 INTERNAL="eDP-1"
 MONCONFIG="$HOME/.config/hypr/conf/monitors.conf"
 ALL_MONITORS=$(hyprctl monitors all -j)
