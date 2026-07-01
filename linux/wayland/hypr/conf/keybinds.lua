@@ -107,10 +107,9 @@ hl.bind("CTRL + ALT + l", hl.dsp.window.resize({ x = 20, y = 0, relative = true 
 hl.bind("CTRL + ALT + h", hl.dsp.window.resize({ x = -20, y = 0, relative = true }), { repeating = true })
 
 -- Switch workspaces with mainMod + [0-9]
-for i = 1, 10 do
-	local key = i % 10 -- 10 maps to key 0
-	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+for i = 1, 9 do
+	hl.bind(mainMod .. " + " .. i, hl.dsp.focus({ workspace = i }))
+	hl.bind(mainMod .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Use arrow keys

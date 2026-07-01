@@ -4,19 +4,36 @@
 
 (defsrc
   caps
-              h   j    k    l   [   ]   ;   '
+              h    j    k    l    [    ]    ;    '
+  lmet lsft 0
 )
 
 (deflayer default
   @cap
-              _   _    _    _   _   _   _   _
+              _    _    _    _    _    _    _    _
+  @super _    _
 )
 
 (deflayer arrows
   _
-              left down up rght  home end del bspc
+              left down up   rght home end  del  bspc
+  _    _    _
+)
+
+(deflayer super-nav
+  _
+              _    _    _    _    _    _    _    _
+  _    @shift    /
+)
+
+(deflayer super-shift-nav
+  _
+              _    _    _    _    _    _    _    _
+  _    _    S-/
 )
 
 (defalias
   cap (tap-hold-press 200 200 esc (layer-toggle arrows))
+  super (multi lmet (layer-while-held super-nav))
+  shift (multi lsft (layer-while-held super-shift-nav))
 )
