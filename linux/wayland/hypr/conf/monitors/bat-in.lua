@@ -6,6 +6,6 @@ hl.monitor({
 })
 
 hl.monitor({
-	output = "DP-4",
+	output = "DP-5",
 	disabled = true,
 })
