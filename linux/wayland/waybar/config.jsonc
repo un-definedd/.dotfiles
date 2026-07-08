@@ -9,7 +9,7 @@
     "$HOME/.config/waybar/modules.jsonc"
   ],
   "modules-left": [
-    "hyprland/workspaces",
+    "ext/workspaces",
     "cpu",
     "memory",
     "disk",

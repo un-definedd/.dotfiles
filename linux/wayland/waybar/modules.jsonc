@@ -64,7 +64,7 @@
       "on-click-right": "mode",
     },
   },
-  "hyprland/workspaces": {
+  "ext/workspaces": {
     "all-outputs": false,
     "active-only": false,
     "on-click": "activate",
