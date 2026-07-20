@@ -73,33 +73,10 @@ hl.window_rule({
 	float = true,
 })
 
--- File managers
-hl.window_rule({
-	match = {
-		class = "org.gnome.Nautilus",
-	},
-	float = true,
-})
-
-hl.window_rule({
-	match = {
-		class = "org.kde.dolphin",
-	},
-	float = true,
-})
-
-hl.window_rule({
-	match = {
-		class = "thunar",
-	},
-	float = true,
-})
-
 hl.window_rule({
 	match = {
 		class = "^(io.bassi.Amberol)$",
 	},
-	float = true,
 	opacity = 0.95,
 })
 
