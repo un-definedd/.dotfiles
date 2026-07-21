@@ -1,18 +1,26 @@
 #!/usr/bin/env bash
 
-EXTERNAL="DP-5"
+EXTERNAL_DESC="Lenovo Group Limited R27q-30 U533MLPB"
 power_state=ac
 
 if cat /sys/class/power_supply/AC*/online 2>/dev/null | grep -q 0; then
   power_state=bat
 fi
 
-EXTERNAL_CONNECTED=$(hyprctl monitors all -j | jq -r ".[] | select(.name==\"$EXTERNAL\" and .disabled==false) | .name")
+lid_state=open
+if cat /proc/acpi/button/lid/*/state 2>/dev/null | grep -q closed; then
+  lid_state=closed
+fi
+
+EXTERNAL_CONNECTED=$(hyprctl monitors all -j | jq -r --arg desc "$EXTERNAL_DESC" '.[] | select(.description==$desc and .disabled==false) | .name')
 
 echo "$power_state"
+echo "$lid_state"
 echo "$EXTERNAL_CONNECTED"
 
-if [ -n "$EXTERNAL_CONNECTED" ]; then
+if [ -n "$EXTERNAL_CONNECTED" ] && [ "$lid_state" = "open" ]; then
+  "$HOME/.config/hypr/scripts/symlink_monitor_config.sh" "${power_state}-dual"
+elif [ -n "$EXTERNAL_CONNECTED" ]; then
   "$HOME/.config/hypr/scripts/symlink_monitor_config.sh" "${power_state}-dp"
 else
   "$HOME/.config/hypr/scripts/symlink_monitor_config.sh" "${power_state}-in"

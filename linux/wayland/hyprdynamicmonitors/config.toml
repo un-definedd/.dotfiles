@@ -18,7 +18,7 @@ config_file_type = "static"
 power_state = "BAT"
 
 [[profiles.laptop-only-bat.conditions.required_monitors]]
-name = "eDP-1"
+description = "Chimei Innolux Corporation 0x1521"
 
 ## LAPTOP-ONLY-AC
 [profiles.laptop-only-ac]
@@ -29,7 +29,7 @@ config_file_type = "static"
 power_state = "AC"
 
 [[profiles.laptop-only-ac.conditions.required_monitors]]
-name = "eDP-1"
+description = "Chimei Innolux Corporation 0x1521"
 
 ## MONITOR-ONLY-BAT
 [profiles.monitor-only-bat]
@@ -40,7 +40,7 @@ config_file_type = "static"
 power_state = "BAT"
 
 [[profiles.monitor-only-bat.conditions.required_monitors]]
-name = "DP-5"
+description = "Lenovo Group Limited R27q-30 U533MLPB"
 
 ## MONITOR-ONLY-AC
 [profiles.monitor-only-ac]
@@ -51,7 +51,37 @@ config_file_type = "static"
 power_state = "AC"
 
 [[profiles.monitor-only-ac.conditions.required_monitors]]
-name = "DP-5"
+description = "Lenovo Group Limited R27q-30 U533MLPB"
+
+## DUAL-BAT (laptop + external, lid open)
+[profiles.dual-bat]
+config_file = "hyprconfigs/dual-bat.lua"
+config_file_type = "static"
+
+[profiles.dual-bat.conditions]
+power_state = "BAT"
+lid_state = "Opened"
+
+[[profiles.dual-bat.conditions.required_monitors]]
+description = "Chimei Innolux Corporation 0x1521"
+
+[[profiles.dual-bat.conditions.required_monitors]]
+description = "Lenovo Group Limited R27q-30 U533MLPB"
+
+## DUAL-AC (laptop + external, lid open)
+[profiles.dual-ac]
+config_file = "hyprconfigs/dual-ac.lua"
+config_file_type = "static"
+
+[profiles.dual-ac.conditions]
+power_state = "AC"
+lid_state = "Opened"
+
+[[profiles.dual-ac.conditions.required_monitors]]
+description = "Chimei Innolux Corporation 0x1521"
+
+[[profiles.dual-ac.conditions.required_monitors]]
+description = "Lenovo Group Limited R27q-30 U533MLPB"
 
 [fallback_profile]
 config_file = "hyprconfigs/fallback.lua"
