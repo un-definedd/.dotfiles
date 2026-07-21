@@ -11,3 +11,13 @@ hl.monitor({
 	position = "1920x-180",
 	scale = "1",
 })
+
+-- Pin workspace 9 to the laptop screen; workspaces 1-8 to the external monitor
+hl.workspace_rule({ workspace = "9", monitor = "desc:Chimei Innolux Corporation 0x1521", default = true })
+for i = 1, 8 do
+	hl.workspace_rule({
+		workspace = tostring(i),
+		monitor = "desc:Lenovo Group Limited R27q-30 U533MLPB",
+		default = (i == 1),
+	})
+end
