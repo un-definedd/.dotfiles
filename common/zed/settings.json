@@ -1,4 +1,23 @@
 {
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Zed (Default)",
+    "dark": "Zed (Default)"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
   "vim_mode": true,
   "vim": {
     "highlight_on_yank_duration": 1,
@@ -106,9 +125,6 @@
       "show": "never"
     }
   },
-  "features": {
-    "edit_prediction_provider": "supermaven"
-  },
   "lsp": {
     "jdtls": {
       "settings": {
@@ -119,7 +135,6 @@
   },
   "selection_highlight": false,
   "experimental.theme_overrides": {
-    "editor.document_highlight.bracket_background": "#ffffff00",
-    // "editor..": "#ffffff00"
+    "editor.document_highlight.bracket_background": "#ffffff00"
   }
 }
