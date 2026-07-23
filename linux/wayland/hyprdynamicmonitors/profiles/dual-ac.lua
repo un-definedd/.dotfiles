@@ -12,8 +12,8 @@ hl.monitor({
 	scale = "1",
 })
 
--- Pin workspace 10 to the laptop screen; workspaces 1-8 to the external monitor
-hl.workspace_rule({ workspace = "9", monitor = "desc:Chimei Innolux Corporation 0x1521", default = true })
+-- Pin workspace 10 to the laptop screen; workspaces 1-9 to the external monitor
+hl.workspace_rule({ workspace = "10", monitor = "desc:Chimei Innolux Corporation 0x1521", default = true })
 for i = 1, 9 do
 	hl.workspace_rule({
 		workspace = tostring(i),

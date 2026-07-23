@@ -19,11 +19,11 @@ echo "$lid_state"
 echo "$EXTERNAL_CONNECTED"
 
 if [ -n "$EXTERNAL_CONNECTED" ] && [ "$lid_state" = "open" ]; then
-  "$HOME/.config/hypr/scripts/symlink_monitor_config.sh" "${power_state}-dual"
+  "$HOME/.config/hypr/scripts/symlink_monitor_config.sh" "dual-${power_state}"
 elif [ -n "$EXTERNAL_CONNECTED" ]; then
-  "$HOME/.config/hypr/scripts/symlink_monitor_config.sh" "${power_state}-dp"
+  "$HOME/.config/hypr/scripts/symlink_monitor_config.sh" "monitor-only-${power_state}"
 else
-  "$HOME/.config/hypr/scripts/symlink_monitor_config.sh" "${power_state}-in"
+  "$HOME/.config/hypr/scripts/symlink_monitor_config.sh" "laptop-only-${power_state}"
 fi
 
 hyprctl reload
