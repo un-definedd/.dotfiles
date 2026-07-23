@@ -3,7 +3,7 @@ hl.window_rule({
 	match = {
 		class = "org.pulseaudio.pavucontrol",
 	},
-	workspace = "9",
+	workspace = "10",
 })
 
 hl.window_rule({
@@ -24,7 +24,7 @@ hl.window_rule({
 	match = {
 		class = "blueman-manager",
 	},
-	workspace = "9",
+	workspace = "10",
 })
 
 -- Apps that need to float
