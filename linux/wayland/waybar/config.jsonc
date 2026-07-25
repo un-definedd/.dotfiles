@@ -10,23 +10,28 @@
   ],
   "modules-left": [
     "ext/workspaces",
+    "custom/separator",
     "cpu",
     "memory",
     "disk",
+    "custom/separator",
     "custom/lock_screen",
     "custom/power_btn"
   ],
   "modules-center": [
-    // "custom/playerlabel",
-    // "custom/playpause",
-    "clock"
+    "custom/playerlabel",
+    "custom/playpause"
   ],
   "modules-right": [
-    "custom/wallpaper",
-    "pulseaudio#microphone",
+    "clock",
+    "custom/separator",
     "backlight",
+    "custom/separator",
+    "pulseaudio#microphone",
     "pulseaudio",
+    "custom/separator",
     "battery",
+    "custom/separator",
     "tray"
   ]
 }

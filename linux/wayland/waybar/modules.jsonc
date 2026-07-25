@@ -115,9 +115,9 @@
       "warning": 30,
       "critical": 20
     },
-    "format": "{icon} {capacity}%",
-    "format-charging": " {capacity}%",
-    "format-plugged": " {capacity}%",
+    "format": "{icon} {capacity}% - {power} W",
+    "format-charging": " {capacity}% - {power} W",
+    "format-plugged": " {capacity}% - {power} W",
     "format-icons": [
       "󰂎",
       "󰁺",
@@ -206,6 +206,10 @@
   "custom/wallpaper": {
     "format": "󰸉",
     "on-click": "set_wall",
+    "tooltip": false
+  },
+  "custom/separator": {
+    "format": "|",
     "tooltip": false
   }
 }

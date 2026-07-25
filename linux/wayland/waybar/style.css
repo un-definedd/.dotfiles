@@ -9,7 +9,7 @@
 
 window#waybar {
   background: @background;
-  color: @foreground;
+  color: @color15;
 }
 
 tooltip {
@@ -46,13 +46,17 @@ tooltip label {
 }
 
 #workspaces button {
-  color: @color15;
+  color: @color13;
 }
 
 #workspaces button.active {
-  color: @color11;
+  color: @color15;
 }
 
 #workspaces button:hover {
-  color: @color10;
+  color: @color6;
+}
+
+#custom-separator {
+  opacity: 0.2;
 }
