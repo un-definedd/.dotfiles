@@ -19,12 +19,11 @@
     "custom/power_btn"
   ],
   "modules-center": [
-    "custom/playerlabel",
-    "custom/playpause"
+    // "custom/playerlabel",
+    // "custom/playpause"
+    "clock"
   ],
   "modules-right": [
-    "clock",
-    "custom/separator",
     "backlight",
     "custom/separator",
     "pulseaudio#microphone",
