@@ -19,7 +19,7 @@ linux:
     kitty: ~/.config/kitty
     wezterm/.wezterm.lua: ~/.config/wezterm/wezterm.lua
     cava/config: ~/.config/cava/config
-    cava/update_colors: ~/.config/cava/update_colors
+    # cava/update_colors: ~/.config/cava/update_colors
     zed: ~/.config/zed
     nushell: ~/.config/nushell
     starship/starship.toml: ~/.config/starship.toml
