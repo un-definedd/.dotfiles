@@ -10,6 +10,7 @@ windows:
     code/settings.json: ~/AppData/Roaming/Code/User/settings.json
     code/keybindings.json: ~/AppData/Roaming/Code/User/keybindings.json
     alacritty/alacritty.toml: ~/AppData/Roaming/alacritty/alacritty.toml
+    alacritty/shell.windows.toml: ~/AppData/Roaming/alacritty/shell.toml
     idea/.ideavimrc: ~/.ideavimrc
 
 linux:
@@ -18,6 +19,8 @@ linux:
     lazygit: ~/.config/lazygit
     git/.gitconfig: ~/.gitconfig
     kitty: ~/.config/kitty
+    alacritty/alacritty.toml: ~/.config/alacritty/alacritty.toml
+    alacritty/shell.linux.toml: ~/.config/alacritty/shell.toml
     wezterm/.wezterm.lua: ~/.config/wezterm/wezterm.lua
     cava/config: ~/.config/cava/config
     # cava/update_colors: ~/.config/cava/update_colors
