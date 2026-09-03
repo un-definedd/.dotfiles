@@ -12,3 +12,4 @@ windows:
     AutoHotkey/shortcuts.ahk: ~/Documents/AutoHotkey/shortcuts.ahk
     powershell/Profile.ps1:
       - ~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1
+    AutoHotkey/komorebi.ahk: ~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup

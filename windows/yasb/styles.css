@@ -1,88 +1,255 @@
+/* ===================== */
+/* === COLOR VARIABLES === */
+/* ===================== */
 :root {
-  /* colors from the gruvbox material mix medium/soft palette */
-  --yellow: #e9b143;
-  --red: #f2594b;
-  --bg0: #32302f;
-  --bg1: #32302f;
-  --bg2: #3c3836;
-  --bg3: #45403d;
-  --bg4: #504945;
-  --bg5: #665c54;
-  --bg_dim: #282828;
-  --grey0: #7c6f64;
-  --grey1: #928374;
-  --grey2: #a89984;
-  --fg0: #e2cca9;
+  /* Catppuccin Mocha color palette */
+  --rosewater: #f5e0dc;
+  --flamingo: #f2cdcd;
+  --pink: #f5c2e7;
+  --mauve: #cba6f7;
+  --red: #f38ba8;
+  --maroon: #eba0ac;
+  --peach: #fab387;
+  --yellow: #f9e2af;
+  --green: #a6e3a1;
+  --teal: #94e2d5;
+  --sky: #89dceb;
+  --sapphire: #74c7ec;
+  --blue: #89b4fa;
+  --lavender: #b4befe;
 
-  --accent: #e9b143;
-  --background: rgba(69, 64, 61, 0.85); /*bg3*/
-  --background-widget: rgba(50, 48, 45, 0.6); /*bg0*/
-  --text: #e2cca9;
+  /* Text colors */
+  --text: #cdd6f4;
+  --subtext1: #bac2de;
+  --subtext0: #a6adc8;
+
+  /* Overlay colors */
+  --overlay2: #9399b2;
+  --overlay1: #7f849c;
+  --overlay0: #6c7086;
+
+  /* Surface colors */
+  --surface2: #585b70;
+  --surface1: #45475a;
+  --surface0: #282936;
+
+  /* Base colors */
+  --base: #1e1e2e;
+  --mantle: rgba(24, 24, 37, 0.5);
+  --crust: rgba(17, 17, 27, 0.75);
 }
 
-/* GLOBAL */
+/* ================= */
+/* === BASE STYLES === */
+/* ================= */
 * {
   font-size: 12px;
-  color: var(--text);
-  font-weight: 900;
-  font-family: "JetBrainsMono NFP";
+  color: var(--subtext0);
+  font-weight: 700;
+  font-family: "JetBrainsMono NFP Thin";
   margin: 0;
   padding: 0;
 }
 
+/* ================= */
+/* === BAR LAYOUT === */
+/* ================= */
 .yasb-bar {
-  padding: 0 2px;
-  background-color: var(--background);
-  border-radius: 6px;
-}
-
-.icon {
-  color: var(--accent);
-  font-size: 14px;
-  margin: 0 5px;
-}
-
-.label {
-  padding: 0 6px 0 0;
-  margin: 0 3px 0 0;
-}
-
-.widget {
-  padding: 0 3px;
+  padding: 0;
   margin: 0;
+  background-color: var(--crust);
 }
 
-.widget-container {
-  background-color: var(--background-widget);
-  margin: 4px 0px;
-  border-radius: 6px;
+/* Common widget styles */
+.widget {
+  padding: 0 8px;
+  margin: 0 2px;
 }
 
 .widget .label {
-  padding: 2px 2px 1px 5px;
+  padding: 0px 2px;
 }
 
-/* CALENDAR */
+.widget .label.alt {
+  padding: 0px 2px;
+}
 
-.calendar {
-  background-color: var(--bg_dim);
+.icon {
+  margin: 0 4px 0 0;
+}
+
+/* ==================== */
+/* === POWER MENU === */
+/* ==================== */
+.power-menu-widget .label {
+  color: var(--red);
+  font-size: 13px;
+}
+
+.power-menu-popup {
+  background-color: transparent;
+}
+
+.power-menu-popup .button {
+  padding: 0;
+  width: 180px;
+  height: 230px;
+  border-radius: 8px;
+  background-color: var(--base);
+  border: 8px solid rgba(58, 59, 83, 0);
+  margin: 0px;
+}
+
+.power-menu-popup .button.hover {
+  background-color: var(--surface0);
+  border: 8px solid var(--surface0);
+}
+
+.power-menu-popup .button .label {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--lavender);
+}
+
+.power-menu-popup .button .icon {
+  font-size: 64px;
+  padding-top: 32px;
+  color: var(--lavender);
+}
+
+/* Cancel button specific styles */
+.power-menu-popup .button.cancel {
+  height: 32px;
+  border-radius: 4px;
+}
+
+.power-menu-popup .button.cancel .icon {
+  padding: 0;
+  margin: 0;
+}
+
+.power-menu-popup .button.cancel .label {
+  color: var(--red);
+  margin: 0;
+}
+
+/* ==================== */
+/* === VOLUME WIDGET === */
+/* ==================== */
+.volume-widget .icon {
+  color: var(--blue);
+}
+
+/* Audio dropdown menu */
+.audio-menu {
+  background-color: var(--mantle);
+}
+
+.audio-container .device {
+  font-size: 20px;
+  background-color: transparent;
+  border: none;
+  padding: 6px 8px 6px 4px;
+  margin: 2px 0;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.audio-container .device.selected {
+  background-color: rgba(255, 255, 255, 0.085);
+}
+
+.audio-container .device:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ================= */
+/* === DISK WIDGET === */
+/* ================= */
+.disk-widget .icon {
+  color: var(--teal);
+}
+
+/* Disk dropdown */
+.disk-group {
+  background-color: var(--mantle);
+}
+
+.disk-group-row {
+  min-width: 220px;
+  max-width: 220px;
+  max-height: 40px;
+  margin: 0;
+  padding: 0;
   border-radius: 6px;
-  border: 1px solid var(--grey1);
+  border: 1px solid transparent;
+}
+
+.disk-group-row:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.disk-group-label-bar {
+  max-height: 8px;
+  border: 0;
+  background-color: rgba(148, 226, 213, 0.3);
+  border-radius: 4px;
+}
+
+.disk-group-label-bar::chunk {
+  background-color: var(--teal);
+  border-radius: 4px;
+}
+
+.disk-group-label {
+  font-size: 13px;
+}
+
+.disk-group-label-size {
+  font-size: 12px;
+  color: rgba(205, 214, 244, 0.5);
+}
+
+/* ================= */
+/* === CLOCK WIDGET === */
+/* ================= */
+.clock-widget {
+  background-color: var(--crust);
+  margin: 4px 0;
+  border-radius: 12px;
+  border: 0;
+}
+
+.clock-widget .icon {
+  color: var(--sky);
+}
+
+.clock-widget .label {
+  font-weight: 700;
+  color: var(--subtext0);
+}
+
+/* Calendar dropdown */
+.calendar {
+  background-color: var(--mantle);
 }
 
 .calendar .calendar-table,
 .calendar .calendar-table::item {
-  background-color: var(--bg_dim);
-  color: var(--fg0);
-  font-family: "Segoe UI";
+  background-color: transparent;
+  color: rgba(162, 177, 196, 0.85);
   margin: 0;
   padding: 0;
+  border: none;
+  outline: none;
 }
 
 .calendar .calendar-table::item:selected {
-  color: rgb(255, 255, 255);
-  border-radius: 6;
-  border: 1px solid var(--accent);
+  color: var(--crust);
+  background-color: var(--lavender);
+  border-radius: 5px;
 }
 
 .calendar .day-label {
@@ -92,9 +259,8 @@
 .calendar .day-label,
 .calendar .month-label,
 .calendar .date-label {
-  font-family: "Segoe UI";
   font-size: 16px;
-  color: var(--fg0);
+  color: var(--lavender);
   font-weight: 700;
   min-width: 180px;
   max-width: 180px;
@@ -107,198 +273,178 @@
 .calendar .date-label {
   font-size: 88px;
   font-weight: 900;
-  color: var(--fg0);
+  color: rgb(255, 255, 255);
   margin-top: -20px;
 }
 
-.komorebi-workspaces .offline-status {
-  color: var(--text);
-  font-size: 12px;
-  padding: 0 0px;
-  font-weight: 600;
+/* ==================== */
+/* === WEATHER WIDGET === */
+/* ==================== */
+.weather-widget .icon {
+  color: var(--maroon);
+}
+
+.weather-card {
+  background-color: var(--mantle);
+}
+
+/* ====================== */
+/* === KOMOREBI WORKSPACE WIDGET === */
+/* ====================== */
+
+.komorebi-workspaces {
+  background-color: var(--crust);
+  margin: 4px 0;
+  border-radius: 12px;
+  border: 0;
 }
 
 .komorebi-workspaces .ws-btn {
-  border: none;
-  margin: 0 3px;
-  height: 10px;
-  width: 9px;
-  border-radius: 2px;
-  background-color: var(--bg4);
-  color: rgba(0, 0, 0, 0);
-}
-
-.komorebi-workspaces .ws-btn:hover {
-  color: rgba(0, 0, 0, 0);
-  background-color: var(--grey0);
-}
-
-.komorebi-workspaces .ws-btn.populated:hover {
-  color: rgba(0, 0, 0, 0);
-  background-color: var(--grey1);
-}
-
-.komorebi-workspaces .ws-btn.populated {
-  color: rgba(0, 0, 0, 0);
-  background-color: var(--grey1);
+  background-color: var(--surface0);
+  border-radius: 10px;
+  color: var(--overlay0);
+  padding: 0 5px;
+  margin: 0 4px;
+  cursor: pointer;
 }
 
 .komorebi-workspaces .ws-btn.active {
-  color: rgba(0, 0, 0, 0);
-  background-color: var(--accent);
-  height: 13px;
-}
-
-.komorebi-active-layout {
-  padding: 0 0px 0 0;
-}
-
-.komorebi-active-layout .label {
-  font-weight: 600;
-  padding: 2px 0 0 0;
-}
-
-/*POWER MENU WIDGET*/
-
-.power-menu-widget .label {
-  color: var(--accent);
-  font-size: 16px;
-}
-
-.power-menu-popup .button {
-  width: 160px;
-  height: 240px;
-  border-radius: 6px;
-  background-color: var(--bg3);
-  font-family: "Segoe UI";
-  color: white;
-  border: 4px solid rgba(255, 255, 255, 0);
-}
-
-.power-menu-popup .button.hover {
-  background-color: var(--bg1);
-  border: 4px solid var(--bg1);
-}
-
-.power-menu-popup .button .label {
-  padding: 0;
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--fg0);
-  font-family: "Segoe UI";
-  display: inline-block;
-  text-align: center;
-}
-
-.power-menu-popup .button .icon {
-  font-size: 64px;
-  padding-top: 54px;
-  color: var(--fg0);
-}
-
-.power-menu-popup .button.cancel {
-  height: 32px;
-}
-
-.power-menu-popup .button.cancel .label {
   color: var(--red);
+  border: 2px solid var(--overlay0);
+  border-radius: 10px;
+  font-weight: 900;
+}
+.komorebi-workspaces .ws-btn.ws-btn.active_empty {
+  color: var(--blue);
+  font-weight: 900;
+}
+.komorebi-workspaces .ws-btn.populated .label {
+  margin-right: 5px;
 }
 
-/* WEATHER */
-.weather-widget .icon {
-  font-size: 16px;
+/* ================= */
+/* === WIFI WIDGET === */
+/* ================= */
+.wifi-widget .icon {
+  color: var(--yellow);
 }
 
-/* Weather Card*/
-
-.weather-card-today {
-  border: 1px solid var(--grey1);
-  border-radius: 8px;
-  background-color: var(--background);
+/* ===================== */
+/* === BATTERY WIDGET === */
+/* ===================== */
+.battery-widget .icon {
+  color: var(--flamingo);
 }
 
-.weather-card-today .label {
-  font-size: 12px;
+/* ==================== */
+/* === MEMORY WIDGET === */
+/* ==================== */
+.memory-widget .icon {
+  color: var(--mauve);
 }
 
-.weather-card-today .label.location {
-  font-size: 24px;
-  font-weight: 700;
+/* ================= */
+/* === UPTIME WIDGET === */
+/* ================= */
+.uptime {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: var(--surface2);
+  font-weight: 600;
 }
 
-.weather-card-today .label.arert {
-  font-size: 12px;
-  font-weight: 700;
-  background-color: rgba(247, 199, 42, 0.05);
-  border: 1px solid rgba(247, 209, 42, 0.1);
-  color: rgba(196, 181, 162, 0.85);
-  border-radius: 6px;
-  padding: 5px 0;
+/* ================= */
+/* === HOME WIDGET === */
+/* ================= */
+.home-widget {
+  padding: 0 4px 0 12px;
 }
 
-.weather-card-day {
-  border: 1px solid var(--grey1);
-  border-radius: 8px;
-  background-color: var(--bg_dim);
+.home-widget .icon {
+  color: var(--subtext1);
 }
 
-.weather-card-day .label {
-  font-size: 12px;
+.home-menu {
+  background-color: var(--mantle);
+  padding: 0;
+  margin-left: 2px;
 }
 
-/* MEDIA */
-
-.media-widget .label {
-  padding: 0 10px;
+.home-menu .menu-item {
+  padding: 8px 48px 8px 12px;
+  font-weight: 600;
+  color: var(--text);
 }
 
-.media-widget .btn {
-  color: var(--accent);
-  padding: 0 0px;
-  padding-right: 0px;
-  margin: 4px 0;
-  font-family: Segoe Fluent Icons;
-}
-
-.media-widget .btn:hover {
-  color: var(--subtext0);
-}
-
-.media-widget .btn.disabled:hover,
-.media-widget .btn.disabled {
-  color: var(--surface1);
-  font-size: 12px;
-  background-color: rgba(0, 0, 0, 0);
-}
-
-/* VOLUME */
-
-.volume-slider {
-  border: none;
-}
-.volume-slider::groove {
-  color: var(--accent);
-}
-.volume-slider::handle {
-  color: var(--accent);
-}
-.audio-menu {
-  background-color: var(--bg_dim);
-  border: 1px solid var(--grey1);
-  border-radius: 6px;
-}
-.audio-container .device {
-  background-color: transparent;
-  border: none;
-  padding: 6px 8px 6px 4px;
-  margin: 2px 0;
-  font-size: 12px;
+.home-menu .menu-item:hover {
+  background-color: var(--lavender);
+  color: var(--surface0);
+  margin: 4px 6px;
   border-radius: 4px;
 }
-.audio-container .device.selected {
-  background-color: rgba(255, 255, 255, 0.085);
+
+.home-menu .separator {
+  max-height: 1px;
+  background-color: var(--overlay0);
+  margin: 0 8px;
 }
-.audio-container .device:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+
+.brightness-menu {
+  font-size: 8px;
+  background-color: rgba(36, 36, 36, 0.75);
+  min-width: 300px;
+}
+
+.brightness-widget .icon {
+  color: var(--yellow);
+}
+
+/* Grouping for monitor rows including title and sliders */
+.brightness-menu .monitor-row {
+  background-color: rgba(139, 69, 19, 0);
+  margin: 12px;
+}
+/*
+.monitor-0 is indexed as the first monitor row,
+adjust if you have multiple monitors and want to style them differently correctly.
+*/
+.brightness-menu .monitor-row.monitor-0 {
+  margin-bottom: 0;
+}
+.brightness-menu .monitor-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-top: 4px;
+}
+.brightness-menu .monitor-subtitle {
+  font-size: 11px;
+  color: #a6adc8;
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+/* Container for the sliders to create a grouped appearance including icons and sliders */
+.brightness-menu .slider-rows {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 16px;
+}
+.brightness-menu .slider-icon {
+  font-family: "Segoe Fluent Icons";
+}
+.brightness-menu .slider-row {
+  margin: 4px 0;
+  padding: 8px 0px;
+}
+
+.cpu-widget {
+  padding: 0 8px;
+}
+
+.cpu-widget .widget-container .icon {
+  color: #89b4fa;
+}
+
+.cpu-widget .progress-container {
+  margin-right: 6px;
 }

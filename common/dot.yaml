@@ -9,6 +9,7 @@ windows:
     zed: ~/.config/zed
     code/settings.json: ~/AppData/Roaming/Code/User/settings.json
     code/keybindings.json: ~/AppData/Roaming/Code/User/keybindings.json
+    alacritty/alacritty.toml: ~/AppData/Roaming/alacritty/alacritty.toml
     idea/.ideavimrc: ~/.ideavimrc
 
 linux:
