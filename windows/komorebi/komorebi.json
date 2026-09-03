@@ -5,7 +5,7 @@
   "cross_monitor_move_behaviour": "Insert",
   "default_workspace_padding": 5,
   "default_container_padding": 5,
-  "border": true,
+  "border": false,
   "border_width": 1,
   "border_offset": -1,
   "border_style": "Square",
@@ -24,7 +24,7 @@
     }
   },
   "animation": {
-    "enabled": true,
+    "enabled": false,
     "duration": 200,
     "fps": 165,
     "style": {
