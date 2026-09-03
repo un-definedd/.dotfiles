@@ -19,7 +19,7 @@
     wtf = !git-wtf
 
 [branch]
-    sort = -commmiterdate
+    sort = -committerdate
 
 [color]
     ui = true

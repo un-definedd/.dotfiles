@@ -1,0 +1,152 @@
+[general]
+live_config_reload = true
+
+[env]
+TERM = "xterm-256color"
+
+[window]
+decorations = "None"
+opacity = 0.9
+
+[window.padding]
+x = 10
+y = 10
+
+[scrolling]
+history = 10000
+
+[font]
+size = 13.0
+
+[font.normal]
+family = "JetBrainsMono Nerd Font Mono"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font Mono"
+style = "Bold"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font Mono"
+style = "Italic"
+
+[font.bold_italic]
+family = "JetBrainsMono Nerd Font Mono"
+style = "Bold Italic"
+
+[cursor]
+unfocused_hollow = true
+
+[cursor.style]
+blinking = "Never"
+
+[colors]
+draw_bold_text_with_bright_colors = true
+
+[colors.primary]
+background = "#000000"
+foreground = "#b2b2b2"
+
+[colors.cursor]
+text = "#080808"
+cursor = "#b2b2b2"
+
+[colors.normal]
+black = "#323437"
+red = "#ff5454"
+green = "#8cc85f"
+yellow = "#e3c78a"
+blue = "#80a0ff"
+magenta = "#d183e8"
+cyan = "#79dac8"
+white = "#c6c6c6"
+
+[colors.bright]
+black = "#949494"
+red = "#ff5189"
+green = "#36c692"
+yellow = "#bfbf97"
+blue = "#74b2ff"
+magenta = "#ae81ff"
+cyan = "#85dc85"
+white = "#e4e4e4"
+
+[[keyboard.bindings]]
+key = "Key0"
+mods = "Control"
+action = "ResetFontSize"
+
+[[keyboard.bindings]]
+key = "Equals"
+mods = "Control"
+action = "IncreaseFontSize"
+
+[[keyboard.bindings]]
+key = "Minus"
+mods = "Control"
+action = "DecreaseFontSize"
+
+[[keyboard.bindings]]
+key = "C"
+mods = "Control|Shift"
+action = "Copy"
+
+[[keyboard.bindings]]
+key = "V"
+mods = "Control|Shift"
+action = "Paste"
+
+[[keyboard.bindings]]
+key = "B"
+mods = "Control"
+chars = "\u0000c"
+
+[[keyboard.bindings]]
+key = "G"
+mods = "Control"
+chars = "lg\n"
+
+[[keyboard.bindings]]
+key = "LBracket"
+mods = "Control"
+chars = "\u0000|"
+
+[[keyboard.bindings]]
+key = "RBracket"
+mods = "Control"
+chars = "\u0000\""
+
+[[keyboard.bindings]]
+key = "Semicolon"
+mods = "Control"
+chars = "\u0000p"
+
+[[keyboard.bindings]]
+key = "Apostrophe"
+mods = "Control"
+chars = "\u0000n"
+
+[[keyboard.bindings]]
+key = "Key1"
+mods = "Control"
+chars = "\u00001"
+
+[[keyboard.bindings]]
+key = "Key2"
+mods = "Control"
+chars = "\u00002"
+
+[[keyboard.bindings]]
+key = "Key3"
+mods = "Control"
+chars = "\u00003"
+
+[[keyboard.bindings]]
+key = "Key4"
+mods = "Control"
+chars = "\u00004"
+
+[[keyboard.bindings]]
+key = "Key5"
+mods = "Control"
+chars = "\u00005"

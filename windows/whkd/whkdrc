@@ -7,17 +7,17 @@ alt + shift + c         : taskkill /f /im whkd.exe && Start-Process whkd -Window
 alt + shift + r         : pwsh -NoProfile -WindowStyle Hidden -Command '& "$env:USERPROFILE\.config\scripts\restart_all.ps1"'
 ctrl + alt + h          : shutdown /h # Hibernate
 alt + shift + y         : yasbc reload
-alt + shift + m         : komorebic manage
+alt + shift + t         : komorebic manage
 alt + shift + q         : komorebic stop
 alt + shift + space     : komorebic toggle-float
 
 # Apps
 alt + w                 : start brave
 alt + e                 : start explorer
-alt + return            : start wezterm-gui
-alt + o                 : start "C:\Users\User\AppData\Local\Obsidian\Obsidian.exe"
-alt + b 								: start "C:\Users\User\AppData\Local\Programs\Bitwarden\Bitwarden.exe"
-alt + shift + e 				: start "C:\Program Files\Everything 1.5a\Everything64.exe"
+alt + return            : start wezterm start --always-new-process
+#alt + o                 : start "C:\Users\User\AppData\Local\Obsidian\Obsidian.exe"
+#alt + b 								: start "C:\Users\User\AppData\Local\Programs\Bitwarden\Bitwarden.exe"
+#alt + shift + e 				: start "C:\Program Files\Everything 1.5a\Everything64.exe"
 
 # Focus windows
 alt + h                 : komorebic focus left
@@ -70,6 +70,7 @@ alt + 6                 : komorebic focus-workspace 5
 alt + 7                 : komorebic focus-workspace 6
 alt + 8                 : komorebic focus-workspace 7
 alt + 9                 : komorebic focus-workspace 8
+alt + 0                 : komorebic focus-workspace 0
 
 # Move windows across workspaces
 alt + shift + 1         : komorebic move-to-workspace 0
@@ -81,3 +82,8 @@ alt + shift + 6         : komorebic move-to-workspace 5
 alt + shift + 7         : komorebic move-to-workspace 6
 alt + shift + 8         : komorebic move-to-workspace 7
 alt + shift + 9         : komorebic move-to-workspace 8
+alt + shift + 9         : komorebic move-to-workspace 8
+alt + shift + 0         : komorebic move-to-workspace 0
+
+alt + shift + d         : komorebic cycle-move-to-monitor-next
+alt + shift + m         : komorebic cycle-monitor-next

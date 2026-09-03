@@ -2,18 +2,12 @@ local wezterm = require("wezterm")
 local act = wezterm.action
 
 -- Status bar right info
-wezterm.on("update-right-status", function(window, pane)
-	local cwd = " " .. pane:get_current_working_dir():sub(8) .. " " -- remove file:// uri prefix
+wezterm.on("update-right-status", function(window, _)
 	local date = wezterm.strftime(" %A, %B %-d, %I:%M %p ")
-	local hostname = " " .. wezterm.hostname() .. " "
 
 	window:set_right_status(wezterm.format({
 		{ Foreground = { Color = "#928374" } },
-		{ Text = cwd },
-		{ Text = "|" },
 		{ Text = date },
-		{ Text = "|" },
-		{ Text = hostname },
 	}))
 end)
 
@@ -67,10 +61,9 @@ end
 
 return {
 	window_decorations = "NONE | RESIZE",
-	front_end = "WebGpu",
-	max_fps = 144,
+	front_end = "OpenGL",
+	max_fps = 165,
 	animation_fps = 1,
-	prefer_egl = true,
 
 	default_prog = not isLinux() and { "nu" } or nil,
 	enable_wayland = false, -- to get it working on wayland :)
@@ -111,18 +104,18 @@ return {
 	exit_behavior = "Close",
 	force_reverse_video_cursor = true,
 	scrollback_lines = 10000,
-	show_update_window = true,
 	use_dead_keys = false,
 
 	-- Window
 	adjust_window_size_when_changing_font_size = false,
-	window_background_opacity = 0.75,
+	window_background_opacity = 0.9,
 	window_close_confirmation = "NeverPrompt",
+	-- win32_system_backdrop = "Acrylic",
 	window_padding = {
-		left = 0,
-		right = 0,
-		top = 0,
-		bottom = 0,
+		left = 10,
+		right = 10,
+		top = 10,
+		bottom = 10,
 	},
 
 	-- Colors
