@@ -19,10 +19,6 @@ alias sz="du -hsx * | sort -rh | head -10"
 
 alias lg='lazygit'
 
-if command -q zoxide
-    alias cd='z'
-end
-
 if command -q trash-list
     alias rm='trash'
     alias trs='trash-restore'
