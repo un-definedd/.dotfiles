@@ -14,6 +14,10 @@ RunHidden(cmd) {
 ;    RunHidden('pwsh.exe -NoProfile -WindowStyle Hidden -File "' script '"')
 ;}
 
+#SuspendExempt
+!+p::Suspend(-1)
+#SuspendExempt False
+
 ; General
 !q::Komorebic("close")
 !f::Komorebic("toggle-maximize")

@@ -3276,5 +3276,14 @@
         "matching_strategy": "Equals"
       }
     ]
+  },
+  "Dbeaver": {
+    "ignore": [
+      {
+        "kind": "Title",
+        "id": "SWT_Window_DBeaver",
+        "matching_strategy": "Contains"
+      }
+    ]
   }
 }
