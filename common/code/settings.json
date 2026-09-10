@@ -21,7 +21,9 @@
     "sound": "off"
   },
 
-  "AutoHotkey2.InterpreterPath": "%LOCALAPPDATA%\\Programs\\AutoHotkey\\v2\\AutoHotkey64.exe",
+  "AHK++.compiler": {
+    "compilerPath": "C:/Program Files/AutoHotkey/v2/AutoHotkey64.exe"
+  },
 
   "breadcrumbs.enabled": false,
   "breadcrumbs.filePath": "off",
@@ -115,7 +117,7 @@
   "explorer.fileNesting.enabled": true,
   "explorer.incrementalNaming": "smart",
 
-  "extensions.autoUpdate": "onlyEnabledExtensions",
+  "extensions.autoUpdate": "on",
   "extensions.ignoreRecommendations": true,
 
   "files.associations": {
@@ -139,11 +141,6 @@
   "git.mergeEditor": true,
   "git.openRepositoryInParentFolders": "never",
 
-  "javascript.format.semicolons": "insert",
-  "javascript.preferences.importModuleSpecifier": "non-relative",
-  "javascript.suggest.completeFunctionCalls": true,
-  "javascript.updateImportsOnFileMove.enabled": "always",
-
   "json.format.enable": false,
   "json.schemas": [
     {
@@ -166,11 +163,6 @@
   },
   "powershell.promptToUpdatePowerShell": false,
 
-  "projectManager.git.baseFolders": ["$home"],
-  "projectManager.sortList": "Recent",
-
-  "redhat.telemetry.enabled": false,
-
   "search.collapseResults": "auto",
   "search.defaultViewMode": "list",
   "search.quickOpen.includeHistory": false,
@@ -184,7 +176,7 @@
 
   "settingsSync.keybindingsPerPlatform": false,
 
-  "svelte.enable-ts-plugin": true,
+  "sqltools.highlightQuery": false,
 
   "terminal.integrated.confirmOnExit": "hasChildProcesses",
   "terminal.integrated.copyOnSelection": true,
@@ -217,11 +209,13 @@
 
   "timeline.pageOnScroll": true,
 
-  "typescript.preferences.importModuleSpecifier": "non-relative",
-  "typescript.suggest.completeFunctionCalls": true,
-  "typescript.updateImportsOnFileMove.enabled": "always",
+  "js/ts.format.semicolons": "insert",
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+  "js/ts.suggest.completeFunctionCalls": true,
+  "js/ts.updateImportsOnFileMove.enabled": "always",
 
   "update.showReleaseNotes": false,
+  "update.titleBar": false,
 
   "vim.enableNeovim": true,
   "vim.foldfix": true,
@@ -508,6 +502,7 @@
   "window.openFoldersInNewWindow": "on",
   "window.restoreFullscreen": true,
   "window.titleBarStyle": "custom",
+  "window.title": "",
   "window.zoomLevel": 0,
 
   "workbench.activityBar.location": "hidden",
@@ -524,6 +519,7 @@
   "workbench.editorAssociations": {
     "*.docx": "default"
   },
+  "workbench.editor.useModal": "off",
   "workbench.layoutControl.enabled": false,
   "workbench.list.smoothScrolling": true,
   "workbench.settings.editor": "json",
