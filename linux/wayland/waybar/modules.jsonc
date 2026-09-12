@@ -165,7 +165,7 @@
     "return-type": "json",
     "restart-interval": 2,
     "exec-on-event": false,
-    "tooltip": true
+    "tooltip": false
   },
   "backlight": {
     "device": "intel_backlight",
@@ -177,6 +177,7 @@
     ],
     "on-scroll-down": "brillo -U 5 -q -u 150000",
     "on-scroll-up": "brillo -A 5 -q -u 150000",
+    "on-click": "$HOME/.config/waybar/scripts/brightness popup laptop",
     "tooltip": false
   },
   "tray": {

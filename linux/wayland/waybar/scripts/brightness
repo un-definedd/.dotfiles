@@ -1,7 +1,399 @@
 #!/usr/bin/env python3
-"""CLI and streaming Waybar entry point for the shared brightness controller."""
-import sys
-sys.dont_write_bytecode = True
-from brightness_backend import main
+"""Small direct brightness helper for Waybar and the GTK popup."""
 
-main()
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+TARGETS = ("laptop", "lenovo")
+LABELS = {"laptop": "Laptop", "lenovo": "Lenovo R27q-30"}
+MINIMUM = 5
+MAXIMUM = 100
+# The dock's I2C bus is stable on this machine. Override it if the dock changes.
+DDC_BUS = os.environ.get("BRIGHTNESS_DDC_BUS", "12")
+
+
+def command(args):
+    return subprocess.run(
+        args, capture_output=True, text=True, check=False,
+        env={**os.environ, "LC_ALL": "C"},
+    )
+
+
+def read(target):
+    if target == "laptop":
+        result = command(["brillo", "-s", "intel_backlight", "-p", "-G"])
+        if result.returncode:
+            raise RuntimeError(result.stderr.strip() or "cannot read laptop brightness")
+        return float(result.stdout.strip()), 100
+
+    result = command([
+        "ddcutil", "--bus", DDC_BUS, "getvcp", "10", "--terse",
+    ])
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or "cannot read Lenovo brightness")
+    match = re.search(r"VCP\s+10\s+C\s+(\d+)\s+(\d+)", result.stdout)
+    if not match:
+        raise RuntimeError("cannot parse Lenovo brightness")
+    current, maximum = map(int, match.groups())
+    return current * 100 / maximum, maximum
+
+
+def write_command(target, value, maximum=100):
+    value = max(MINIMUM, min(MAXIMUM, float(value)))
+    if target == "laptop":
+        return ["brillo", "-s", "intel_backlight", "-p", "-S", f"{value:.0f}"]
+    raw = max(1, min(maximum, round(value * maximum / 100)))
+    return [
+        "ddcutil", "--bus", DDC_BUS, "setvcp", "10", str(raw), "--noverify",
+    ]
+
+
+def write(target, value, maximum=100):
+    # This runs in the popup's writer thread, never in GTK's event loop.
+    # There is no readback, validation, or retry after the hardware write.
+    subprocess.run(
+        write_command(target, value, maximum),
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        env={**os.environ, "LC_ALL": "C"}, check=False,
+    )
+
+
+def launch(args):
+    """Start a Waybar action without making Waybar wait for the device."""
+    subprocess.Popen(
+        args, stdout=subprocess.DEVNULL,
+        env={**os.environ, "LC_ALL": "C"}, start_new_session=True,
+    )
+
+
+def waybar(target, value=None, error=None):
+    if error:
+        return {"text": "N/A", "class": "unavailable", "tooltip": f"{LABELS[target]}: {error}"}
+    if value is None:
+        return {"text": "…", "class": "pending", "tooltip": f"Reading {LABELS[target]}…"}
+    return {
+        "text": f"{value:.0f}%",
+        "percentage": round(value),
+        "class": target,
+        "tooltip": f"{LABELS[target]}: {value:.0f}%\nScroll: adjust this monitor by 5%\nClick: open brightness sliders",
+    }
+
+
+def run_watch(target):
+    previous = None
+    while True:
+        try:
+            value, _ = read(target)
+            output = waybar(target, value)
+        except (OSError, RuntimeError, ValueError) as exc:
+            output = waybar(target, error=str(exc))
+        line = json.dumps(output)
+        if line != previous:
+            print(line, flush=True)
+            previous = line
+        time.sleep(5)
+
+
+def monitor_geometry(target):
+    """Find the Hyprland output once, only to place the popup."""
+    result = command(["hyprctl", "monitors", "-j"])
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or "cannot read monitor layout")
+    outputs = json.loads(result.stdout)
+    for output in outputs:
+        if target == "laptop" and output.get("name") == "eDP-1":
+            return output
+        if target == "lenovo" and output.get("model") == "R27q-30" and output.get("serial") == "U533MLPB":
+            return output
+    raise RuntimeError(f"{LABELS[target]} is not connected")
+
+
+class LatestWriter:
+    """One direct writer per display; newer slider values replace stale ones."""
+
+    def __init__(self, pool):
+        self.pool = pool
+        self.lock = threading.Lock()
+        self.values = {}
+        self.maximums = {}
+        self.running = set()
+
+    def submit(self, target, value, maximum=100):
+        with self.lock:
+            self.values[target] = value
+            self.maximums[target] = maximum
+            if target in self.running:
+                return
+            self.running.add(target)
+        self.pool.submit(self.flush, target)
+
+    def flush(self, target):
+        while True:
+            with self.lock:
+                if target not in self.values:
+                    self.running.discard(target)
+                    return
+                value = self.values.pop(target)
+                maximum = self.maximums.pop(target)
+            write(target, value, maximum)
+            # While this command runs, submit() keeps only the newest value.
+
+
+class BrightnessPopup:
+    def __init__(self):
+        import gi
+        gi.require_version("Gtk", "3.0")
+        gi.require_version("Gdk", "3.0")
+        gi.require_version("GtkLayerShell", "0.1")
+        from gi.repository import Gdk, Gio, GLib, Gtk, GtkLayerShell
+        self.Gdk, self.Gio, self.GLib = Gdk, Gio, GLib
+        self.Gtk, self.GtkLayerShell = Gtk, GtkLayerShell
+        self.app = Gtk.Application(
+            application_id="local.dotfiles.WaybarBrightness",
+            flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE,
+        )
+        self.app.connect("startup", self.startup)
+        self.app.connect("command-line", self.command_line)
+        self.pool = ThreadPoolExecutor(max_workers=3)
+        self.writer = LatestWriter(self.pool)
+        self.window = None
+        self.rows = {}
+        self.editing = set()
+        self.target = None
+        self.closing = False
+        self.updating = False
+        self.maximums = {}
+
+    def startup(self, _app):
+        # No window exists yet while monitor_geometry runs in the executor.
+        self.app.hold()
+        css = self.Gtk.CssProvider()
+        css.load_from_path(os.path.join(os.path.dirname(__file__), "..", "brightness-popup.css"))
+        self.Gtk.StyleContext.add_provider_for_screen(
+            self.Gdk.Screen.get_default(), css,
+            self.Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+        )
+
+    def command_line(self, _app, command_line):
+        args = command_line.get_arguments()[1:]
+        if args == ["close"]:
+            self.close()
+            return 0
+        if len(args) != 2 or args[0] != "popup" or args[1] not in TARGETS:
+            print("Usage: brightness popup {laptop,lenovo} | close", file=sys.stderr)
+            return 2
+        if self.target == args[1] and self.window:
+            self.close()
+            return 0
+        self.target = args[1]
+        self.open()
+        return 0
+
+    def open(self):
+        future = self.pool.submit(monitor_geometry, self.target)
+        future.add_done_callback(lambda result: self.GLib.idle_add(self.show, result))
+
+    def show(self, future):
+        if self.closing:
+            return self.GLib.SOURCE_REMOVE
+        try:
+            output = future.result()
+            display = self.Gdk.Display.get_default()
+            host = next(
+                (display.get_monitor(i) for i in range(display.get_n_monitors())
+                 if display.get_monitor(i).get_geometry().x == output["x"]
+                 and display.get_monitor(i).get_geometry().y == output["y"]),
+                None,
+            )
+            if host is None or not self.GtkLayerShell.is_supported():
+                raise RuntimeError("cannot place brightness popup")
+            if self.window:
+                self.window.destroy()
+            self.rows = {}
+            self.window = self.Gtk.ApplicationWindow(application=self.app)
+            self.window.set_decorated(False)
+            self.window.set_name("brightness-overlay")
+            self.window.set_app_paintable(True)
+            visual = self.window.get_screen().get_rgba_visual()
+            if visual:
+                self.window.set_visual(visual)
+            self.GtkLayerShell.init_for_window(self.window)
+            self.GtkLayerShell.set_namespace(self.window, "brightness-popup")
+            self.GtkLayerShell.set_layer(self.window, self.GtkLayerShell.Layer.OVERLAY)
+            self.GtkLayerShell.set_monitor(self.window, host)
+            self.GtkLayerShell.set_exclusive_zone(self.window, -1)
+            for edge in (self.GtkLayerShell.Edge.TOP, self.GtkLayerShell.Edge.BOTTOM,
+                         self.GtkLayerShell.Edge.LEFT, self.GtkLayerShell.Edge.RIGHT):
+                self.GtkLayerShell.set_anchor(self.window, edge, True)
+            self.GtkLayerShell.set_keyboard_mode(self.window, self.GtkLayerShell.KeyboardMode.EXCLUSIVE)
+            self.window.connect("key-press-event", self.key_pressed)
+            self.window.connect("delete-event", lambda *_: self.close())
+
+            overlay = self.Gtk.Overlay()
+            backdrop = self.Gtk.EventBox()
+            backdrop.set_visible_window(False)
+            backdrop.add_events(self.Gdk.EventMask.BUTTON_PRESS_MASK)
+            backdrop.connect("button-press-event", lambda *_: self.close())
+            backdrop.add(self.Gtk.Box())
+            overlay.add(backdrop)
+
+            panel = self.panel()
+            panel.set_halign(self.Gtk.Align.END)
+            panel.set_valign(self.Gtk.Align.START)
+            panel.set_margin_top(int(output.get("reserved", [0, 36])[1]) + 8)
+            panel.set_margin_end(12)
+            overlay.add_overlay(panel)
+            self.window.add(overlay)
+            self.window.show_all()
+            for target in TARGETS:
+                read_future = self.pool.submit(read, target)
+                read_future.add_done_callback(
+                    lambda result, target=target: self.GLib.idle_add(self.render_read, target, result)
+                )
+        except Exception as exc:
+            print(f"Brightness popup: {exc}", file=sys.stderr)
+            self.close()
+        return self.GLib.SOURCE_REMOVE
+
+    def panel(self):
+        Gtk = self.Gtk
+        panel = Gtk.EventBox()
+        panel.set_name("brightness-panel")
+        panel.connect("button-press-event", lambda *_: True)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        box.set_border_width(18)
+        box.set_size_request(350, -1)
+        header = Gtk.Box(spacing=12)
+        title = Gtk.Label(label="Brightness", xalign=0)
+        title.get_style_context().add_class("title")
+        header.pack_start(title, True, True, 0)
+        close = Gtk.Button.new_with_label("×")
+        close.connect("clicked", lambda *_: self.close())
+        header.pack_end(close, False, False, 0)
+        box.pack_start(header, False, False, 0)
+        for target in TARGETS:
+            row = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+            heading = Gtk.Box(spacing=12)
+            heading.pack_start(Gtk.Label(label=LABELS[target], xalign=0), True, True, 0)
+            value = Gtk.Label(label="…")
+            heading.pack_end(value, False, False, 0)
+            row.pack_start(heading, False, False, 0)
+            scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, MINIMUM, MAXIMUM, 1)
+            scale.set_draw_value(False)
+            scale.set_sensitive(False)
+            scale.connect("value-changed", self.changed, target)
+            scale.connect("button-press-event", lambda _scale, _event, target=target: self.editing.add(target) or False)
+            scale.connect("button-release-event", lambda _scale, _event, target=target: self.editing.discard(target) or False)
+            row.pack_start(scale, False, False, 0)
+            detail = Gtk.Label(xalign=0)
+            detail.set_no_show_all(True)
+            detail.set_line_wrap(True)
+            detail.get_style_context().add_class("detail")
+            row.pack_start(detail, False, False, 0)
+            self.rows[target] = scale, value, detail
+            box.pack_start(row, False, False, 0)
+        panel.add(box)
+        return panel
+
+    def changed(self, scale, target):
+        if self.closing:
+            return
+        value = round(scale.get_value())
+        self.rows[target][1].set_text(f"{value}%")
+        if self.updating:
+            return
+        self.writer.submit(target, value, self.maximums.get(target, 100))
+
+    def render_read(self, target, future):
+        if self.closing or target not in self.rows:
+            return self.GLib.SOURCE_REMOVE
+        scale, label, detail = self.rows[target]
+        try:
+            value, maximum = future.result()
+            self.maximums[target] = maximum
+            if target not in self.editing:
+                self.updating = True
+                scale.set_value(value)
+                self.updating = False
+                label.set_text(f"{value:.0f}%")
+            scale.set_sensitive(True)
+            detail.hide()
+        except Exception as exc:
+            scale.set_sensitive(False)
+            label.set_text("N/A")
+            detail.set_text(str(exc))
+            detail.show()
+        return self.GLib.SOURCE_REMOVE
+
+    def key_pressed(self, _window, event):
+        if event.keyval == self.Gdk.KEY_Escape:
+            self.close()
+            return True
+        return False
+
+    def close(self):
+        if self.window:
+            self.window.destroy()
+            self.window = None
+        self.closing = True
+        self.app.quit()
+        return True
+
+    def run(self, argv):
+        try:
+            return self.app.run(argv)
+        finally:
+            self.pool.shutdown(wait=False)
+
+
+def run_popup(argv):
+    return BrightnessPopup().run(argv)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name in ("status", "watch", "set", "change"):
+        cmd = sub.add_parser(name)
+        cmd.add_argument("target", choices=TARGETS)
+        if name in ("set", "change"):
+            cmd.add_argument("value", type=float)
+    sub.add_parser("popup")
+    args, extra = parser.parse_known_args()
+    if args.command == "popup":
+        if extra == ["close"]:
+            return run_popup([sys.argv[0], "close"])
+        if len(extra) != 1 or extra[0] not in TARGETS:
+            print("Usage: brightness popup {laptop,lenovo} | close", file=sys.stderr)
+            return 2
+        return run_popup([sys.argv[0], "popup", extra[0]])
+    if extra:
+        parser.error(f"unrecognized arguments: {' '.join(extra)}")
+    try:
+        if args.command == "status":
+            value, _ = read(args.target)
+            print(json.dumps(waybar(args.target, value)))
+        elif args.command == "watch":
+            run_watch(args.target)
+        elif args.command == "set":
+            write(args.target, args.value)
+        else:
+            if args.target == "laptop":
+                launch(["brillo", "-s", "intel_backlight", "-p", "-A" if args.value >= 0 else "-U", str(abs(args.value))])
+            else:
+                launch(["ddcutil", "--bus", DDC_BUS, "setvcp", "10", "+" if args.value >= 0 else "-", str(round(abs(args.value))), "--noverify"])
+    except (OSError, RuntimeError, ValueError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

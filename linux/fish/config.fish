@@ -66,7 +66,7 @@ if status is-interactive
 
     # Initialize zoxide if available
     if type -q zoxide
-        zoxide init fish | source
+        zoxide init --cmd cd fish | source
     end
 
     # Initialize direnv if available

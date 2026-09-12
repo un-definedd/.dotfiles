@@ -275,7 +275,7 @@
     },
     {
       "before": ["leader", "W"],
-      "commands": ["editor.action.formatDocument"],
+      "commands": ["workbench.action.files.saveWithoutFormatting"],
       "silent": true
     },
     {

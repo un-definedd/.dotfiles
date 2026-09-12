@@ -25,10 +25,13 @@ window#brightness-overlay {
 
 #brightness-panel button {
   background: transparent;
-  color: @color15;
+  color: #ff5555;
   border: none;
   box-shadow: none;
-  padding: 2px 8px;
+  font-size: 22px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px 10px;
 }
 
 #brightness-panel button:hover {
