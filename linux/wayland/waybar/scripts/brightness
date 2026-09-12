@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""CLI and streaming Waybar entry point for the shared brightness controller."""
+import sys
+sys.dont_write_bytecode = True
+from brightness_backend import main
+
+main()

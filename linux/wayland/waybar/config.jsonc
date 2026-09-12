@@ -1,36 +1,23 @@
-{
-  "layer": "top",
-  "position": "top",
-  "exclusive": true,
-  "passthrough": false,
-  "gtk-layer-shell": true,
-  "reload_style_on_change": true,
-  "include": [
-    "$HOME/.config/waybar/modules.jsonc"
-  ],
-  "modules-left": [
-    "ext/workspaces",
-    "custom/separator",
-    "cpu",
-    "memory",
-    "disk",
-    "custom/separator",
-    "custom/lock_screen",
-    "custom/power_btn"
-  ],
-  "modules-center": [
-    // "custom/playerlabel",
-    // "custom/playpause"
-    "clock"
-  ],
-  "modules-right": [
-    "backlight",
-    "custom/separator",
-    "pulseaudio#microphone",
-    "pulseaudio",
-    "custom/separator",
-    "battery",
-    "custom/separator",
-    "tray"
-  ]
-}
+[
+  {
+    "output": "eDP-1",
+    "include": ["$HOME/.config/waybar/layout.jsonc"],
+    "custom/brightness": {
+      "exec": "$HOME/.config/waybar/scripts/brightness watch laptop",
+      "on-scroll-up": "$HOME/.config/waybar/scripts/brightness change laptop +5",
+      "on-scroll-down": "$HOME/.config/waybar/scripts/brightness change laptop -5",
+      "on-click": "$HOME/.config/waybar/scripts/brightness-popup toggle laptop"
+    }
+  },
+  {
+    // Match the monitor identity, not its changeable Thunderbolt/MST port name.
+    "output": "Lenovo Group Limited R27q-30 U533MLPB",
+    "include": ["$HOME/.config/waybar/layout.jsonc"],
+    "custom/brightness": {
+      "exec": "$HOME/.config/waybar/scripts/brightness watch lenovo",
+      "on-scroll-up": "$HOME/.config/waybar/scripts/brightness change lenovo +5",
+      "on-scroll-down": "$HOME/.config/waybar/scripts/brightness change lenovo -5",
+      "on-click": "$HOME/.config/waybar/scripts/brightness-popup toggle lenovo"
+    }
+  }
+]

@@ -93,12 +93,14 @@ if status is-interactive
     source $XDG_CONFIG_HOME/fish/functions.fish
 
     # Emulates vim's cursor shape behavior
-    set fish_cursor_default block
-    set fish_cursor_insert line
-    set fish_cursor_replace_one underscore
-    set fish_cursor_replace underscore
-    set fish_cursor_external line
-    set fish_cursor_visual block
+    fish_vi_key_bindings
+    set -g fish_vi_force_cursor 1
+    set -gx fish_cursor_default block
+    set -gx fish_cursor_insert line
+    set -gx fish_cursor_replace_one underscore
+    set -gx fish_cursor_replace underscore
+    set -gx fish_cursor_external line
+    set -gx fish_cursor_visual block
 
     bind -M insert \ca beginning-of-line
     bind -M insert \ce end-of-line

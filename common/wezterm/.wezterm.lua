@@ -93,6 +93,9 @@ return {
 	tab_bar_at_bottom = true,
 	use_fancy_tab_bar = false,
 
+	-- cursor_thickness = 0.5,
+	default_cursor_style = "SteadyBar",
+
 	-- General
 	audible_bell = "Disabled",
 	visual_bell = {
@@ -108,7 +111,7 @@ return {
 
 	-- Window
 	adjust_window_size_when_changing_font_size = false,
-	window_background_opacity = 0.9,
+	window_background_opacity = isLinux() and 0.7 or 0.9,
 	window_close_confirmation = "NeverPrompt",
 	-- win32_system_backdrop = "Acrylic",
 	window_padding = {

@@ -24,6 +24,7 @@ tooltip label {
 }
 
 #backlight,
+#custom-brightness,
 #battery,
 #cava,
 #clock,
@@ -59,4 +60,12 @@ tooltip label {
 
 #custom-separator {
   opacity: 0.2;
+}
+
+#custom-brightness.pending {
+  opacity: 0.7;
+}
+
+#custom-brightness.unavailable {
+  color: @color1;
 }

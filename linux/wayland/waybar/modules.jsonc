@@ -160,6 +160,13 @@
     "scroll-step": 5,
     "tooltip": false
   },
+  "custom/brightness": {
+    "format": "󰃠 {text}",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "tooltip": true
+  },
   "backlight": {
     "device": "intel_backlight",
     "format": "{icon} {percent}%",
