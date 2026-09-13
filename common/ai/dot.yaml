@@ -1,0 +1,4 @@
+windows|linux:
+  links:
+    pi/settings.json: ~/.pi/agent/settings.json
+    pi/keybindings.json: ~/.pi/agent/keybindings.json
