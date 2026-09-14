@@ -1,6 +1,5 @@
 windows:
   links:
-    starship/starship.toml: ~/.config/starship.toml
     nushell: ~/AppData/Roaming/nushell
     git/.gitconfig: ~/.gitconfig
     kanata/kanata.kbd: ~/.config/kanata/kanata.kbd
@@ -9,25 +8,30 @@ windows:
     zed: ~/.config/zed
     code/settings.json: ~/AppData/Roaming/Code/User/settings.json
     code/keybindings.json: ~/AppData/Roaming/Code/User/keybindings.json
-    alacritty/alacritty.toml: ~/AppData/Roaming/alacritty/alacritty.toml
-    alacritty/shell.windows.toml: ~/AppData/Roaming/alacritty/shell.toml
     idea/.ideavimrc: ~/.ideavimrc
+
+    # Archived:
+    # starship/starship.toml: ~/.config/starship.toml
+    # alacritty/alacritty.toml: ~/AppData/Roaming/alacritty/alacritty.toml
+    # alacritty/shell.windows.toml: ~/AppData/Roaming/alacritty/shell.toml
 
 linux:
   links:
     kanata/kanata.kbd: ~/.config/kanata/kanata.kbd
     lazygit: ~/.config/lazygit
     git/.gitconfig: ~/.gitconfig
-    kitty: ~/.config/kitty
-    alacritty/alacritty.toml: ~/.config/alacritty/alacritty.toml
-    alacritty/shell.linux.toml: ~/.config/alacritty/shell.toml
     wezterm/.wezterm.lua: ~/.config/wezterm/wezterm.lua
     cava/config: ~/.config/cava/config
     # cava/update_colors: ~/.config/cava/update_colors
     zed: ~/.config/zed
     nushell: ~/.config/nushell
-    starship/starship.toml: ~/.config/starship.toml
     code/settings.json: ~/.config/Code/User/settings.json
     code/keybindings.json: ~/.config/Code/User/keybindings.json
     idea/.ideavimrc: ~/.ideavimrc
     wallust: ~/.config/wallust
+
+    # Archived:
+    # kitty: ~/.config/kitty
+    # alacritty/alacritty.toml: ~/.config/alacritty/alacritty.toml
+    # alacritty/shell.linux.toml: ~/.config/alacritty/shell.toml
+    # starship/starship.toml: ~/.config/starship.toml

@@ -1,6 +1,6 @@
 ## All my dotfiles
 
-- NixOs configuration can be found [here](linux/nix)
+- Archived NixOS configuration can be found [here](linux/.archived/nix)
 - Windows specific config [here](windows/)
 - Managed using [rotz](https://github.com/volllly/rotz)
 

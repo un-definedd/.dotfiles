@@ -5,10 +5,8 @@ linux:
     dunst: ~/.config/dunst
     fd/.fdignore: ~/.fdignore
     fish: ~/.config/fish
-    greenclip/greenclip.toml: ~/.config/greenclip.toml
     lf: ~/.config/lf
     neofetch: ~/.config/neofetch
-    nix: ~/.config/nix
     npm: ~/.config/npm
     rofi/config: ~/.config/rofi
     rofi/rofimoji.rc: ~/.config/rofimoji.rc
@@ -16,5 +14,9 @@ linux:
     swappy: ~/.config/swappy
     tmux: ~/.config/tmux
     wal: ~/.config/wal
-    zsh/config: ~/.config/zsh
-    zsh/.zshenv: ~/.zshenv
+
+    # Archived:
+    # greenclip/greenclip.toml: ~/.config/greenclip.toml
+    # nix: ~/.config/nix
+    # zsh/config: ~/.config/zsh
+    # zsh/.zshenv: ~/.zshenv

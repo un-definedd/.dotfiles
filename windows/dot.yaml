@@ -1,14 +1,16 @@
 windows:
   links:
     winfetch/config.ps1: ~/.config/winfetch/config.ps1
-    # glazewm/config.yaml: ~/.glzr/glazewm/config.yaml
-    # zebar/config.yaml: ~/.glzr/zebar/config.yaml
     # scripts: ~/.config/scripts
     whkd/whkdrc: ~/.config/whkdrc
     yasb/config.yaml: ~/.config/yasb/config.yaml
     yasb/styles.css: ~/.config/yasb/styles.css
     komorebi: ~/.config/komorebi
-    # wpm: ~/.config/wpm
     powershell/Profile.ps1:
       - ~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1
     AutoHotkey/komorebi.ahk: ~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup\komorebi.ahk
+
+    # Archived:
+    # glazewm/config.yaml: ~/.glzr/glazewm/config.yaml
+    # zebar/config.yaml: ~/.glzr/zebar/config.yaml
+    # wpm: ~/.config/wpm
