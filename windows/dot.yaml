@@ -1,7 +1,6 @@
 windows:
   links:
     winfetch/config.ps1: ~/.config/winfetch/config.ps1
-    # scripts: ~/.config/scripts
     whkd/whkdrc: ~/.config/whkdrc
     yasb/config.yaml: ~/.config/yasb/config.yaml
     yasb/styles.css: ~/.config/yasb/styles.css
@@ -14,3 +13,4 @@ windows:
     # glazewm/config.yaml: ~/.glzr/glazewm/config.yaml
     # zebar/config.yaml: ~/.glzr/zebar/config.yaml
     # wpm: ~/.config/wpm
+    # scripts: ~/.config/scripts
