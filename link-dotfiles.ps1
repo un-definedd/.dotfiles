@@ -52,7 +52,8 @@ function Read-WindowsLinks {
     param([Parameter(Mandatory = $true)][string]$YamlPath)
 
     # This small parser intentionally handles only the part of rotz dot.yaml files
-    # needed here: windows -> links -> source: destination (or a destination list).
+    # needed here: OS alternatives containing windows -> links -> source:
+    # destination (or a destination list). This is not a general YAML parser.
     $inWindows = $false
     $inLinks = $false
     $currentSource = $null
@@ -65,7 +66,11 @@ function Read-WindowsLinks {
         $text = $line.Trim()
 
         if ($indent -eq 0) {
-            $inWindows = ($text -eq 'windows:')
+            $inWindows = $false
+            if ($text.EndsWith(':')) {
+                $platforms = Unquote-YamlValue $text.Substring(0, $text.Length - 1)
+                $inWindows = @($platforms -split '\|' | ForEach-Object { $_.Trim() }) -contains 'windows'
+            }
             $inLinks = $false
             $currentSource = $null
             continue
