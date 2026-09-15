@@ -48,6 +48,16 @@
   },
   // Terminal
   {
+    "key": "ctrl+l",
+    "command": "noop",
+    "when": "terminalFocus"
+  },
+  {
+    "key": "ctrl+e",
+    "command": "noop",
+    "when": "terminalFocus"
+  },
+  {
     "key": "ctrl+shift+n",
     "command": "workbench.action.terminal.new",
     "when": "terminalFocus"
