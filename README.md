@@ -3,6 +3,7 @@
 - Archived NixOS configuration can be found [here](linux/.archived/nix)
 - Windows specific config [here](windows/)
 - Managed using [rotz](https://github.com/volllly/rotz)
+- [Ubuntu / WSL software installer](linux/WSL-SETUP.md): `bash linux/install-wsl.sh` (no dotfile linking)
 
 ## TODO
 
