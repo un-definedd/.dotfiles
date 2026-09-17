@@ -42,6 +42,46 @@ class InstallerTests(unittest.TestCase):
     def test_syntax(self):
         self.assert_ok(subprocess.run(["bash", "-n", str(SCRIPT)], capture_output=True, text=True))
 
+    def test_node_uses_one_explicit_lts_version(self):
+        (self.root / "node-index.json").write_text(json.dumps([
+            {"version": "v26.1.0", "lts": False},
+            {"version": "v24.21.0", "lts": "Krypton"},
+            {"version": "v22.20.0", "lts": "Jod"},
+        ]))
+        result = self.shell('''
+WORK=$FIXTURE/work
+mkdir -p "$WORK"
+fetch() { cp "$FIXTURE/node-index.json" "$2"; }
+fnm() {
+    printf '%s\\n' "$*" >> "$FIXTURE/fnm.calls"
+    case "$1" in
+        env) printf ':\\n' ;;
+        install|use|default) [[ $2 == v24.21.0 ]] ;;
+        *) return 2 ;;
+    esac
+}
+node() { :; }
+npm() { :; }
+install_node
+[[ $VERSION == v24.21.0 ]]
+''')
+        self.assert_ok(result)
+        self.assertEqual((self.root / "fnm.calls").read_text().splitlines(), [
+            "env --shell bash", "install v24.21.0", "use v24.21.0", "default v24.21.0",
+        ])
+
+    def test_node_rejects_index_without_lts(self):
+        (self.root / "node-index.json").write_text('[{"version":"v26.1.0","lts":false}]')
+        result = self.shell('''
+WORK=$FIXTURE/work
+mkdir -p "$WORK"
+fetch() { cp "$FIXTURE/node-index.json" "$2"; }
+fnm() { [[ $1 == env ]] || touch "$FIXTURE/unexpected-install"; }
+install_node
+''')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((self.root / "unexpected-install").exists())
+
     def test_dry_run_has_no_side_effects(self):
         result = self.cli("--dry-run")
         self.assert_ok(result)
