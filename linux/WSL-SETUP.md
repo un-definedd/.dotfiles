@@ -43,6 +43,7 @@ The generated file exports PATH, fnm, Java, Go, uv, and npm locations. It is **n
 | fnm / Node / npm | Latest fnm binary; latest Node **LTS**, with its bundled npm; fnm default selected |
 | tmux | Latest stable source release, built against Ubuntu's libevent/ncurses |
 | sesh | Latest Go module release, built locally |
+| rotz | Latest stable official Linux binary (x86_64 / ARM64); installation only, no linking or migration |
 | JDK | Latest Eclipse Temurin **11** HotSpot JDK patch; all JDK commands through `JAVA_HOME/bin` |
 | Go | Latest stable official archive |
 | uv / Python | Latest uv binary; latest stable uv-managed Python, with user-local `python`/`python3`; Ubuntu's Python stays intact |

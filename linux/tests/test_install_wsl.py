@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import zipfile
 
 SCRIPT = Path(__file__).resolve().parents[1] / "install-wsl.sh"
 
@@ -86,8 +87,38 @@ install_node
         result = self.cli("--dry-run")
         self.assert_ok(result)
         self.assertIn("neovim", result.stdout)
+        self.assertIn("rotz", result.stdout)
         self.assertIn("browser downloads: no", result.stdout)
         self.assertEqual(list(self.home.iterdir()), [])
+
+    def test_rotz_selection_and_archive_installation(self):
+        result = self.cli("--only", "rotz", "--dry-run")
+        self.assert_ok(result)
+        self.assertIn("Install order: rotz\n", result.stdout)
+
+        with zipfile.ZipFile(self.root / "rotz.zip", "w") as archive:
+            archive.writestr("rotz", '#!/bin/sh\n[ "$#" -eq 1 ] && [ "$1" = "--version" ]\n')
+
+        for arch in ("x86_64", "aarch64"):
+            with self.subTest(arch=arch):
+                result = self.shell('''
+mkdir -p "$BIN" "$STATE"
+RUST_ARCH=''' + arch + '''
+release() {
+    [[ $1 == volllly/rotz ]]
+    VERSION=1.2.1
+}
+asset() {
+    [[ $1 == "rotz-$RUST_ARCH-unknown-linux-musl.zip" ]]
+    cp "$FIXTURE/rotz.zip" "$WORK/$1"
+}
+(set -Eeuo pipefail; install_tool rotz) &
+wait $!
+ready rotz
+[[ -L $BIN/rotz ]]
+"$BIN/rotz" --version
+''')
+                self.assert_ok(result)
 
     def test_dependency_closure_and_deduplication(self):
         result = self.cli("--only", "mcp,node,neovim", "--dry-run")

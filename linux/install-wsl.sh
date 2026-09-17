@@ -2,7 +2,7 @@
 # Ubuntu WSL tooling only: no dotfile links, shell changes, authentication or services.
 set -Eeuo pipefail
 
-TOOLS=(jq lazygit nushell fd neofetch fnm node lf tmux zoxide ripgrep jdk go uv python bat fzf sesh tpm ai mcp skills neovim)
+TOOLS=(jq lazygit nushell fd neofetch fnm node lf tmux zoxide ripgrep jdk go uv python bat fzf sesh tpm ai mcp skills neovim rotz)
 UPGRADE=0
 DRY_RUN=0
 BROWSER=0
@@ -235,6 +235,7 @@ github_cli() {
         uv) repo=astral-sh/uv; cmd=uv ;;
         jq) repo=jqlang/jq; cmd=jq ;;
         neovim) repo=neovim/neovim; cmd=nvim ;;
+        rotz) repo=volllly/rotz; cmd=rotz ;;
     esac
 
     release "$repo"
@@ -251,6 +252,7 @@ github_cli() {
         uv) name="uv-$RUST_ARCH-unknown-linux-musl.tar.gz" ;;
         jq) name="jq-linux-$GO_ARCH" ;;
         neovim) name="nvim-linux-$LAZY_ARCH.tar.gz" ;;
+        rotz) name="rotz-$RUST_ARCH-unknown-linux-musl.zip" ;;
     esac
 
     asset "$name"
@@ -691,7 +693,7 @@ install_tool() {
     VERSION=unknown
 
     case "$tool" in
-        jq|lazygit|nushell|fd|lf|zoxide|ripgrep|bat|fzf|fnm|uv|neovim) github_cli "$tool" ;;
+        jq|lazygit|nushell|fd|lf|zoxide|ripgrep|bat|fzf|fnm|uv|neovim|rotz) github_cli "$tool" ;;
         *) "install_$tool" ;;
     esac
 
