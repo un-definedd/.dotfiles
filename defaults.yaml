@@ -1,0 +1,4 @@
+global:
+  # Do not infer install commands for grouped dots. Each dot that installs
+  # software declares its own profile-specific command explicitly.
+  installs: false

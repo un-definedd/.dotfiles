@@ -1,6 +1,7 @@
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
     [string]$Root,
+    [string]$Profile = $env:ROTZ_PROFILE,
     [switch]$Force,
     [switch]$NoFallback
 )
@@ -48,12 +49,31 @@ function Unquote-YamlValue {
     return $Value
 }
 
+function Test-WindowsSelectorHeader {
+    param([Parameter(Mandatory = $true)][string]$Header)
+
+    $profileVariable = Get-Variable -Name Profile -Scope Script -ErrorAction SilentlyContinue
+    $selectedProfile = if ($profileVariable) { $profileVariable.Value } else { $null }
+
+    foreach ($part in @($Header -split '\|' | ForEach-Object { $_.Trim() })) {
+        $platform = $part -replace '\[.*$', ''
+        if ($platform -ne 'windows') { continue }
+
+        $profileMatch = [regex]::Match($part, '\[\s*config\.variables\.profile\s*=\s*(["''])(.*?)\1\s*\]')
+        if (-not $profileMatch.Success) { return $true }
+        if ($selectedProfile -and $selectedProfile -eq $profileMatch.Groups[2].Value) { return $true }
+    }
+
+    return $false
+}
+
 function Read-WindowsLinks {
     param([Parameter(Mandatory = $true)][string]$YamlPath)
 
     # This small parser intentionally handles only the part of rotz dot.yaml files
     # needed here: OS alternatives containing windows -> links -> source:
     # destination (or a destination list). This is not a general YAML parser.
+    # It understands the config.variables.profile selector used by this repo.
     $inWindows = $false
     $inLinks = $false
     $currentSource = $null
@@ -69,7 +89,7 @@ function Read-WindowsLinks {
             $inWindows = $false
             if ($text.EndsWith(':')) {
                 $platforms = Unquote-YamlValue $text.Substring(0, $text.Length - 1)
-                $inWindows = @($platforms -split '\|' | ForEach-Object { $_.Trim() }) -contains 'windows'
+                $inWindows = Test-WindowsSelectorHeader $platforms
             }
             $inLinks = $false
             $currentSource = $null

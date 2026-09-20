@@ -1,4 +1,4 @@
-windows:
+windows[config.variables.profile="windows-personal"]|windows[config.variables.profile="windows-work"]:
   links:
     winfetch/config.ps1: ~/.config/winfetch/config.ps1
     whkd/whkdrc: ~/.config/whkdrc
@@ -9,8 +9,4 @@ windows:
       - ~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1
     AutoHotkey/komorebi.ahk: ~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup\komorebi.ahk
 
-    # Archived:
-    # glazewm/config.yaml: ~/.glzr/glazewm/config.yaml
-    # zebar/config.yaml: ~/.glzr/zebar/config.yaml
-    # wpm: ~/.config/wpm
-    # scripts: ~/.config/scripts
+  installs: '& "{{ config.dotfiles }}/windows/install-windows-profile.ps1" -Profile "{{ config.variables.profile }}" -Groups desktop'
