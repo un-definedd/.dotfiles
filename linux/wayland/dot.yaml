@@ -1,8 +1,8 @@
-linux:
+linux[config.variables.profile="linux-personal"]:
   links:
     hypr: ~/.config/hypr
-    swaylock: ~/.config/swaylock
     swaync: ~/.config/swaync
     waybar: ~/.config/waybar
     wlogout: ~/.config/wlogout
     hyprdynamicmonitors: ~/.config/hyprdynamicmonitors
+  installs: 'bash "{{ config.dotfiles }}/linux/install-arch-profile.sh" wayland'

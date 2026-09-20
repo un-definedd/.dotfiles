@@ -20,6 +20,7 @@ cmd mkfile ${{
 }}
 
 cmd setwallpaper ${{
+  if [ -n "$WSL_DISTRO_NAME$WSL_INTEROP" ] || grep -qi microsoft /proc/sys/kernel/osrelease; then exit 0; fi
   set_wall "$f" &
 }}
 
@@ -57,10 +58,17 @@ cmd restore_trash ${{
 map d
 map m
 
-map c $vscodium "$f"
+cmd open ${{
+  if [ -n "$WSL_DISTRO_NAME$WSL_INTEROP" ] || grep -qi microsoft /proc/sys/kernel/osrelease; then
+    "${EDITOR:-nvim}" "$f"
+  else
+    xdg-open "$f"
+  fi
+}}
+map c open
 
 map au unarchive
-map ae $wine "$f"
+map ae $if [ -z "$WSL_DISTRO_NAME$WSL_INTEROP" ] && ! grep -qi microsoft /proc/sys/kernel/osrelease; then wine "$f"; fi
 
 # Basic Functions
 map . set hidden!

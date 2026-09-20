@@ -2,7 +2,7 @@
 # Ubuntu WSL tooling only: no dotfile links, shell changes, authentication or services.
 set -Eeuo pipefail
 
-TOOLS=(jq lazygit nushell fd neofetch fnm node lf tmux zoxide ripgrep jdk go uv python bat fzf sesh tpm ai mcp skills neovim rotz)
+TOOLS=(jq lazygit nushell fd neofetch fnm node lf tmux zoxide ripgrep jdk go uv python bat fzf sesh tpm ai mcp skills neovim rotz rust eza glow gum)
 UPGRADE=0
 DRY_RUN=0
 BROWSER=0
@@ -53,6 +53,8 @@ parse_args() {
 deps() {
     case "$1" in
         node) echo fnm ;;
+        eza) echo rust ;;
+        glow|gum) echo go ;;
         nushell) echo 'zoxide fnm' ;;
         python) echo uv ;;
         sesh) echo 'go tmux fzf zoxide fd' ;;
@@ -121,7 +123,7 @@ setup_paths() {
     export npm_config_prefix=$XDG_DATA_HOME/npm
     export npm_config_cache=$XDG_CACHE_HOME/npm
 
-    export PATH="$BIN:$npm_config_prefix/bin:$FNM_DIR/aliases/default/bin:$JAVA_HOME/bin:$ROOT/go/current/bin:$PATH"
+    export PATH="$BIN:$HOME/.cargo/bin:$npm_config_prefix/bin:$FNM_DIR/aliases/default/bin:$JAVA_HOME/bin:$ROOT/go/current/bin:$PATH"
 
     export GIT_TERMINAL_PROMPT=0
     export PIP_NO_INPUT=1
@@ -350,6 +352,34 @@ install_node() {
 
     node --version
     npm --version
+}
+
+install_rust() {
+    # Reuse an existing toolchain; otherwise install without editing shell startup.
+    if [[ ! -x $HOME/.cargo/bin/rustup ]]; then
+        local url="https://static.rust-lang.org/rustup/dist/$RUST_ARCH-unknown-linux-gnu/rustup-init"
+        fetch "$url" "$WORK/rustup-init"
+        fetch "$url.sha256" "$WORK/rustup.sha256"
+        verify "$WORK/rustup-init" "$(awk 'NR == 1 {print $1}' "$WORK/rustup.sha256")"
+        chmod +x "$WORK/rustup-init"
+        "$WORK/rustup-init" -y --profile minimal --no-modify-path
+    fi
+    VERSION=$("$HOME/.cargo/bin/rustc" --version)
+}
+
+install_eza() {
+    "$HOME/.cargo/bin/cargo" install --locked eza
+    VERSION=$("$HOME/.cargo/bin/eza" --version | head -1)
+}
+
+install_glow() {
+    go install github.com/charmbracelet/glow/v2@latest
+    VERSION=$(glow --version)
+}
+
+install_gum() {
+    go install github.com/charmbracelet/gum@latest
+    VERSION=$(gum --version)
 }
 
 install_python() {
@@ -649,6 +679,7 @@ ready() {
     grep -Fxq "input=$(input_stamp "$1")" "$STATE/$1.receipt" || return 1
 
     case "$1" in
+        rust) [[ -x $HOME/.cargo/bin/rustc ]] ;;
         nushell) command -v nu >/dev/null ;;
         ripgrep) command -v rg >/dev/null ;;
         neovim) command -v nvim >/dev/null ;;
@@ -717,7 +748,7 @@ write_env() {
         done
 
         # shellcheck disable=SC2016 # Expand PATH when sourced, not when generated.
-        printf 'export PATH=%q:"$PATH"\n' "$BIN:$npm_config_prefix/bin:$FNM_DIR/aliases/default/bin:$JAVA_HOME/bin:$ROOT/go/current/bin"
+        printf 'export PATH=%q:"$PATH"\n' "$BIN:$HOME/.cargo/bin:$npm_config_prefix/bin:$FNM_DIR/aliases/default/bin:$JAVA_HOME/bin:$ROOT/go/current/bin"
     } > "$STATE/env.sh"
 }
 
@@ -780,7 +811,7 @@ main() {
     sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         ca-certificates curl git jq unzip zip xz-utils tar gzip bzip2 build-essential \
         pkg-config libevent-dev libncurses-dev bison python3 python3-venv \
-        file less man-db trash-cli p7zip-full libglib2.0-0 libgomp1 xclip wl-clipboard
+        file less man-db trash-cli p7zip-full libglib2.0-0 libgomp1 tree unrar tldr
 
     JOBS=$(nproc)
     ((JOBS <= 8)) || JOBS=8

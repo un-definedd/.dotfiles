@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# WSL previews stay textual even when WSLg is available.
+if [[ -n ${WSL_DISTRO_NAME:-}${WSL_INTEROP:-} ]] || grep -qi microsoft /proc/sys/kernel/osrelease; then
+    case "$(file --mime-type -b -- "$1")" in
+        text/*|application/json) head -n 100 -- "$1" ;;
+        *) file -b -- "$1" ;;
+    esac
+    exit 0
+fi
 file=$1
 w=$2
 h=$3
@@ -9,7 +17,7 @@ preview() {
 	kitty +kitten icat --silent --stdin no --transfer-mode file --place "${w}x${h}@${x}x${y}" "$1" </dev/null >/dev/tty
 }
 
-TEMPDIR=/home/keshav/.cache
+TEMPDIR=${XDG_CACHE_HOME:-$HOME/.cache}
 
 file="$1"
 shift
@@ -43,4 +51,4 @@ case "$(basename "$file" | tr '[A-Z]' '[a-z]')" in
 	;;
 *) pistol "$file" ;;
 esac
-return 127 # nonzero retcode required for lf previews to reload
+exit 127 # nonzero retcode required for lf previews to reload
