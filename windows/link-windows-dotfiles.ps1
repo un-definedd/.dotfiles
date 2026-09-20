@@ -191,7 +191,11 @@ function New-DotLink {
     }
 }
 
-if ([string]::IsNullOrWhiteSpace($Root)) { $Root = $PSScriptRoot }
+# The linker lives under windows/, but common dots also contain Windows links.
+if ([string]::IsNullOrWhiteSpace($Root)) {
+    $Root = Split-Path -Parent $PSScriptRoot
+}
+
 $rootPath = (Resolve-Path -LiteralPath $Root).Path
 $yamlFiles = Get-ChildItem -LiteralPath $rootPath -Filter dot.yaml -File -Recurse
 if (-not $yamlFiles) { throw "No dot.yaml files found below $rootPath" }

@@ -74,8 +74,8 @@ Manual exceptions:
 If Windows symlinks are unavailable, the repository also has a fallback linker:
 
 ```powershell
-./link-dotfiles.ps1 -Profile windows-work -WhatIf
-./link-dotfiles.ps1 -Profile windows-work
+./windows/link-windows-dotfiles.ps1 -Profile windows-work -WhatIf
+./windows/link-windows-dotfiles.ps1 -Profile windows-work
 ```
 
 It uses junctions for directories and hard links for files when symlinks fail.
