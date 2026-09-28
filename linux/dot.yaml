@@ -3,7 +3,6 @@ linux[config.variables.profile="linux-personal"]|linux[config.variables.profile=
     fd/.fdignore: ~/.fdignore
     lf: ~/.config/lf
     neofetch: ~/.config/neofetch
-    npm: ~/.config/npm
     tmux/tmux.conf: ~/.config/tmux/tmux.conf
     tmux/gitmux.conf: ~/.config/tmux/gitmux.conf
 
