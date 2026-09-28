@@ -53,13 +53,11 @@ function Install-Packages {
 $script:ScoopRoot = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
 
 if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
-    # Respect execution policy; never bypass machine policy or elevate.
     Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
     Invoke-RestMethod https://get.scoop.sh | Invoke-Expression
     $env:PATH = "$script:ScoopRoot/shims;$env:PATH"
 }
 
-# Git is needed before adding buckets on a new machine.
 Install-Packages @('main/git')
 
 foreach ($group in ($Groups | Select-Object -Unique)) {
@@ -88,14 +86,12 @@ foreach ($group in ($Groups | Select-Object -Unique)) {
             } else {
                 Install-Packages @('extras/dbeaver', 'extras/sqldeveloper', 'extras/bruno', 'extras/altair')
 
-                # Nonportable installers are not safe to assume elevation-free.
                 $script:Skipped += 'pgAdmin: nonportable installer excluded on work; arrange manual/IT installation.'
             }
         }
 
         ai {
             try {
-                # Pi has a standalone Scoop package; do not also install it through npm.
                 Install-Packages @('main/fnm', 'main/pi-coding-agent', 'main/uv', 'main/go')
 
                 $fnmEnv = & fnm env --shell powershell | Out-String

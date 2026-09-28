@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Only linux-personal invokes this installer. Run as an ordinary user.
 set -Eeuo pipefail
 
 REPO=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
@@ -20,7 +19,6 @@ ensure_paru() (
 packages() {
     ensure_paru
 
-    # Keep AUR review enabled.
     paru -S --needed "$@"
 }
 
@@ -47,7 +45,6 @@ install_cli() {
     node_env
     uv python install
 
-    # Install plugins outside the versioned config tree.
     local repo name dest
 
     while read -r repo; do
@@ -101,7 +98,6 @@ if (($# == 0)); then
     exit 2
 fi
 
-# Validate the entire request before any installation.
 for group in "$@"; do
     case "$group" in
         common|cli|ai|wayland) ;;

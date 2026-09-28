@@ -70,10 +70,6 @@ function Test-WindowsSelectorHeader {
 function Read-WindowsLinks {
     param([Parameter(Mandatory = $true)][string]$YamlPath)
 
-    # This small parser intentionally handles only the part of rotz dot.yaml files
-    # needed here: OS alternatives containing windows -> links -> source:
-    # destination (or a destination list). This is not a general YAML parser.
-    # It understands the config.variables.profile selector used by this repo.
     $inWindows = $false
     $inLinks = $false
     $currentSource = $null
@@ -173,8 +169,6 @@ function New-DotLink {
         Write-Verbose "Symbolic link failed: $($_.Exception.Message)"
     }
 
-    # Creating symlinks without elevation requires Windows Developer Mode. These
-    # fallbacks need no admin rights and behave like links for normal file access.
     $sourceItem = Get-Item -LiteralPath $Source -Force
     if ($sourceItem.PSIsContainer) {
         New-Item -ItemType Junction -Path $Destination -Target $Source | Out-Null
@@ -191,7 +185,6 @@ function New-DotLink {
     }
 }
 
-# The linker lives under windows/, but common dots also contain Windows links.
 if ([string]::IsNullOrWhiteSpace($Root)) {
     $Root = Split-Path -Parent $PSScriptRoot
 }

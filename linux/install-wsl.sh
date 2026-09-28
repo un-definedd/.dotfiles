@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Ubuntu WSL tooling only: no dotfile links, shell changes, authentication or services.
 set -Eeuo pipefail
 
 TOOLS=(jq lazygit nushell fd neofetch fnm node lf tmux zoxide ripgrep jdk go uv python bat fzf sesh tpm ai mcp skills neovim rotz rust eza glow gum)
@@ -131,7 +130,6 @@ setup_paths() {
 }
 
 fetch() {
-    # Corporate proxy/CA variables are inherited. No insecure TLS fallback.
     curl --fail --show-error --silent --location --retry 3 --connect-timeout 20 \
         --max-time 900 --proto '=https' --proto-redir '=https' "$1" -o "$2"
 }
@@ -201,7 +199,6 @@ activate() {
 
     ln -s "$dest" "$ROOT/$name/.current.$$"
     mv -Tf "$ROOT/$name/.current.$$" "$ROOT/$name/current"
-    # Old releases are retained deliberately; no destructive upgrade cleanup.
 }
 
 unpack() {
@@ -334,14 +331,11 @@ install_jdk() {
     "$java" -version
 
     activate jdk "$(dirname "$(dirname "$java")")"
-    # JAVA_HOME/bin exports the complete JDK, not only java/javac.
 }
 
 install_node() {
     eval "$(fnm env --shell bash)"
 
-    # Resolve once so install/use/default all select the same LTS release.
-    # `fnm use` does not support the `--lts` flag accepted by `fnm install`.
     fetch "${FNM_NODE_DIST_MIRROR:-https://nodejs.org/dist}/index.json" "$WORK/node-index.json"
     VERSION=$(jq -er '[.[] | select(.lts | type == "string")][0].version' "$WORK/node-index.json")
     [[ $VERSION =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail 'Invalid Node LTS version'
@@ -355,7 +349,6 @@ install_node() {
 }
 
 install_rust() {
-    # Reuse an existing toolchain; otherwise install without editing shell startup.
     if [[ ! -x $HOME/.cargo/bin/rustup ]]; then
         local url="https://static.rust-lang.org/rustup/dist/$RUST_ARCH-unknown-linux-gnu/rustup-init"
         fetch "$url" "$WORK/rustup-init"
@@ -383,7 +376,6 @@ install_gum() {
 }
 
 install_python() {
-    # No /usr/bin replacement and no system pip operations.
     uv python install --default
     VERSION=$(uv python find --managed-python)
     "$VERSION" --version
@@ -417,7 +409,6 @@ install_neofetch() {
         sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends neofetch
         VERSION=ubuntu-package
     else
-        # Upstream is archived; use its final release rather than a moving fork.
         fetch 'https://raw.githubusercontent.com/dylanaraps/neofetch/7.1.0/neofetch' "$WORK/neofetch"
         chmod +x "$WORK/neofetch"
         bash -n "$WORK/neofetch"
@@ -490,7 +481,6 @@ install_tpm() {
         fi
     done
 
-    # Pin thumbs' plugin and its two binaries to the same release.
     release fcsonline/tmux-thumbs
     mkdir "$WORK/thumbs"
 
@@ -500,7 +490,6 @@ install_tpm() {
         unpack "$name"
         cp "$(find_binary tmux-thumbs)" "$(find_binary thumbs)" "$WORK/thumbs/"
     else
-        # No upstream ARM binary. Install an isolated minimal Rust toolchain to build it.
         export RUSTUP_HOME=$ROOT/rustup CARGO_HOME=$ROOT/cargo
 
         if [[ ! -x $CARGO_HOME/bin/rustup ]]; then
@@ -526,7 +515,6 @@ install_tpm() {
 
     mkdir -p "$plugins/tmux-thumbs/target/release"
     for name in thumbs tmux-thumbs; do
-        # Plugin-local paths are required by tmux-thumbs.sh.
         [[ ! -e $plugins/tmux-thumbs/target/release/$name || -L $plugins/tmux-thumbs/target/release/$name ]] || fail "Unmanaged plugin binary: $name"
         ln -sfn "$ROOT/tmux-thumbs/current/$name" "$plugins/tmux-thumbs/target/release/$name"
     done
@@ -543,8 +531,6 @@ npm_global() {
 
     local -a flags=()
 
-    # context-mode's postinstall can heal/edit existing agent settings. Node LTS
-    # supplies node:sqlite, so its native-addon repair hook is unnecessary here.
     if [[ $package == @earendil-works/pi-coding-agent || $package == context-mode ]]; then
         flags+=(--ignore-scripts)
     fi
@@ -561,8 +547,6 @@ install_ai() {
         mapfile -t packages < <(jq -r '.packages[] | sub("^npm:"; "")' "$REPO_DIR/common/ai/pi/settings.json")
     fi
 
-    # Preinstall into Pi's documented npm directory without running `pi install`,
-    # which would edit settings.json (possibly a future dotfile symlink).
     local package
     local -a flags
 
@@ -585,7 +569,6 @@ install_ai() {
 }
 
 install_mcp() {
-    # markitdown[all]'s audio support uses ffmpeg; this is not an LF preview setup.
     sudo -n env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg
     npm_global context-mode
 
@@ -616,7 +599,6 @@ skills_manifest() {
     if [[ -f $REPO_DIR/common/ai/skills/skills.json ]]; then
         cp "$REPO_DIR/common/ai/skills/skills.json" "$WORK/skills.json"
     else
-        # Standalone snapshot of common/ai/skills/skills.json.
         printf '%s\n' '[
           {"repo":"vercel-labs/agent-browser","skills":["agent-browser"]},
           {"repo":"cursor/plugins","skills":["blast-radius","unslop"]},
@@ -738,7 +720,6 @@ install_tool() {
 }
 
 write_env() {
-    # Explicit opt-in via `source`, never append to .profile/.bashrc/env.nu.
     {
         printf '# Generated by install-wsl.sh; source from Bash before starting nu.\n'
 
@@ -747,7 +728,6 @@ write_env() {
             printf 'export %s=%q\n' "$name" "${!name}"
         done
 
-        # shellcheck disable=SC2016 # Expand PATH when sourced, not when generated.
         printf 'export PATH=%q:"$PATH"\n' "$BIN:$HOME/.cargo/bin:$npm_config_prefix/bin:$FNM_DIR/aliases/default/bin:$JAVA_HOME/bin:$ROOT/go/current/bin"
     } > "$STATE/env.sh"
 }
@@ -765,7 +745,6 @@ main() {
     ((EUID != 0)) || fail 'Run as your ordinary WSL user; the script invokes sudo where needed.'
     [[ -f /etc/os-release ]] || fail 'Cannot detect Ubuntu'
 
-    # shellcheck disable=SC1091
     source /etc/os-release
     [[ $ID == ubuntu ]] || fail 'Only Ubuntu is supported'
     [[ ${VERSION_ID%%.*} -ge 22 ]] || fail 'Ubuntu 22.04 or newer is required'
@@ -843,7 +822,6 @@ run_plan() {
         fi
 
         log "INSTALL $tool (log: $STATE/$tool.log)"
-        # Do not put install_tool in an if/||: Bash would suppress errexit inside it.
         (
             set -Eeuo pipefail
             install_tool "$tool"
