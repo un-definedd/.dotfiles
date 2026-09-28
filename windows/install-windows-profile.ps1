@@ -45,7 +45,7 @@ function Install-Packages {
             }
         } catch {
             $script:Failed += "${package}: $_"
-            Write-Warning "$package failed; continuing without elevation. $_"
+            Write-Warning "$package failed. The setup script will not elevate itself; check any prerequisite/UAC failure and retry this package. $_"
         }
     }
 }
@@ -84,9 +84,10 @@ foreach ($group in ($Groups | Select-Object -Unique)) {
                 Install-Packages @('extras/brave', 'extras/wiztree')
                 $script:Skipped += 'Cava: no verified official Scoop manifest; install manually.'
             } else {
-                Install-Packages @('extras/dbeaver', 'extras/sqldeveloper', 'extras/bruno', 'extras/altair')
-
-                $script:Skipped += 'pgAdmin: nonportable installer excluded on work; arrange manual/IT installation.'
+                Install-Packages @(
+                    'extras/dbeaver', 'extras/sqldeveloper', 'extras/bruno',
+                    'extras/altair', 'nonportable/pgadmin4-np'
+                )
             }
         }
 

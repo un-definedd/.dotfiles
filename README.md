@@ -36,3 +36,15 @@ curl -fsSL https://volllly.github.io/rotz/install.sh | sh
 rotz install
 rotz link
 ```
+
+## Default shell: Nushell (Linux / WSL)
+
+After installing and linking, run below commands from Bash:
+
+```bash
+nu_shell=$(PATH="$HOME/.local/bin:$PATH" command -v nu) &&
+(grep -Fxq "$nu_shell" /etc/shells || printf '%s\n' "$nu_shell" | sudo tee -a /etc/shells) &&
+chsh -s "$nu_shell"
+```
+
+Start a new login session. Terminal profiles must not explicitly launch Bash.
