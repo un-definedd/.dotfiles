@@ -11,6 +11,11 @@ $env.config.datetime_format.normal = "%d/%m/%y %I:%M:%S %p"
 $env.config.datetime_format.table = "%d/%m/%y %I:%M:%S %p"
 $env.config.table.mode = 'default'
 
+if ($env.WSL_DISTRO_NAME? | is-not-empty) {
+  let original_prompt = $env.PROMPT_COMMAND? | default {|| $env.PWD }
+  $env.PROMPT_COMMAND = {|| $"[WSL] (do $original_prompt)" }
+}
+
 alias et = exit
 alias ll = ls -l
 alias lg = lazygit
