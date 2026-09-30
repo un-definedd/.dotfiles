@@ -4,7 +4,9 @@ windows[config.variables.profile="windows-personal"]|windows[config.variables.pr
     whkd/whkdrc: ~/.config/whkdrc
     yasb/config.yaml: ~/.config/yasb/config.yaml
     yasb/styles.css: ~/.config/yasb/styles.css
-    komorebi: ~/.config/komorebi
+    komorebi/applications.json: ~/.config/komorebi/applications.json
+    komorebi/komorebi.json: ~/.config/komorebi/komorebi.json
+    komorebi/komorebi.bar.json: ~/.config/komorebi/komorebi.bar.json
     powershell/Profile.ps1:
       - ~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1
     AutoHotkey/komorebi.ahk: ~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup\komorebi.ahk

@@ -10,4 +10,6 @@
 
 {
   # FORGEJO_ACCESS_TOKEN: "access_token"
+  # IS_FORGEJO_DISABLED: "false"
+  # CC_MCP_GATEWAY: "https://your-mcp-gateway"
 }
