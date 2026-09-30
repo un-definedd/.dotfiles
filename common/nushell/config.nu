@@ -31,4 +31,6 @@ alias ga = git add
 alias gl = git log --oneline
 alias man = help
 alias reload = exec nu
+source ~/.zoxide.nu
+
 alias cd = z
