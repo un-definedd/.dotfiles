@@ -1,0 +1,93 @@
+set previewer ~/.config/lf/lf_previewer
+set cleaner ~/.config/lf/lf_cleaner
+
+# Basic Settings
+set hidden false
+set ignorecase true
+set icons true
+
+# Custom Functions
+cmd mkdir ${{
+  printf "Directory Name: "
+  read ans
+  mkdir $ans
+}}
+
+cmd mkfile ${{
+  printf "File Name: "
+  read ans
+  $EDITOR $ans
+}}
+
+cmd setwallpaper ${{
+  if [ -n "$WSL_DISTRO_NAME$WSL_INTEROP" ] || grep -qi microsoft /proc/sys/kernel/osrelease; then exit 0; fi
+  set_wall "$f" &
+}}
+
+# Archive bindings
+cmd unarchive ${{
+  case "$f" in
+      *.zip) unzip "$f" ;;
+      *.tar.gz) tar -xzvf "$f" ;;
+      *.tar.bz2) tar -xjvf "$f" ;;
+      *.tar) tar -xvf "$f" ;;
+      *) echo "Unsupported format" ;;
+  esac
+}}
+
+# Trash bindings
+cmd trash ${{
+  files=$(printf "$fx" | tr '\n' ';')
+  while [ "$files" ]; do
+    file=${files%%;*}
+
+    trash-put "$(basename "$file")"
+    if [ "$files" = "$file" ]; then
+      files=''
+    else
+      files="${files#*;}"
+    fi
+  done
+}}
+
+cmd restore_trash ${{
+  trash-restore
+}}
+
+# Bindings
+map d
+map m
+
+cmd open ${{
+  if [ -n "$WSL_DISTRO_NAME$WSL_INTEROP" ] || grep -qi microsoft /proc/sys/kernel/osrelease; then
+    "${EDITOR:-nvim}" "$f"
+  else
+    xdg-open "$f"
+  fi
+}}
+map c open
+
+map au unarchive
+map ae $if [ -z "$WSL_DISTRO_NAME$WSL_INTEROP" ] && ! grep -qi microsoft /proc/sys/kernel/osrelease; then wine "$f"; fi
+
+# Basic Functions
+map . set hidden!
+map dd trash
+map dr restore_trash
+map p paste
+map x cut
+map y copy
+map <enter> open
+map R reload
+map mf mkfile
+map md mkdir
+map bg setwallpaper
+map C clear
+
+# Movement
+map gD cd ~/Documents
+map gd cd ~/Downloads
+map gs cd ~/Sync/screenshots
+map gw cd ~/Sync/wallpapers
+map gt cd ~/.local/share/Trash/files
+# vim: ft=sh

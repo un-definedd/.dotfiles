@@ -1,0 +1,67 @@
+@import "./colors.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: bold;
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: @background;
+  color: @color15;
+}
+
+tooltip {
+  background: @background;
+  opacity: 0.8;
+  border-radius: 10px;
+  border: 1px solid @color5;
+}
+
+tooltip label {
+  color: @foreground;
+}
+
+#backlight,
+#custom-brightness,
+#battery,
+#cava,
+#clock,
+#cpu,
+#custom-lock_screen,
+#custom-playerlabel,
+#custom-playpause,
+#custom-power_btn,
+#custom-updates,
+#custom-wallpaper,
+#disk,
+#idle_inhibitor,
+#memory,
+#pulseaudio,
+#taskbar,
+#tray,
+#window,
+#workspaces {
+  margin: 5px 10px;
+}
+
+#workspaces button {
+  color: @color13;
+}
+
+#workspaces button.active {
+  color: @color15;
+}
+
+#workspaces button:hover {
+  color: @color6;
+}
+
+#custom-separator {
+  opacity: 0.2;
+}
+
+#custom-brightness.unavailable {
+  color: @color1;
+}

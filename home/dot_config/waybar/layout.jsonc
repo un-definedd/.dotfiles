@@ -1,0 +1,36 @@
+{
+  "layer": "top",
+  "position": "top",
+  "exclusive": true,
+  "passthrough": false,
+  "gtk-layer-shell": true,
+  "reload_style_on_change": true,
+  "include": [
+    "$HOME/.config/waybar/modules.jsonc"
+  ],
+  "modules-left": [
+    "ext/workspaces",
+    "custom/separator",
+    "cpu",
+    "memory",
+    "disk",
+    "custom/separator",
+    "custom/lock_screen",
+    "custom/power_btn"
+  ],
+  "modules-center": [
+    // "custom/playerlabel",
+    // "custom/playpause"
+    "clock"
+  ],
+  "modules-right": [
+    "custom/brightness",
+    "custom/separator",
+    "pulseaudio#microphone",
+    "pulseaudio",
+    "custom/separator",
+    "battery",
+    "custom/separator",
+    "tray"
+  ]
+}

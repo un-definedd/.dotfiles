@@ -1,2 +1,57 @@
 # Passphrase-wrapped age identity; decrypted by .chezmoiscripts, never placed in $HOME.
 key.txt.age
+
+{{- $windows := eq .chezmoi.os "windows" }}
+{{- $wsl := and (eq .chezmoi.os "linux") .wsl }}
+{{- $arch := and (eq .chezmoi.os "linux") (not .wsl) }}
+
+{{- if not $windows }}
+
+# Windows-only
+AppData
+Documents
+.wezterm.lua
+.config/winfetch
+.config/whkdrc
+.config/yasb
+.config/komorebi
+{{- end }}
+
+{{- if not (eq .chezmoi.os "linux") }}
+
+# Linux shell/CLI (Windows gets nushell, lazygit via AppData wrappers)
+.config/nushell
+.config/lazygit
+.fdignore
+.config/lf
+.config/neofetch
+.config/tmux
+{{- end }}
+
+{{- if $wsl }}
+
+# Desktop tools shared by Arch and Windows
+.config/kanata
+.ideavimrc
+{{- end }}
+
+{{- if not $arch }}
+
+# Arch desktop only (Windows gets wezterm, VS Code via wrappers)
+.config/wezterm
+.config/Code
+.config/cava
+.config/wallust
+.config/neofetch/assets
+.local/bin/pomo
+.local/bin/set_wall
+.config/rofi
+.config/rofimoji.rc
+.config/scripts
+.config/swappy
+.config/hypr
+.config/swaync
+.config/waybar
+.config/wlogout
+.config/hyprdynamicmonitors
+{{- end }}

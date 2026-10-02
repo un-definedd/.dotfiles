@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+if [[ -n ${WSL_DISTRO_NAME:-}${WSL_INTEROP:-} ]] || grep -qi microsoft /proc/sys/kernel/osrelease; then exit 0; fi
+
+kitty +kitten icat --clear --stdin no --silent --transfer-mode file < /dev/null > /dev/tty
