@@ -1,0 +1,19 @@
+{{- /* Two independent axes: os (detected) and context (asked once, no default). */ -}}
+{{- $context := promptChoiceOnce . "context" "Machine context" (list "work" "personal") -}}
+{{- $wsl := false -}}
+{{- if eq .chezmoi.os "linux" -}}
+{{-   if .chezmoi.kernel.osrelease | lower | contains "microsoft" -}}
+{{-     $wsl = true -}}
+{{-   end -}}
+{{- end -}}
+
+sourceDir = {{ joinPath .chezmoi.homeDir ".dotfiles" | quote }}
+encryption = "age"
+
+[age]
+    identity = {{ joinPath .chezmoi.homeDir ".config" "chezmoi" "key.txt" | quote }}
+    recipient = "age12a3q0pmspcgwllxdmungrxuzx0wzepmyhc38qc6pddqkr0pgte6qhp7j5k"
+
+[data]
+    context = {{ $context | quote }}
+    wsl = {{ $wsl }}

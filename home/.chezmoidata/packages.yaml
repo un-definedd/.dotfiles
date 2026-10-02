@@ -1,0 +1,18 @@
+# Package lists on two independent axes:
+#   os:      arch | wsl | windows
+#   context: common | personal | work
+# Install scripts merge packages.<os>.common with packages.<os>.<context>.
+# Filled in during the packages step.
+packages:
+  arch:
+    common: []
+    personal: []
+    work: []
+  wsl:
+    common: []
+    personal: []
+    work: []
+  windows:
+    common: []
+    personal: []
+    work: []
