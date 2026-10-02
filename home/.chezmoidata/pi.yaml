@@ -1,0 +1,13 @@
+# Keys of ~/.pi/agent/settings.json that chezmoi enforces (see dot_pi/agent/modify_settings.json).
+# pi.common applies everywhere; pi.<context> is deep-merged on top. Keys pi writes itself
+# (e.g. lastChangelogVersion) are never touched. Lists replace, maps deep-merge.
+pi:
+  common:
+    theme: dark
+    packages:
+      - npm:pi-subagents
+      - npm:pi-web-access
+      - npm:context-mode
+  # Per-context overrides (deep-merged on top of common); empty = nothing extra enforced.
+  personal: {}
+  work: {}

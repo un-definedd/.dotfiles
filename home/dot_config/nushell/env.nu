@@ -14,19 +14,11 @@ let secrets_dir = if $is_windows {
   $nu.home-dir | path join ".config" "nushell-local"
 }
 
+# Machine-local, uncommitted NUON record of env vars; chezmoi creates it once as `{}`.
 let secrets_file = $secrets_dir | path join "secrets.nu"
-let secrets_template = $nu.default-config-dir | path join "secrets.example.nu"
-
-if not ($secrets_file | path exists) {
-  mkdir $secrets_dir
-  if ($secrets_template | path exists) {
-    cp $secrets_template $secrets_file
-  } else {
-    '{}' | save -f $secrets_file
-  }
+if ($secrets_file | path exists) {
+  open --raw $secrets_file | from nuon | load-env
 }
-
-open --raw $secrets_file | from nuon | load-env
 
 if $is_linux {
   $env.XDG_DATA_HOME = ($env.XDG_DATA_HOME? | default ($nu.home-dir | path join ".local" "share"))

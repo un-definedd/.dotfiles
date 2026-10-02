@@ -1,0 +1,44 @@
+{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+{
+  "mcpServers": {
+    "context-mode": {
+      "command": "context-mode"
+    },
+{{- if eq .context "personal" }}
+    "forgejo": {
+      "command": "forgejo-mcp",
+      "lifecycle": "lazy",
+      "args": ["--transport", "stdio", "--url", "https://codeberg.org"],
+      "env": {
+        "FORGEJO_ACCESS_TOKEN": {{ $private.forgejo_token | toJson }},
+        "FORGEJO_USER_AGENT": "forgejo-mcp/1.0.0"
+      }
+    },
+{{- end }}
+{{- if eq .context "work" }}
+    "work-jira-cloud": {
+      "url": {{ printf "%s/jira-cloud/mcp" $private.work.common_mcp_gateway | toJson }},
+      "transport": "http"
+    },
+    "work-confluence": {
+      "url": {{ printf "%s/confluence-etwiki/mcp" $private.work.common_mcp_gateway | toJson }},
+      "transport": "http"
+    },
+    "work-github": {
+      "url": {{ printf "%s/github/mcp" $private.work.common_mcp_gateway | toJson }},
+      "transport": "http"
+    },
+    "work-grafana": {
+      "url": {{ printf "%s/grafana/mcp" $private.work.obsv_mcp_gateway | toJson }},
+      "transport": "http"
+    },
+    "work-kibana-logs": {
+      "url": {{ printf "%s/logging/mcp" $private.work.obsv_mcp_gateway | toJson }},
+      "transport": "http"
+    },
+{{- end }}
+    "markitdown": {
+      "command": "markitdown-mcp"
+    }
+  }
+}

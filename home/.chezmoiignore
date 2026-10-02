@@ -1,5 +1,7 @@
 # Passphrase-wrapped age identity; decrypted by .chezmoiscripts, never placed in $HOME.
 key.txt.age
+# Encrypted values read by templates via include | decrypt.
+private.yaml.age
 
 {{- $windows := eq .chezmoi.os "windows" }}
 {{- $wsl := and (eq .chezmoi.os "linux") .wsl }}
@@ -21,6 +23,7 @@ Documents
 
 # Linux shell/CLI (Windows gets nushell, lazygit via AppData wrappers)
 .config/nushell
+.config/nushell-local
 .config/lazygit
 .fdignore
 .config/lf
