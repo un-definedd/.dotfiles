@@ -11,5 +11,3 @@ skills:
     skills: [frontend-design]
   - repo: vercel-labs/agent-skills
     skills: [web-design-guidelines]
-  - repo: safishamsi/graphify
-    skills: [graphify]
