@@ -5,7 +5,7 @@ Each bar controls its own display:
 - **Laptop bar:** Waybar's native `backlight` module reads `intel_backlight`.
   Scroll actions call `brillo` directly.
 - **Lenovo bar:** the Python helper supplies the DDC brightness status stream.
-  Scroll actions call `ddcutil --bus 12 ... --noverify` directly.
+  Scroll actions call `ddcutil --sn U533MLPB ... --noverify` directly.
 - **Click either widget:** the Python helper opens the GTK sliders for both
   displays.
 
@@ -23,9 +23,10 @@ reads do not constantly compete with scroll and slider writes.
 | `scripts/brightness` | Lenovo status stream and GTK popup |
 | `brightness-popup.css` | Popup styling |
 
-The external monitor uses the known I²C bus `12`. The Python helper accepts a
-`BRIGHTNESS_DDC_BUS` override. The direct Waybar scroll commands should also be
-updated in `config.jsonc` if the dock assigns a different bus.
+The external monitor is selected by its EDID serial (`U533MLPB`), not by I²C
+bus: the dock's DP-MST bus number changes whenever the dock is re-plugged or
+re-enumerated. If the monitor changes, update the serial in both
+`scripts/brightness` and the scroll commands in `config.jsonc`.
 
 Reload Waybar after configuration changes:
 

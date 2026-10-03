@@ -19,8 +19,8 @@
     "include": ["$HOME/.config/waybar/layout.jsonc"],
     "custom/brightness": {
       "exec": "$HOME/.config/waybar/scripts/brightness watch lenovo",
-      "on-scroll-up": "ddcutil --bus 12 setvcp 10 + 5 --noverify",
-      "on-scroll-down": "ddcutil --bus 12 setvcp 10 - 5 --noverify",
+      "on-scroll-up": "ddcutil --sn U533MLPB setvcp 10 + 5 --noverify",
+      "on-scroll-down": "ddcutil --sn U533MLPB setvcp 10 - 5 --noverify",
       "on-click": "$HOME/.config/waybar/scripts/brightness popup lenovo"
     }
   }

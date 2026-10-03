@@ -15,8 +15,8 @@ TARGETS = ("laptop", "lenovo")
 LABELS = {"laptop": "Laptop", "lenovo": "Lenovo R27q-30"}
 MINIMUM = 5
 MAXIMUM = 100
-# The dock's I2C bus is stable on this machine. Override it if the dock changes.
-DDC_BUS = os.environ.get("BRIGHTNESS_DDC_BUS", "12")
+LENOVO_SERIAL = "U533MLPB"
+DDC_DISPLAY = ("--sn", LENOVO_SERIAL)
 
 
 def command(args):
@@ -34,7 +34,7 @@ def read(target):
         return float(result.stdout.strip()), 100
 
     result = command([
-        "ddcutil", "--bus", DDC_BUS, "getvcp", "10", "--terse",
+        "ddcutil", *DDC_DISPLAY, "getvcp", "10", "--terse",
     ])
     if result.returncode:
         raise RuntimeError(result.stderr.strip() or "cannot read Lenovo brightness")
@@ -51,7 +51,7 @@ def write_command(target, value, maximum=100):
         return ["brillo", "-s", "intel_backlight", "-p", "-S", f"{value:.0f}"]
     raw = max(1, min(maximum, round(value * maximum / 100)))
     return [
-        "ddcutil", "--bus", DDC_BUS, "setvcp", "10", str(raw), "--noverify",
+        "ddcutil", *DDC_DISPLAY, "setvcp", "10", str(raw), "--noverify",
     ]
 
 
@@ -110,7 +110,7 @@ def monitor_geometry(target):
     for output in outputs:
         if target == "laptop" and output.get("name") == "eDP-1":
             return output
-        if target == "lenovo" and output.get("model") == "R27q-30" and output.get("serial") == "U533MLPB":
+        if target == "lenovo" and output.get("model") == "R27q-30" and output.get("serial") == LENOVO_SERIAL:
             return output
     raise RuntimeError(f"{LABELS[target]} is not connected")
 
@@ -388,7 +388,7 @@ def main():
             if args.target == "laptop":
                 launch(["brillo", "-s", "intel_backlight", "-p", "-A" if args.value >= 0 else "-U", str(abs(args.value))])
             else:
-                launch(["ddcutil", "--bus", DDC_BUS, "setvcp", "10", "+" if args.value >= 0 else "-", str(round(abs(args.value))), "--noverify"])
+                launch(["ddcutil", *DDC_DISPLAY, "setvcp", "10", "+" if args.value >= 0 else "-", str(round(abs(args.value))), "--noverify"])
     except (OSError, RuntimeError, ValueError) as exc:
         print(str(exc), file=sys.stderr)
         return 1
