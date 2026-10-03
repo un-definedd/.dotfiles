@@ -3,7 +3,7 @@
 Managed with [chezmoi](https://chezmoi.io). Source lives in `home/`; private values are age-encrypted
 (`home/private.yaml.age`), unlocked by `home/key.txt.age` + passphrase.
 
-Contexts: Arch = `personal`, Windows / WSL = `work`. Until merged, clone with `-b chezmoi`.
+Contexts: Arch = `personal`, Windows / WSL = `work`.
 
 ## Setup
 
@@ -18,7 +18,7 @@ Windows (non-admin PowerShell):
     irm get.scoop.sh | iex
     scoop install git
     scoop install chezmoi
-    git clone -b chezmoi https://codeberg.org/un-defined/.dotfiles.git $HOME\.dotfiles
+    git clone https://codeberg.org/un-defined/.dotfiles.git $HOME\.dotfiles
     chezmoi init --source $HOME\.dotfiles
     New-Item -ItemType Directory -Force $HOME\.config\chezmoi | Out-Null
     chezmoi age decrypt --passphrase -o $HOME\.config\chezmoi\key.txt $HOME\.dotfiles\home\key.txt.age
@@ -37,7 +37,7 @@ Linux (Arch or WSL Ubuntu, from Bash):
         sudo pacman -S --needed git chezmoi
     fi
     export PATH="$HOME/.local/bin:$PATH"
-    git clone -b chezmoi https://codeberg.org/un-defined/.dotfiles.git ~/.dotfiles
+    git clone https://codeberg.org/un-defined/.dotfiles.git ~/.dotfiles
     chezmoi init --source ~/.dotfiles
     mkdir -p ~/.config/chezmoi
     chezmoi age decrypt --passphrase -o ~/.config/chezmoi/key.txt ~/.dotfiles/home/key.txt.age
