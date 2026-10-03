@@ -1,5 +1,3 @@
-# Keys enforced in ~/.pi/agent/settings.json; every other key is left to pi.
-# pi.<context> is merged over pi.common: maps merge deeply, lists are replaced.
 pi:
   common:
     theme: dark

@@ -9,7 +9,7 @@ def main [] {
     if (open --raw $tmp | hash sha256) == $before {
       print "unchanged"
     } else {
-      open --raw $tmp | from yaml | ignore  # refuse to encrypt invalid YAML
+      open --raw $tmp | from yaml | ignore
       chezmoi encrypt --output $src $tmp
       print $"re-encrypted ($src)"
     }

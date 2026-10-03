@@ -2,7 +2,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# nushell's official apt repo; Ubuntu has no nushell package.
 if [ ! -f /etc/apt/sources.list.d/fury-nushell.list ]; then
     sudo install -d -m 0755 /etc/apt/keyrings
     curl -fsSL https://apt.fury.io/nushell/gpg.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/fury-nushell.gpg

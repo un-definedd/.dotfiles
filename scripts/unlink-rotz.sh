@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Removes symlinks under $HOME that point into this repo (rotz leftovers) so chezmoi
-# can write real files. Only the links are removed, never their targets.
 set -Eeuo pipefail
 
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)

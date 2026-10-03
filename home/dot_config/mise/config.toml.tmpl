@@ -1,4 +1,3 @@
-# Linux only: on Windows the mise prompt hook is too slow, scoop is used instead.
 [tools]
 node = "lts"
 bun = "latest"
@@ -7,8 +6,6 @@ uv = "latest"
 python = "latest"
 
 {{- if .wsl }}
-# On Arch these come from pacman: other packages depend on them and non-shell
-# launches (Hyprland keybinds, rofi/waybar scripts) only see /usr/bin.
 go = "latest"
 fd = "latest"
 ripgrep = "latest"
@@ -29,7 +26,6 @@ gum = "latest"
 "npm:context-mode" = "latest"
 "npm:agent-browser" = "latest"
 "pipx:markitdown" = { version = "latest", extras = "all" }
-# Only pre-releases exist so far, which "latest" skips.
 "pipx:markitdown-mcp" = "0.0.1a7"
 
 [settings]

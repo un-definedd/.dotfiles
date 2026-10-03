@@ -1,6 +1,3 @@
-# Removes links under the rotz/link-windows-dotfiles.ps1 destinations that point into this
-# repo (symlinks, junctions, and hard links from the linker's fallback) so chezmoi can write
-# real files. Only the link entry is removed; the repo file or directory is never touched.
 [CmdletBinding()]
 param([switch]$Apply, [string]$HomeDir = $HOME)
 
@@ -8,7 +5,6 @@ $ErrorActionPreference = 'Stop'
 
 $sep = [IO.Path]::DirectorySeparatorChar
 $repo = (Resolve-Path -LiteralPath (Split-Path -Parent $PSScriptRoot)).Path.TrimEnd($sep)
-# fsutil prints hard link names without the drive letter.
 $repoNoDrive = $repo.Substring(2)
 
 $roots = @(
@@ -67,7 +63,6 @@ $found = foreach ($root in $roots) {
 foreach ($link in $found) {
     $kind = if ($link.Item.LinkType) { $link.Item.LinkType } else { 'link' }
     if ($Apply) {
-        # Non-recursive delete removes a directory symlink/junction without following it.
         if ($link.Item.PSIsContainer) { [IO.Directory]::Delete($link.Item.FullName, $false) }
         else { [IO.File]::Delete($link.Item.FullName) }
         Write-Host "removed  [$kind] $($link.Item.FullName) -> $($link.Target)"

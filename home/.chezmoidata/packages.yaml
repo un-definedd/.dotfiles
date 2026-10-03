@@ -106,7 +106,6 @@ packages:
       - nushell
     personal: []
     work: []
-    # apt's tmux on 22.04 is 3.2a; tmux.conf needs >= 3.5 (extended-keys-format).
     tmux_source_version: "3.5a"
 
   windows:
@@ -161,6 +160,5 @@ packages:
       - extras/bruno
       - extras/altair
       - nonportable/pgadmin4-np
-    # Installed with pwsh so they land in PowerShell 7's module path, not 5.1's.
     powershell_modules:
       - Microsoft.WinGet.CommandNotFound
