@@ -7,14 +7,9 @@ private.yaml.age
 .config/wlogout/colors.css
 .config/cava/config
 .config/wezterm/wallust.lua
-.config/lazygit/wallust.yml
-.config/delta/wallust.gitconfig
-.config/nushell/wallust.nuon
 .config/rofi/wallust.rasi
 .config/hypr/hyprlock-colors.conf
 .config/swaync/colors.css
-.config/tmux/wallust.conf
-.config/fzf/wallust
 .config/yasb/wallust.css
 AppData/Roaming/nushell/wallust.nuon
 AppData/Local/lazygit/wallust.yml
@@ -33,6 +28,15 @@ AppData/Local/lazygit/state.yml
 {{- $windows := eq .chezmoi.os "windows" }}
 {{- $wsl := and (eq .chezmoi.os "linux") .wsl }}
 {{- $arch := and (eq .chezmoi.os "linux") (not .wsl) }}
+
+{{- if not $wsl }}
+.cache/wallust-wsl
+.config/lazygit/wallust.yml
+.config/delta/wallust.gitconfig
+.config/nushell/wallust.nuon
+.config/tmux/wallust.conf
+.config/fzf/wallust
+{{- end }}
 
 {{- if not $windows }}
 AppData

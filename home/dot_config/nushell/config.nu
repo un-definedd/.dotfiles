@@ -20,12 +20,15 @@ $env.config.hooks.pre_prompt = $env.config.hooks.pre_prompt | append {
   code: {||
     let file = $nu.default-config-dir | path join "wallust.nuon"
     if not ($file | path exists) { return }
-    let modified = ls $file | get 0.modified
+    let modified = ls ($file | path expand) | get 0.modified
     if $modified == $env.WALLUST_MODIFIED? { return }
     let wal = open $file
     $env.WALLUST_MODIFIED = $modified
     $env.WALLUST_PROMPT = $wal.prompt
     $env.config.color_config = $env.config.color_config | merge $wal.color_config
+    if ($env.TMUX? | is-not-empty) {
+      ^tmux source-file -q ($nu.home-dir | path join ".config" "tmux" "wallust.conf")
+    }
     $env.PROMPT_INDICATOR_VI_INSERT = $"(ansi $wal.prompt.indicator): (ansi reset)"
     $env.PROMPT_INDICATOR_VI_NORMAL = $"(ansi $wal.prompt.indicator)> (ansi reset)"
     $env.PROMPT_COMMAND = {||
