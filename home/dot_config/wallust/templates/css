@@ -1,4 +1,5 @@
 @define-color background {{background}};
+@define-color foreground {{foreground}};
 @define-color cursor {{cursor}};
 
 @define-color color0 {{color0}};

@@ -1,4 +1,4 @@
-@import "~/.cache/wal/colors-rofi-dark"
+@import "~/.config/rofi/wallust.rasi"
 
 * {
   font:	"JetBrainsMono Nerd Font Mono 10";

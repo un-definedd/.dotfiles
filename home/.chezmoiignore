@@ -10,6 +10,8 @@ private.yaml.age
 .config/lazygit/wallust.yml
 .config/delta/wallust.gitconfig
 .config/nushell/wallust.nuon
+.config/rofi/wallust.rasi
+.config/hypr/hyprlock-colors.conf
 .config/nushell/history.txt
 .config/nushell/mise.nu
 .config/lazygit/state.yml

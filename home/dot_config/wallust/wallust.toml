@@ -52,6 +52,8 @@ wezterm = { template = 'wezterm.lua', target = '~/.config/wezterm/wallust.lua' }
 lazygit = { template = 'lazygit.yml', target = '~/.config/lazygit/wallust.yml' }
 delta = { template = 'delta.gitconfig', target = '~/.config/delta/wallust.gitconfig' }
 nushell = { template = 'nushell.nuon', target = '~/.config/nushell/wallust.nuon' }
+rofi = { template = 'rofi.rasi', target = '~/.config/rofi/wallust.rasi' }
+hyprlock = { template = 'hyprlock.conf', target = '~/.config/hypr/hyprlock-colors.conf' }
 
 [hooks]
 # Run commands when wallust is invoked. Useful to avoid scripting.

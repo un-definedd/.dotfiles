@@ -4,7 +4,7 @@ configuration {
 	window-format:              "{w} · {c} · {t}";
 }
 
-@import "~/.cache/wal/colors-rofi-dark"
+@import "~/.config/rofi/wallust.rasi"
 
 /*****----- Global Properties -----*****/
 * {

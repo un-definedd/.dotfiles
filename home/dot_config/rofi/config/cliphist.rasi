@@ -2,7 +2,7 @@ configuration {
   show-icons: false;
 }
 
-@import "~/.cache/wal/colors-rofi-dark"
+@import "~/.config/rofi/wallust.rasi"
 
 * {
   border: 0;

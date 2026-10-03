@@ -3,7 +3,7 @@ configuration {
   drun-display-format: "{icon} {name}";
 }
 
-@import "~/.cache/wal/colors-rofi-dark"
+@import "~/.config/rofi/wallust.rasi"
 
 * {
   border: 0;
