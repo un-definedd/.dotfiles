@@ -7,6 +7,7 @@ alt + shift + c         : taskkill /f /im whkd.exe && Start-Process whkd -Window
 alt + shift + r         : pwsh -NoProfile -WindowStyle Hidden -Command '& "$env:USERPROFILE\.config\scripts\restart_all.ps1"'
 ctrl + alt + h          : shutdown /h # Hibernate
 alt + shift + y         : yasbc reload
+alt + shift + w         : & "$env:USERPROFILE\.local\bin\set_wall.ps1"
 alt + shift + t         : komorebic manage
 alt + shift + q         : komorebic stop
 alt + shift + space     : komorebic toggle-float

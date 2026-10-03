@@ -12,6 +12,8 @@
   --separator: #5f5544;
 }
 
+@import "wallust.css";
+
 * {
   font-family: "JetBrainsMono NFP";
   font-size: 13px;

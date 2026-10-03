@@ -21,6 +21,12 @@ Set-PSReadLineOption -ShowToolTips
 Set-PSReadLineOption -Colors @{ InlinePrediction = "`e[3;2;6m" }
 
 # Fzf
+$fzfOpts = Join-Path $HOME '.config/fzf/wallust'
+if (Test-Path $fzfOpts) { $env:FZF_DEFAULT_OPTS_FILE = $fzfOpts }
+$lazygitDir = Join-Path $env:LOCALAPPDATA 'lazygit'
+if (Test-Path (Join-Path $lazygitDir 'wallust.yml')) {
+  $env:LG_CONFIG_FILE = (Join-Path $lazygitDir 'config.yml') + ',' + (Join-Path $lazygitDir 'wallust.yml')
+}
 Import-Module PSFzf
 Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+f' -PSReadlineChordReverseHistory 'Ctrl+r'
 Set-PsFzfOption -EnableFd:$true

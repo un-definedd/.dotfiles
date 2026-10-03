@@ -44,6 +44,19 @@ palette = "saliencedark"
 #no_hooks = true
 
 [templates]
+{{- if eq .chezmoi.os "windows" }}
+wezterm = { template = 'wezterm.lua', target = '~/.config/wezterm/wallust.lua' }
+delta = { template = 'delta.gitconfig', target = '~/.config/delta/wallust.gitconfig' }
+nushell = { template = 'nushell.nuon', target = '~/AppData/Roaming/nushell/wallust.nuon' }
+lazygit = { template = 'lazygit.yml', target = '~/AppData/Local/lazygit/wallust.yml' }
+fzf = { template = 'fzf', target = '~/.config/fzf/wallust' }
+yasb = { template = 'yasb.css', target = '~/.config/yasb/wallust.css' }
+wsl-delta = { template = 'delta.gitconfig', target = '~/.cache/wallust-wsl/.config/delta/wallust.gitconfig' }
+wsl-nushell = { template = 'nushell.nuon', target = '~/.cache/wallust-wsl/.config/nushell/wallust.nuon' }
+wsl-lazygit = { template = 'lazygit.yml', target = '~/.cache/wallust-wsl/.config/lazygit/wallust.yml' }
+wsl-fzf = { template = 'fzf', target = '~/.cache/wallust-wsl/.config/fzf/wallust' }
+wsl-tmux = { template = 'tmux.conf', target = '~/.cache/wallust-wsl/.config/tmux/wallust.conf' }
+{{- else }}
 hyprland = { template = 'hyprland', target = '~/.config/hypr/conf/colors.lua' }
 cava = { template = 'cava', target = '~/.config/cava/config' }
 wlogout = { template = 'css', target = '~/.config/wlogout/colors.css' }
@@ -57,6 +70,7 @@ rofi = { template = 'rofi.rasi', target = '~/.config/rofi/wallust.rasi' }
 hyprlock = { template = 'hyprlock.conf', target = '~/.config/hypr/hyprlock-colors.conf' }
 tmux = { template = 'tmux.conf', target = '~/.config/tmux/wallust.conf' }
 fzf = { template = 'fzf', target = '~/.config/fzf/wallust' }
+{{- end }}
 
 [hooks]
 # Run commands when wallust is invoked. Useful to avoid scripting.

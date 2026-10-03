@@ -1,7 +1,7 @@
 local wezterm = require("wezterm")
 local act = wezterm.action
 
-local wallust_path = wezterm.config_dir .. "/wallust.lua"
+local wallust_path = wezterm.home_dir .. "/.config/wezterm/wallust.lua"
 local ok, wal = pcall(dofile, wallust_path)
 if ok then
 	wezterm.add_to_config_reload_watch_list(wallust_path)
