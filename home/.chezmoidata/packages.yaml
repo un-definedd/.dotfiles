@@ -135,6 +135,7 @@ packages:
       - main/make
       - main/mingw
       - main/pwsh
+      - extras/psfzf
       - main/pi-coding-agent
       - extras/idea
       - extras/vscode
@@ -154,3 +155,6 @@ packages:
       - extras/bruno
       - extras/altair
       - nonportable/pgadmin4-np
+    # Installed with pwsh so they land in PowerShell 7's module path, not 5.1's.
+    powershell_modules:
+      - Microsoft.WinGet.CommandNotFound

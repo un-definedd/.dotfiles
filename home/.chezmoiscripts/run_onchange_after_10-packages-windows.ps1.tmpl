@@ -30,6 +30,17 @@ foreach ($package in $packages) {
     }
 }
 
+$modules = @(
+{{- range .packages.windows.powershell_modules }}
+    {{ . | squote }}
+{{- end }}
+)
+
+foreach ($module in $modules) {
+    pwsh -NoProfile -Command "if (-not (Get-Module -ListAvailable -Name '$module')) { Install-Module -Name '$module' -Scope CurrentUser -Force }"
+    if ($LASTEXITCODE -ne 0) { $failed += "${module}: Install-Module failed ($LASTEXITCODE)" }
+}
+
 foreach ($item in $failed) { Write-Warning "FAILED: $item" }
 if ($failed.Count) { exit 1 }
 {{ end -}}

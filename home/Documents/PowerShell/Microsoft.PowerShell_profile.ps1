@@ -6,9 +6,6 @@
 [console]::InputEncoding = [console]::OutputEncoding = New-Object System.Text.UTF8Encoding
 
 ########### Initialize modules ##############
-# Starship
-Invoke-Expression (&starship init powershell)
-
 # PSReadLine
 Import-Module PSReadLine
 Set-PSReadLineOption -PredictionSource History
