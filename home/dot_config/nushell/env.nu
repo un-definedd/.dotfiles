@@ -19,6 +19,10 @@ if $is_linux {
   $env.XDG_CACHE_HOME = ($env.XDG_CACHE_HOME? | default ($nu.home-dir | path join ".cache"))
   $env.XDG_STATE_HOME = ($env.XDG_STATE_HOME? | default ($nu.home-dir | path join ".local" "state"))
   path add ($env.XDG_DATA_HOME | path join "mise" "shims")
+  let lazygit_dir = $nu.home-dir | path join ".config" "lazygit"
+  if ($lazygit_dir | path join "wallust.yml" | path exists) {
+    $env.LG_CONFIG_FILE = ["config.yml" "wallust.yml"] | each {|f| $lazygit_dir | path join $f } | str join ","
+  }
 } else if $is_windows {
   $env.SCOOP = ($env.SCOOP? | default ($nu.home-dir | path join "scoop"))
   $env.JAVA_HOME = ($env.JAVA_HOME? | default ($env.SCOOP | path join "apps" "openjdk11" "current"))

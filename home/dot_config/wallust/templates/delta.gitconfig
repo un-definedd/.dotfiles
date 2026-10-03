@@ -1,0 +1,11 @@
+[delta]
+    plus-style = syntax "{{ "#1f5f1f" | blend(color1) | blend("#1f5f1f") }}"
+    plus-emph-style = syntax "{{ "#2f8f2f" | blend(color1) | blend("#2f8f2f") }}"
+    minus-style = syntax "{{ "#7a1f1f" | blend(color1) | blend("#7a1f1f") }}"
+    minus-emph-style = syntax "{{ "#b02a2a" | blend(color1) | blend("#b02a2a") }}"
+    line-numbers-left-style = "{{foreground | darken(0.4)}}"
+    line-numbers-right-style = "{{foreground | darken(0.4)}}"
+    line-numbers-zero-style = "{{foreground | darken(0.4)}}"
+    file-style = "{{color7}}" bold
+    file-decoration-style = "{{color7}}" ul
+    hunk-header-decoration-style = "{{foreground | darken(0.4)}}" box

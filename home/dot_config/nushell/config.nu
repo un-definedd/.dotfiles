@@ -16,6 +16,27 @@ if ($env.WSL_DISTRO_NAME? | is-not-empty) {
   $env.PROMPT_COMMAND = {|| $"[WSL] (do $original_prompt)" }
 }
 
+$env.config.hooks.pre_prompt = $env.config.hooks.pre_prompt | append {
+  code: {||
+    let file = $nu.default-config-dir | path join "wallust.nuon"
+    if not ($file | path exists) { return }
+    let modified = ls $file | get 0.modified
+    if $modified == $env.WALLUST_MODIFIED? { return }
+    let wal = open $file
+    $env.WALLUST_MODIFIED = $modified
+    $env.WALLUST_PROMPT = $wal.prompt
+    $env.config.color_config = $env.config.color_config | merge $wal.color_config
+    $env.PROMPT_INDICATOR_VI_INSERT = $"(ansi $wal.prompt.indicator): (ansi reset)"
+    $env.PROMPT_INDICATOR_VI_NORMAL = $"(ansi $wal.prompt.indicator)> (ansi reset)"
+    $env.PROMPT_COMMAND = {||
+      let p = $env.WALLUST_PROMPT
+      let dir = if ($env.PWD | str starts-with $nu.home-dir) { $env.PWD | str replace $nu.home-dir "~" } else { $env.PWD }
+      let sep = $"(ansi reset)(ansi $p.separator)/(ansi reset)(ansi $p.path)"
+      $"(ansi $p.path)($dir | str replace --all "/" $sep)(ansi reset)"
+    }
+  }
+}
+
 alias et = exit
 alias ll = ls -l
 alias lg = lazygit

@@ -6,6 +6,10 @@ private.yaml.age
 .config/waybar/colors.css
 .config/wlogout/colors.css
 .config/cava/config
+.config/wezterm/wallust.lua
+.config/lazygit/wallust.yml
+.config/delta/wallust.gitconfig
+.config/nushell/wallust.nuon
 .config/nushell/history.txt
 .config/nushell/mise.nu
 .config/lazygit/state.yml

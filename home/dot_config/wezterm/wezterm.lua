@@ -1,12 +1,27 @@
 local wezterm = require("wezterm")
 local act = wezterm.action
 
+local wallust_path = wezterm.config_dir .. "/wallust.lua"
+local ok, wal = pcall(dofile, wallust_path)
+if ok then
+	wezterm.add_to_config_reload_watch_list(wallust_path)
+else
+	wal = {
+		background = "#000000",
+		surface = "#32302f",
+		accent = "#d4be98",
+		muted = "#909090",
+		dim = "#7c6f64",
+		status = "#928374",
+	}
+end
+
 -- Status bar right info
 wezterm.on("update-right-status", function(window, _)
 	local date = wezterm.strftime(" %A, %B %-d, %I:%M %p ")
 
 	window:set_right_status(wezterm.format({
-		{ Foreground = { Color = "#928374" } },
+		{ Foreground = { Color = wal.status } },
 		{ Text = date },
 	}))
 end)
@@ -123,13 +138,15 @@ return {
 
 	-- Colors
 	colors = {
-		background = "#000000",
+		foreground = wal.foreground,
+		background = wal.background,
+		selection_bg = wal.selection,
 		tab_bar = {
-			background = "#000000",
+			background = wal.background,
 
 			active_tab = {
-				bg_color = "#000000",
-				fg_color = "#d4be98",
+				bg_color = wal.background,
+				fg_color = wal.accent,
 				intensity = "Bold",
 				underline = "None",
 				italic = true,
@@ -137,8 +154,8 @@ return {
 			},
 
 			inactive_tab = {
-				bg_color = "#000000",
-				fg_color = "#7c6f64",
+				bg_color = wal.background,
+				fg_color = wal.dim,
 				intensity = "Half",
 				underline = "None",
 				italic = false,
@@ -146,8 +163,8 @@ return {
 			},
 
 			inactive_tab_hover = {
-				bg_color = "#32302f",
-				fg_color = "#909090",
+				bg_color = wal.surface,
+				fg_color = wal.muted,
 				italic = true,
 			},
 		},
