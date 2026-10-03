@@ -1,0 +1,27 @@
+{
+    "version": "0.1.2",
+    "description": "Focus follows mouse for Windows",
+    "homepage": "https://github.com/LGUG2Z/masir",
+    "license": {
+        "identifier": "Komorebi",
+        "url": "https://github.com/LGUG2Z/masir/blob/master/LICENSE.md"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/LGUG2Z/masir/releases/download/v0.1.2/masir-0.1.2-x86_64-pc-windows-msvc.zip",
+            "hash": "66f69cc063a22cffebcd230b8529991e3ddd1e450bd941ebe3662582ab78051d"
+        }
+    },
+    "bin": "masir.exe",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/LGUG2Z/masir/releases/download/v$version/masir-$version-x86_64-pc-windows-msvc.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "version": "3.5.2",
+    "description": "Generate a 16 color scheme based on an image",
+    "homepage": "https://codeberg.org/explosion-mental/wallust",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://codeberg.org/explosion-mental/wallust/releases/download/3.5.2/wallust-3.5.2-x86_64-pc-windows-gnu.tar.gz",
+            "hash": "0f06d38ce329c9d0e26447eef63ba09ab2f3255663814986213cd7061f596e4f"
+        }
+    },
+    "bin": "wallust.exe",
+    "checkver": {
+        "url": "https://codeberg.org/api/v1/repos/explosion-mental/wallust/releases/latest",
+        "jsonpath": "$.tag_name"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://codeberg.org/explosion-mental/wallust/releases/download/$version/wallust-$version-x86_64-pc-windows-gnu.tar.gz"
+            }
+        }
+    }
+}

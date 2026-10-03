@@ -9,6 +9,12 @@ if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
     $env:PATH = "$scoopRoot/shims;$env:PATH"
 }
 
+$bucketUrls = @{
+{{- range $name, $url := .packages.windows.buckets }}
+    {{ $name | squote }} = {{ $url | squote }}
+{{- end }}
+}
+
 $packages = @(
 {{- range concat .packages.windows.common (index .packages.windows .context) }}
     {{ . | squote }}
@@ -20,7 +26,11 @@ foreach ($package in $packages) {
     if (Test-Path "$scoopRoot/apps/$name/current") { continue }
     try {
         if (-not (Test-Path "$scoopRoot/buckets/$bucket")) {
-            scoop bucket add $bucket
+            if ($bucketUrls.ContainsKey($bucket)) {
+                scoop bucket add $bucket $bucketUrls[$bucket]
+            } else {
+                scoop bucket add $bucket
+            }
             if ($LASTEXITCODE -ne 0) { throw "bucket add failed ($LASTEXITCODE)" }
         }
         scoop install $package
