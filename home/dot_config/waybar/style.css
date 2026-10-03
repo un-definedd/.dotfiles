@@ -51,11 +51,18 @@ tooltip label {
 }
 
 #workspaces button.active {
-  color: @color15;
+  color: @color6;
+  background: alpha(@color15, 0.08);
 }
 
 #workspaces button:hover {
-  color: @color6;
+  color: @color15;
+  background: none;
+  box-shadow: none;
+}
+
+#workspaces button.active:hover {
+  background: alpha(@color15, 0.08);
 }
 
 #custom-separator {

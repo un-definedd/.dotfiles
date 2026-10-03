@@ -58,12 +58,15 @@
 }
 
 .komorebi-workspaces .ws-btn:hover {
-  color: var(--accent);
+  color: var(--bright);
+  background-color: transparent;
 }
 
 .komorebi-workspaces .ws-btn.active,
 .komorebi-workspaces .ws-btn.active_empty {
-  color: var(--bright);
+  color: var(--accent);
+  background-color: var(--hover);
+  border-radius: 4px;
 }
 
 .komorebi-workspaces .ws-btn.populated .label {
