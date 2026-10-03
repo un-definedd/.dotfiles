@@ -9,7 +9,7 @@
   --urgent: #ea6962;
   --hover: rgba(212, 190, 152, 0.08);
   --selected: rgba(212, 190, 152, 0.14);
-  --separator: rgba(212, 190, 152, 0.2);
+  --separator: rgba(212, 190, 152, 0.4);
 }
 
 * {
@@ -44,8 +44,8 @@
 .brightness-widget,
 .volume-widget,
 .wifi-widget {
-  margin: 9px 0;
-  border-right: 1px solid var(--separator);
+  margin: 8px 0;
+  border-right: 2px solid var(--separator);
 }
 
 .komorebi-workspaces .ws-btn {
