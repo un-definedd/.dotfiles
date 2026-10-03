@@ -39,6 +39,16 @@
 
 [core]
     editor = nvim
+    pager = delta
+
+[delta]
+    navigate = true
+    dark = true
+    line-numbers = true
+    syntax-theme = gruvbox-dark
+
+[interactive]
+    diffFilter = delta --color-only
 
 {{- if eq .context "personal" }}
 
@@ -66,6 +76,8 @@
     autoUpdate = true
 
 [diff]
+    algorithm = histogram
+    colorMoved = default
     tool = difftastic
 
 [difftool]

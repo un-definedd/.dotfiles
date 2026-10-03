@@ -26,6 +26,7 @@ packages:
       - eza
       - lf
       - lazygit
+      - git-delta
       - github-cli
       - neovim
       - glow
@@ -122,6 +123,7 @@ packages:
       - main/gh
       - main/bat
       - extras/lazygit
+      - main/delta
       - main/winfetch
       - main/lf
       - main/neovim
