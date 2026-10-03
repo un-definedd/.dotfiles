@@ -1,6 +1,23 @@
 key.txt.age
 private.yaml.age
 
+.config/hypr/conf/colors.lua
+.config/hypr/conf/monitor.lua
+.config/waybar/colors.css
+.config/wlogout/colors.css
+.config/cava/config
+.config/nushell/history.txt
+.config/nushell/mise.nu
+.config/lazygit/state.yml
+AppData/Roaming/nushell/history.txt
+AppData/Roaming/nushell/mise.nu
+AppData/Local/lazygit/state.yml
+.zoxide.nu
+.pi/agent/*
+!.pi/agent/settings.json
+!.pi/agent/mcp.json
+!.pi/agent/keybindings.json
+
 {{- $windows := eq .chezmoi.os "windows" }}
 {{- $wsl := and (eq .chezmoi.os "linux") .wsl }}
 {{- $arch := and (eq .chezmoi.os "linux") (not .wsl) }}

@@ -50,20 +50,6 @@ Linux (Arch or WSL Ubuntu, from Bash):
 
 Start a new login session afterwards. Terminal profiles must not explicitly launch Bash.
 
-Coming from rotz? Before `chezmoi apply`, remove its links (without `--apply` / `-Apply` = dry run):
-
-Linux / WSL:
-
-```sh
-bash ~/.dotfiles/scripts/unlink-rotz.sh --apply
-```
-
-Windows:
-
-```powershell
-& $HOME\.dotfiles\scripts\unlink-rotz.ps1 -Apply
-```
-
 ## Day to day
 
 | Task | Command |
