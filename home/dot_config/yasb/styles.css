@@ -1,15 +1,15 @@
 :root {
-  --bg: rgba(0, 0, 0, 0.75);
-  --popup: rgba(20, 20, 20, 0.92);
+  --bg: #000000bf;
+  --popup: #141414eb;
   --fg: #d4be98;
   --bright: #ddc7a1;
   --muted: #a89984;
   --dim: #7c6f64;
   --accent: #d8a657;
   --urgent: #ea6962;
-  --hover: rgba(212, 190, 152, 0.08);
-  --selected: rgba(212, 190, 152, 0.14);
-  --separator: rgba(212, 190, 152, 0.4);
+  --hover: #d4be9814;
+  --selected: #d4be9824;
+  --separator: #5f5544;
 }
 
 * {
@@ -45,7 +45,7 @@
 .volume-widget,
 .wifi-widget {
   margin: 8px 0;
-  border-right: 2px solid var(--separator);
+  border-right: 1px solid var(--separator);
 }
 
 .komorebi-workspaces .ws-btn {
