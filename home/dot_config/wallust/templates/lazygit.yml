@@ -11,14 +11,14 @@ gui:
     optionsTextColor:
       - "{{color6}}"
     selectedLineBgColor:
-      - "{{color1}}"
+      - "{{color1 | darken(0.2)}}"
     inactiveViewSelectedLineBgColor:
-      - "{{color1 | darken(0.3)}}"
+      - "{{color1 | darken(0.4)}}"
     cherryPickedCommitFgColor:
       - "{{color7}}"
     cherryPickedCommitBgColor:
-      - "{{color1}}"
+      - "{{color1 | darken(0.2)}}"
     markedBaseCommitFgColor:
       - "{{color7}}"
     markedBaseCommitBgColor:
-      - "{{color1}}"
+      - "{{color1 | darken(0.2)}}"
