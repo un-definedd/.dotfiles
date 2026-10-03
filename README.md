@@ -37,11 +37,17 @@ git clone https://codeberg.org/un-defined/.dotfiles.git ~/.dotfiles
 
 ```sh
 chezmoi init --source ~/.dotfiles   # asks for context: work | personal
-chezmoi diff                        # first chezmoi command asks for the key passphrase
-chezmoi apply                       # links configs, installs packages and tools
 ```
 
-The passphrase decrypts `home/key.txt.age` to `~/.config/chezmoi/key.txt` (once per machine).
+Decrypt the age key once (asks for the passphrase):
+
+```sh
+mkdir -p ~/.config/chezmoi && chezmoi age decrypt --passphrase -o ~/.config/chezmoi/key.txt ~/.dotfiles/home/key.txt.age && chmod 600 ~/.config/chezmoi/key.txt
+```
+
+```powershell
+New-Item -ItemType Directory -Force $HOME\.config\chezmoi | Out-Null; chezmoi age decrypt --passphrase -o $HOME\.config\chezmoi\key.txt $HOME\.dotfiles\home\key.txt.age
+```
 
 Coming from rotz? Remove its links first (dry run, then apply):
 
@@ -50,7 +56,12 @@ bash ~/.dotfiles/scripts/unlink-rotz.sh --apply      # Linux / WSL
 ```
 
 ```powershell
-& ~\.dotfiles\scripts\unlink-rotz.ps1 -Apply         # Windows
+& $HOME\.dotfiles\scripts\unlink-rotz.ps1 -Apply     # Windows
+```
+
+```sh
+chezmoi diff                        # review
+chezmoi apply                       # configs, packages and tools
 ```
 
 ## 3. Nushell as login shell (Linux / WSL)

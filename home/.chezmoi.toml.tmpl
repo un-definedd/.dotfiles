@@ -6,26 +6,13 @@
 {{-   end -}}
 {{- end -}}
 
-{{- $key := joinPath .chezmoi.homeDir ".config" "chezmoi" "key.txt" -}}
-{{- $wrapped := joinPath .chezmoi.homeDir ".dotfiles" "home" "key.txt.age" -}}
 sourceDir = {{ joinPath .chezmoi.homeDir ".dotfiles" | quote }}
 encryption = "age"
 
 [age]
-    identity = {{ $key | quote }}
+    identity = {{ joinPath .chezmoi.homeDir ".config" "chezmoi" "key.txt" | quote }}
     recipient = "age12a3q0pmspcgwllxdmungrxuzx0wzepmyhc38qc6pddqkr0pgte6qhp7j5k"
 
 [data]
     context = {{ $context | quote }}
     wsl = {{ $wsl }}
-
-# Runs before any template is read, so the first command on a new machine
-# (diff, apply, ...) asks for the passphrase and writes the age key.
-[hooks.read-source-state.pre]
-{{- if eq .chezmoi.os "windows" }}
-    command = "powershell"
-    args = ["-NoProfile", "-Command", {{ printf "if (-not (Test-Path '%s')) { New-Item -ItemType Directory -Force '%s' | Out-Null; & '%s' age decrypt --passphrase --output '%s' '%s'; exit $LASTEXITCODE }" $key (dir $key) .chezmoi.executable $key $wrapped | quote }}]
-{{- else }}
-    command = "sh"
-    args = ["-c", {{ printf "test -f '%s' || { mkdir -p '%s' && '%s' age decrypt --passphrase --output '%s' '%s' && chmod 600 '%s'; }" $key (dir $key) .chezmoi.executable $key $wrapped $key | quote }}]
-{{- end }}
