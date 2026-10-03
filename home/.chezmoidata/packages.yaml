@@ -16,6 +16,20 @@ packages:
       - nushell
       - tmux
       - mise
+      - go
+      - rust
+      - fd
+      - ripgrep
+      - bat
+      - fzf
+      - zoxide
+      - eza
+      - lf
+      - lazygit
+      - neovim
+      - glow
+      - gum
+      - sesh-bin
       - kanata-bin
       - wezterm
       - cava

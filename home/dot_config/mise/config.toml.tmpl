@@ -2,12 +2,15 @@
 [tools]
 node = "lts"
 bun = "latest"
-go = "latest"
 java = "temurin-11"
 uv = "latest"
 python = "latest"
-rust = "stable"
 
+{{- if .wsl }}
+# On Arch these come from pacman: other packages depend on them and non-shell
+# launches (Hyprland keybinds, rofi/waybar scripts) only see /usr/bin.
+go = "latest"
+rust = "stable"
 fd = "latest"
 ripgrep = "latest"
 bat = "latest"
@@ -20,8 +23,6 @@ neovim = "latest"
 glow = "latest"
 gum = "latest"
 sesh = "latest"
-{{- if .wsl }}
-# Arch installs nushell from pacman because it is the login shell.
 nushell = "latest"
 {{- end }}
 
