@@ -26,6 +26,7 @@ packages:
       - eza
       - lf
       - lazygit
+      - github-cli
       - neovim
       - glow
       - gum
