@@ -42,10 +42,10 @@ packages:
       - hyprlock
       - hyprpolkitagent
       - hyprdynamicmonitors-bin
-      - waybar
+      - waybar-cava
       - swaync
       - wlogout
-      - rofi-wayland
+      - rofi
       - rofimoji
       - swappy
       - wev
