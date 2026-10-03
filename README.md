@@ -11,7 +11,7 @@ variables:
   profile: windows-personal
 ```
 
-Profiles: `windows-personal`, `windows-work`, `linux-personal`, `wsl`.
+Profiles: `windows-personal`, `windows-work`, `linux-personal`, `wsl-work`.
 
 ## Install Rotz
 

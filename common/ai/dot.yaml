@@ -10,5 +10,5 @@ windows[config.variables.profile="windows-personal"]|windows[config.variables.pr
 linux[config.variables.profile="linux-personal"]:
   installs: 'bash "{{ config.dotfiles }}/linux/install-arch-profile.sh" ai'
 
-linux[config.variables.profile="wsl"]:
+linux[config.variables.profile="wsl-work"]:
   installs: false
