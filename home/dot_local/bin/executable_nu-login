@@ -1,4 +1,0 @@
-#!/bin/sh
-# Login shell on WSL: a mise shim cannot be one, login passes argv[0] as "-nu" and mise
-# picks the tool from argv[0].
-exec "$HOME/.local/share/mise/shims/nu" --login "$@"

@@ -103,6 +103,7 @@ packages:
       - tldr
       - ffmpeg
       - neofetch
+      - nushell
     personal: []
     work: []
     # apt's tmux on 22.04 is 3.2a; tmux.conf needs >= 3.5 (extended-keys-format).

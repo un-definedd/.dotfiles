@@ -29,8 +29,6 @@ Documents
 {{- if $wsl }}
 .config/kanata
 .ideavimrc
-{{- else }}
-.local/bin/nu-login
 {{- end }}
 
 {{- if not $arch }}

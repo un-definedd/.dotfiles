@@ -33,10 +33,8 @@ Linux (Arch or WSL Ubuntu, from Bash):
     if grep -qi microsoft /proc/sys/kernel/osrelease; then
         sudo apt update && sudo apt install -y git curl
         sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin
-        nu_shell=~/.local/bin/nu-login
     else
         sudo pacman -S --needed git chezmoi
-        nu_shell=/usr/bin/nu
     fi
     export PATH="$HOME/.local/bin:$PATH"
     git clone -b chezmoi https://codeberg.org/un-defined/.dotfiles.git ~/.dotfiles
@@ -45,8 +43,8 @@ Linux (Arch or WSL Ubuntu, from Bash):
     chezmoi age decrypt --passphrase -o ~/.config/chezmoi/key.txt ~/.dotfiles/home/key.txt.age
     chmod 600 ~/.config/chezmoi/key.txt
     chezmoi apply
-    grep -Fxq "$nu_shell" /etc/shells || echo "$nu_shell" | sudo tee -a /etc/shells
-    chsh -s "$nu_shell"
+    grep -Fxq /usr/bin/nu /etc/shells || echo /usr/bin/nu | sudo tee -a /etc/shells
+    chsh -s /usr/bin/nu
 }
 ```
 
