@@ -33,7 +33,7 @@ Linux (Arch or WSL Ubuntu, from Bash):
     if grep -qi microsoft /proc/sys/kernel/osrelease; then
         sudo apt update && sudo apt install -y git curl
         sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin
-        nu_shell=~/.local/share/mise/shims/nu
+        nu_shell=~/.local/bin/nu-login
     else
         sudo pacman -S --needed git chezmoi
         nu_shell=/usr/bin/nu
