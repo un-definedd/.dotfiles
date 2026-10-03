@@ -37,6 +37,10 @@ packages:
       - visual-studio-code-bin
       - intellij-idea-community-edition
       - wallust
+      - ttf-jetbrains-mono-nerd
+      - ttf-jetbrains-mono
+      - ttf-nerd-fonts-symbols
+      - noto-fonts-emoji
       - hyprland
       - hyprpicker
       - hypridle
@@ -141,6 +145,9 @@ packages:
       - extras/vscode
       - extras/wezterm
       - nerd-fonts/JetBrainsMono-NF
+      - nerd-fonts/JetBrainsMono-NF-Mono
+      - nerd-fonts/JetBrainsMono-NF-Propo
+      - nerd-fonts/JetBrains-Mono
       - extras/komorebi
       - extras/whkd
       - extras/kanata
