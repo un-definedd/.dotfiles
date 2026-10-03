@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+winhome=$(cd /mnt/c && cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')
+src="$(wslpath -u "$winhome")/.cache/wallust-wsl"
+
+if [ ! -d "$src" ]; then
+	echo "No colours in $src. Run set_wall on Windows first." >&2
+	exit 1
+fi
+
+copy() {
+	mkdir -p "$(dirname "$2")"
+	cp --remove-destination "$src/$1" "$2"
+}
+
+copy delta.gitconfig ~/.config/delta/wallust.gitconfig
+copy nushell.nuon ~/.config/nushell/wallust.nuon
+copy lazygit.yml ~/.config/lazygit/wallust.yml
+copy fzf ~/.config/fzf/wallust
+copy tmux.conf ~/.config/tmux/wallust.conf
+
+tmux source-file -q ~/.config/tmux/wallust.conf 2>/dev/null || true
