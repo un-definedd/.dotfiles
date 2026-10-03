@@ -29,8 +29,6 @@ Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+f' -PSReadlineChordReverseHistory
 Set-PsFzfOption -EnableFd:$true
 Set-PsFzfOption -TabExpansion
 
-fnm env --use-on-cd | Out-String | Invoke-Expression
-
 
 Invoke-Expression (& {
     $hook = if ($PSVersionTable.PSVersion.Major -lt 6) {

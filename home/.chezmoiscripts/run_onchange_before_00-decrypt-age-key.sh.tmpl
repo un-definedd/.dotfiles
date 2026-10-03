@@ -1,6 +1,5 @@
 {{ if ne .chezmoi.os "windows" -}}
 #!/bin/sh
-# Decrypt the passphrase-wrapped age identity once, before encrypted files are applied.
 set -eu
 key="{{ joinPath .chezmoi.homeDir ".config" "chezmoi" "key.txt" }}"
 if [ ! -f "$key" ]; then

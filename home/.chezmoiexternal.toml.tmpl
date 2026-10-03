@@ -1,0 +1,11 @@
+{{- if eq .chezmoi.os "linux" }}
+{{-   range regexFindAll "(?m)^set -g @plugin '[^']+'" (include "dot_config/tmux/tmux.conf") -1 }}
+{{-     $repo := regexReplaceAll "^set -g @plugin '([^']+)'$" . "${1}" }}
+
+[{{ printf ".config/tmux/plugins/%s" (base $repo) | quote }}]
+    type = "git-repo"
+    url = {{ printf "https://github.com/%s.git" $repo | quote }}
+    refreshPeriod = "168h"
+    clone.args = ["--depth", "1"]
+{{-   end }}
+{{- end }}

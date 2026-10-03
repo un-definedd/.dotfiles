@@ -1,5 +1,4 @@
 {{ if eq .chezmoi.os "windows" -}}
-# Decrypt the passphrase-wrapped age identity once, before encrypted files are applied.
 $ErrorActionPreference = 'Stop'
 $key = '{{ joinPath .chezmoi.homeDir ".config" "chezmoi" "key.txt" }}'
 if (-not (Test-Path $key)) {

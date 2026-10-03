@@ -1,0 +1,35 @@
+{{ if eq .chezmoi.os "windows" -}}
+$ErrorActionPreference = 'Stop'
+$failed = @()
+
+$scoopRoot = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
+if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
+    Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+    Invoke-RestMethod https://get.scoop.sh | Invoke-Expression
+    $env:PATH = "$scoopRoot/shims;$env:PATH"
+}
+
+$packages = @(
+{{- range concat .packages.windows.common (index .packages.windows .context) }}
+    {{ . | squote }}
+{{- end }}
+)
+
+foreach ($package in $packages) {
+    $bucket, $name = $package.Split('/')
+    if (Test-Path "$scoopRoot/apps/$name/current") { continue }
+    try {
+        if (-not (Test-Path "$scoopRoot/buckets/$bucket")) {
+            scoop bucket add $bucket
+            if ($LASTEXITCODE -ne 0) { throw "bucket add failed ($LASTEXITCODE)" }
+        }
+        scoop install $package
+        if ($LASTEXITCODE -ne 0) { throw "install failed ($LASTEXITCODE)" }
+    } catch {
+        $failed += "${package}: $_"
+    }
+}
+
+foreach ($item in $failed) { Write-Warning "FAILED: $item" }
+if ($failed.Count) { exit 1 }
+{{ end -}}

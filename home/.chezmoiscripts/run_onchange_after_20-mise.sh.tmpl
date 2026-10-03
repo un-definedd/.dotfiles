@@ -1,0 +1,7 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+# rerun when the rendered mise config changes: {{ includeTemplate "dot_config/mise/config.toml.tmpl" . | sha256sum }}
+set -Eeuo pipefail
+PATH="$HOME/.local/bin:$PATH"
+mise install --yes
+{{ end -}}

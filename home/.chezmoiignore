@@ -1,6 +1,4 @@
-# Passphrase-wrapped age identity; decrypted by .chezmoiscripts, never placed in $HOME.
 key.txt.age
-# Encrypted values read by templates via include | decrypt.
 private.yaml.age
 
 {{- $windows := eq .chezmoi.os "windows" }}
@@ -8,8 +6,6 @@ private.yaml.age
 {{- $arch := and (eq .chezmoi.os "linux") (not .wsl) }}
 
 {{- if not $windows }}
-
-# Windows-only
 AppData
 Documents
 .wezterm.lua
@@ -20,11 +16,10 @@ Documents
 {{- end }}
 
 {{- if not (eq .chezmoi.os "linux") }}
-
-# Linux shell/CLI (Windows gets nushell, lazygit via AppData wrappers)
 .config/nushell
 .config/nushell-local
 .config/lazygit
+.config/mise
 .fdignore
 .config/lf
 .config/neofetch
@@ -32,15 +27,11 @@ Documents
 {{- end }}
 
 {{- if $wsl }}
-
-# Desktop tools shared by Arch and Windows
 .config/kanata
 .ideavimrc
 {{- end }}
 
 {{- if not $arch }}
-
-# Arch desktop only (Windows gets wezterm, VS Code via wrappers)
 .config/wezterm
 .config/Code
 .config/cava

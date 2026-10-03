@@ -1,5 +1,4 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Enforce only the keys in .chezmoidata/pi.yaml; keep everything pi wrote itself. */ -}}
 {{- $current := dict -}}
 {{- if .chezmoi.stdin | trim -}}
 {{-   $current = fromJson .chezmoi.stdin -}}

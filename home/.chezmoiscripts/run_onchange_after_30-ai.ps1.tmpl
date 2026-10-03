@@ -1,0 +1,21 @@
+{{ if eq .chezmoi.os "windows" -}}
+$ErrorActionPreference = 'Stop'
+
+function Invoke-Checked([string]$Command, [string[]]$Arguments) {
+    $global:LASTEXITCODE = 0
+    & $Command @Arguments
+    if ($LASTEXITCODE -ne 0) { throw "$Command failed ($LASTEXITCODE)" }
+}
+
+Invoke-Checked bun @('add', '--global', '--ignore-scripts', 'context-mode')
+Invoke-Checked uv @('tool', 'install', 'markitdown[all]')
+Invoke-Checked uv @('tool', 'install', 'markitdown-mcp')
+
+New-Item -ItemType Directory -Force -Path "$HOME/.pi/agent/npm" | Out-Null
+Invoke-Checked bun @('add', '--cwd', "$HOME/.pi/agent/npm", '--ignore-scripts'
+{{- range .pi.common.packages }}, {{ trimPrefix "npm:" . | squote }}{{ end }})
+
+{{ range .skills -}}
+Invoke-Checked bunx @('skills@latest', 'add', {{ .repo | squote }}, '--global', '--yes', '--copy', '--agent', 'pi', '--skill'{{ range .skills }}, {{ . | squote }}{{ end }})
+{{ end -}}
+{{ end -}}

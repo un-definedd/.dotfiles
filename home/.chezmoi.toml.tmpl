@@ -1,4 +1,3 @@
-{{- /* Two independent axes: os (detected) and context (asked once, no default). */ -}}
 {{- $context := promptChoiceOnce . "context" "Machine context" (list "work" "personal") -}}
 {{- $wsl := false -}}
 {{- if eq .chezmoi.os "linux" -}}

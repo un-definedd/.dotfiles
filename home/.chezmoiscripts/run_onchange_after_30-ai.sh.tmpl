@@ -1,0 +1,26 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+
+mkdir -p "$HOME/.pi/agent/npm"
+bun add --cwd "$HOME/.pi/agent/npm" --ignore-scripts \
+{{- range .pi.common.packages }}
+    {{ trimPrefix "npm:" . | quote }} \
+{{- end }}
+
+{{ range .skills -}}
+bunx skills@latest add {{ .repo | quote }} --global --yes --copy --agent pi --skill{{ range .skills }} {{ . | quote }}{{ end }}
+{{ end -}}
+
+{{- if eq .context "personal" }}
+(
+    tmp=$(mktemp -d)
+    trap 'rm -rf -- "$tmp"' EXIT
+    git clone --depth 1 https://git.b4mad.industries/agentic-forges/forgejo-mcp.git "$tmp/forgejo"
+    cd "$tmp/forgejo"
+    mkdir -p "$HOME/.local/bin"
+    GOBIN="$HOME/.local/bin" go install .
+)
+{{- end }}
+{{ end -}}

@@ -1,0 +1,35 @@
+# Linux only: on Windows the mise prompt hook is too slow, scoop is used instead.
+[tools]
+node = "lts"
+bun = "latest"
+go = "latest"
+java = "temurin-11"
+uv = "latest"
+python = "latest"
+rust = "stable"
+
+fd = "latest"
+ripgrep = "latest"
+bat = "latest"
+fzf = "latest"
+zoxide = "latest"
+eza = "latest"
+lf = "latest"
+lazygit = "latest"
+neovim = "latest"
+glow = "latest"
+gum = "latest"
+sesh = "latest"
+{{- if .wsl }}
+# Arch installs nushell from pacman because it is the login shell.
+nushell = "latest"
+{{- end }}
+
+"npm:@earendil-works/pi-coding-agent" = "latest"
+"npm:context-mode" = "latest"
+"npm:agent-browser" = "latest"
+"pipx:markitdown" = { version = "latest", extras = "all" }
+"pipx:markitdown-mcp" = "latest"
+
+[settings]
+npm.package_manager = "bun"

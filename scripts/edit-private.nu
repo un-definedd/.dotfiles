@@ -1,5 +1,4 @@
 #!/usr/bin/env nu
-# Edit home/private.yaml.age: decrypt to a temp file, open $EDITOR, re-encrypt on save.
 def main [] {
   let src = $env.FILE_PWD | path dirname | path join "home" "private.yaml.age"
   let tmp = mktemp --suffix .yaml

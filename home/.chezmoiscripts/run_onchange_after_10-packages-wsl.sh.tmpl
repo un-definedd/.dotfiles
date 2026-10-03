@@ -1,0 +1,12 @@
+{{ if .wsl -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+sudo env DEBIAN_FRONTEND=noninteractive apt-get update
+sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+{{- range concat .packages.wsl.common (index .packages.wsl .context) }}
+    {{ . }} \
+{{- end }}
+
+command -v mise >/dev/null || [ -x "$HOME/.local/bin/mise" ] || curl -fsSL https://mise.run | sh
+{{ end -}}
