@@ -39,13 +39,12 @@
   margin: 0 6px 0 0;
 }
 
-.komorebi-workspaces,
-.memory-widget,
-.brightness-widget,
-.volume-widget,
-.wifi-widget {
-  margin: 8px 0;
-  border-right: 1px solid var(--separator);
+.separator-widget {
+  padding: 0 4px;
+}
+
+.separator-widget .label {
+  color: var(--separator);
 }
 
 .komorebi-workspaces .ws-btn {

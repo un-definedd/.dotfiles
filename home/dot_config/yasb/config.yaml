@@ -32,10 +32,41 @@ bars:
       bottom: 0
       right: 0
     widgets:
-      left: ["home", "komorebi_workspaces", "cpu", "memory", "power_menu"]
+      left:
+        [
+          "home",
+          "komorebi_workspaces",
+          "separator",
+          "cpu",
+          "memory",
+          "separator",
+          "power_menu",
+        ]
       center: ["clock"]
-      right: ["brightness", "volume", "wifi", "battery"]
+      right:
+        [
+          "brightness",
+          "separator",
+          "volume",
+          "separator",
+          "wifi",
+          "separator",
+          "battery",
+        ]
 widgets:
+  separator:
+    type: "yasb.custom.CustomWidget"
+    options:
+      class_name: "separator-widget"
+      label: "|"
+      label_alt: "|"
+      label_placeholder: "|"
+      exec_options:
+        run_once: true
+      callbacks:
+        on_left: "do_nothing"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"
   home:
     type: "yasb.home.HomeWidget"
     options:
