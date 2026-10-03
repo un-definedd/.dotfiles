@@ -32,18 +32,9 @@ bars:
       bottom: 0
       right: 0
     widgets:
-      left: ["home", "komorebi_workspaces"]
+      left: ["home", "komorebi_workspaces", "cpu", "memory", "power_menu"]
       center: ["clock"]
-      right:
-        [
-          "cpu",
-          "memory",
-          "brightness",
-          "volume",
-          "battery",
-          "wifi",
-          "power_menu",
-        ]
+      right: ["brightness", "volume", "wifi", "battery"]
 widgets:
   home:
     type: "yasb.home.HomeWidget"
@@ -60,7 +51,7 @@ widgets:
       blur: true
       round_corners: true
       round_corners_type: "small"
-      border_color: "#7aa2f7"
+      border_color: "#7c6f64"
       alignment: "left"
       offset_left: 4
       offset_top: 0
@@ -143,7 +134,7 @@ widgets:
         blur: true
         round_corners: true
         round_corners_type: "small"
-        border_color: "#7aa2f7"
+        border_color: "#7c6f64"
         alignment: "center"
         offset_top: 0
       callbacks:
@@ -162,15 +153,15 @@ widgets:
   clock:
     type: "yasb.clock.ClockWidget"
     options:
-      label: "<span>\uf017</span>{%A, %B %d. %Y %I:%M %p}"
-      label_alt: "<span>\uf017</span>{%I:%M %p}"
+      label: "<span>\uf073</span>{%A, %B %d. %Y %I:%M %p}"
+      label_alt: "<span>\uf073</span>{%I:%M %p}"
       locale: "en_IN"
       timezones: []
       tooltip: false
       calendar:
         round_corners: true
         round_corners_type: "small"
-        border_color: "#7aa2f7"
+        border_color: "#7c6f64"
         alignment: "center"
         offset_top: 0
   weather:
@@ -207,7 +198,7 @@ widgets:
         blur: true
         round_corners: true
         round_corners_type: "small"
-        border_color: "#7aa2f7"
+        border_color: "#7c6f64"
         alignment: "center"
         direction: "down"
         offset_top: 0
@@ -248,7 +239,7 @@ widgets:
         blur: true
         round_corners: true
         round_corners_type: "small"
-        border_color: "#7aa2f7"
+        border_color: "#7c6f64"
         alignment: "center"
         direction: "down"
         offset_top: 0
