@@ -37,8 +37,11 @@ git clone https://codeberg.org/un-defined/.dotfiles.git ~/.dotfiles
 
 ```sh
 chezmoi init --source ~/.dotfiles   # asks for context: work | personal
-chezmoi apply                       # asks for the key passphrase once, then installs everything
+chezmoi diff                        # first chezmoi command asks for the key passphrase
+chezmoi apply                       # links configs, installs packages and tools
 ```
+
+The passphrase decrypts `home/key.txt.age` to `~/.config/chezmoi/key.txt` (once per machine).
 
 Coming from rotz? Remove its links first (dry run, then apply):
 

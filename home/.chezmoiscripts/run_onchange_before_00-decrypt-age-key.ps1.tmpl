@@ -1,9 +1,0 @@
-{{ if eq .chezmoi.os "windows" -}}
-$ErrorActionPreference = 'Stop'
-$key = '{{ joinPath .chezmoi.homeDir ".config" "chezmoi" "key.txt" }}'
-if (-not (Test-Path $key)) {
-    New-Item -ItemType Directory -Force -Path (Split-Path $key) | Out-Null
-    & '{{ .chezmoi.executable }}' age decrypt --passphrase --output $key '{{ joinPath .chezmoi.sourceDir "key.txt.age" }}'
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-}
-{{ end -}}
