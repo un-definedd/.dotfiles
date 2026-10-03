@@ -12,6 +12,9 @@ private.yaml.age
 .config/nushell/wallust.nuon
 .config/rofi/wallust.rasi
 .config/hypr/hyprlock-colors.conf
+.config/swaync/colors.css
+.config/tmux/wallust.conf
+.config/fzf/wallust
 .config/nushell/history.txt
 .config/nushell/mise.nu
 .config/lazygit/state.yml

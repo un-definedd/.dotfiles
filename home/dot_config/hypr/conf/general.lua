@@ -5,7 +5,7 @@ hl.config({
 		border_size = 1,
 		col = {
 			active_border = foregroundCol,
-			inactive_border = backgroundCol,
+			inactive_border = dimCol or backgroundCol,
 		},
 		layout = "dwindle",
 		resize_on_border = false,

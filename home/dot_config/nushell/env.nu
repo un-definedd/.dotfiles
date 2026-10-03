@@ -30,6 +30,9 @@ if $is_linux {
   path add (($env.APPDATA? | default ($nu.home-dir | path join "AppData" "Roaming")) | path join "npm")
 }
 
+let fzf_opts = $nu.home-dir | path join ".config" "fzf" "wallust"
+if ($fzf_opts | path exists) { $env.FZF_DEFAULT_OPTS_FILE = $fzf_opts }
+
 $env.CARGO_HOME = ($env.CARGO_HOME? | default ($nu.home-dir | path join ".cargo"))
 $env.BUN_INSTALL = ($env.BUN_INSTALL? | default ($nu.home-dir | path join ".bun"))
 $env.GOPATH = ($env.GOPATH? | default ($nu.home-dir | path join "go"))
