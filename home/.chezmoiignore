@@ -83,4 +83,6 @@ Documents
 .config/waybar
 .config/wlogout
 .config/hyprdynamicmonitors
+.config/MangoHud
+.local/share/mangologs
 {{- end }}
