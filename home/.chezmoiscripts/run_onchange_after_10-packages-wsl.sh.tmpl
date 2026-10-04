@@ -2,6 +2,10 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+if ! grep -rqs git-core/ppa /etc/apt/sources.list.d/; then
+    sudo add-apt-repository -y ppa:git-core/ppa
+fi
+
 if [ ! -s /etc/apt/keyrings/fury-nushell.gpg ]; then
     wget -qO- https://apt.fury.io/nushell/gpg.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/fury-nushell.gpg
     sudo chmod 644 /etc/apt/keyrings/fury-nushell.gpg
