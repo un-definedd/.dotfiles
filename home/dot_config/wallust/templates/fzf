@@ -1,4 +1,4 @@
---color=fg:-1,bg:-1,hl:{{color7}}
---color=fg+:{{color15}},bg+:{{color1 | darken(0.2)}},hl+:{{color7}}
---color=info:{{color6}},prompt:{{color7}},pointer:{{color7}},marker:{{color6}},spinner:{{color6}}
+--color=fg:-1,bg:-1,hl:{{color5}}
+--color=fg+:{{color15}},bg+:{{color1 | darken(0.2)}},hl+:{{color5}}
+--color=info:{{color6}},prompt:{{color5}},pointer:{{color5}},marker:{{color6}},spinner:{{color6}}
 --color=header:{{foreground | darken(0.4)}},border:{{foreground | darken(0.4)}},gutter:-1

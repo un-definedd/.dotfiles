@@ -6,6 +6,6 @@
     line-numbers-left-style = "{{foreground | darken(0.4)}}"
     line-numbers-right-style = "{{foreground | darken(0.4)}}"
     line-numbers-zero-style = "{{foreground | darken(0.4)}}"
-    file-style = "{{color7}}" bold
-    file-decoration-style = "{{color7}}" ul
+    file-style = "{{color5}}" bold
+    file-decoration-style = "{{color5}}" ul
     hunk-header-decoration-style = "{{foreground | darken(0.4)}}" box

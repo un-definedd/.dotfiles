@@ -1,11 +1,11 @@
 {
   prompt: {
-    path: {fg: "{{color7}}", attr: b}
+    path: {fg: "{{color5}}", attr: b}
     separator: {fg: "{{color8}}"}
     indicator: {fg: "{{color6}}", attr: b}
   }
   color_config: {
-    header: {fg: "{{color7}}", attr: b}
+    header: {fg: "{{color5}}", attr: b}
     row_index: {fg: "{{color8}}", attr: b}
     separator: "{{foreground | darken(0.4)}}"
     hints: "{{foreground | darken(0.5)}}"

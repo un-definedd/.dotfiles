@@ -47,11 +47,11 @@ tooltip label {
 }
 
 #workspaces button {
-  color: mix(@color13, @color15, 0.3);
+  color: alpha(@foreground, 0.5);
 }
 
 #workspaces button.active {
-  color: @color6;
+  color: @color5;
   background: alpha(@color15, 0.08);
 }
 

@@ -1,7 +1,7 @@
 gui:
   theme:
     activeBorderColor:
-      - "{{color7}}"
+      - "{{color5}}"
       - bold
     inactiveBorderColor:
       - "{{foreground | darken(0.4)}}"
@@ -15,10 +15,10 @@ gui:
     inactiveViewSelectedLineBgColor:
       - "{{color1 | darken(0.4)}}"
     cherryPickedCommitFgColor:
-      - "{{color7}}"
+      - "{{color5}}"
     cherryPickedCommitBgColor:
       - "{{color1 | darken(0.2)}}"
     markedBaseCommitFgColor:
-      - "{{color7}}"
+      - "{{color5}}"
     markedBaseCommitBgColor:
       - "{{color1 | darken(0.2)}}"
