@@ -2,8 +2,10 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-wget -qO- https://apt.fury.io/nushell/gpg.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/fury-nushell.gpg
-sudo chmod 644 /etc/apt/keyrings/fury-nushell.gpg
+if [ ! -s /etc/apt/keyrings/fury-nushell.gpg ]; then
+    wget -qO- https://apt.fury.io/nushell/gpg.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/fury-nushell.gpg
+    sudo chmod 644 /etc/apt/keyrings/fury-nushell.gpg
+fi
 echo "deb [signed-by=/etc/apt/keyrings/fury-nushell.gpg] https://apt.fury.io/nushell/ /" | sudo tee /etc/apt/sources.list.d/fury-nushell.list
 
 sudo env DEBIAN_FRONTEND=noninteractive apt-get update
