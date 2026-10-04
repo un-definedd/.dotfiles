@@ -5,6 +5,7 @@ packages:
       - git
       - curl
       - jq
+      - jid-bin
       - unzip
       - zip
       - unrar
@@ -117,6 +118,7 @@ packages:
       - main/git
       - main/fd
       - main/jq
+      - main/jid
       - main/fzf
       - main/eza
       - main/ripgrep
@@ -161,6 +163,12 @@ packages:
       - extras/autohotkey
       - extras/powertoys
       - extras/winmerge
+      - extras/notepadplusplus
+      - main/fastfetch
+      - main/openssh
+      - extras/flameshot
+      - extras/vcredist2022
+      - main/less
     personal: []
     work:
       - extras/dbeaver
@@ -168,5 +176,7 @@ packages:
       - extras/bruno
       - extras/altair
       - nonportable/pgadmin4-np
+      - extras/slack
+      - extras/cloudfoundry-cli
     powershell_modules:
       - Microsoft.WinGet.CommandNotFound
