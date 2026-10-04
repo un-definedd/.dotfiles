@@ -40,7 +40,7 @@ AppData/Local/lazygit/state.yml
 
 {{- if not $windows }}
 AppData
-Documents
+.config/powershell
 .wezterm.lua
 .config/winfetch
 .config/whkdrc

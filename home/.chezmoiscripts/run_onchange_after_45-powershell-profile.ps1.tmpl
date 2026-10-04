@@ -1,0 +1,21 @@
+{{ if eq .chezmoi.os "windows" -}}
+$ErrorActionPreference = 'Stop'
+
+$scoop = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
+$pwsh = (Get-Command pwsh -ErrorAction SilentlyContinue).Source
+if (-not $pwsh) { $pwsh = Join-Path $scoop 'shims\pwsh.exe' }
+
+$target = & $pwsh -NoLogo -NoProfile -Command '$PROFILE.CurrentUserCurrentHost'
+$stub = '. "$HOME\.config\powershell\Microsoft.PowerShell_profile.ps1"'
+
+$item = Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+if ($item -and $item.LinkType) {
+    Remove-Item -LiteralPath $target -Force
+}
+elseif ($item -and "$(Get-Content -LiteralPath $target -Raw)".Trim() -ne $stub) {
+    Copy-Item -LiteralPath $target -Destination "$target.bak" -Force
+}
+
+New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
+Set-Content -LiteralPath $target -Value $stub
+{{ end -}}

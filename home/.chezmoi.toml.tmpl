@@ -16,3 +16,9 @@ encryption = "age"
 [data]
     context = {{ $context | quote }}
     wsl = {{ $wsl }}
+{{- if eq .chezmoi.os "windows" }}
+
+[interpreters.ps1]
+    command = "powershell"
+    args = ["-NoLogo", "-NoProfile"]
+{{- end }}
