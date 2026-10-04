@@ -1,0 +1,15 @@
+{{ if eq .chezmoi.os "windows" -}}
+$ErrorActionPreference = 'Stop'
+
+$scoop = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
+$kanata = Join-Path $scoop 'apps\kanata\current\kanata_windows_gui_winIOv2_x64.exe'
+$config = Join-Path $HOME '.config\kanata\kanata.kbd'
+New-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Kanata' -PropertyType String -Force `
+    -Value "`"$kanata`" --cfg `"$config`"" | Out-Null
+
+komorebic enable-autostart --masir
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+yasbc enable-autostart
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+{{ end -}}
