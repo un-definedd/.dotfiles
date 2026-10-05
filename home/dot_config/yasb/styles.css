@@ -15,9 +15,9 @@
 @import "wallust.css";
 
 * {
-  font-family: "JetBrainsMono NFP";
+  font-family: "JetBrainsMono NFP Thin";
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--fg);
   margin: 0;
   padding: 0;

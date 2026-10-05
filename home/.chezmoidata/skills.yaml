@@ -4,7 +4,24 @@ skills:
   - repo: cursor/plugins
     skills: [blast-radius, unslop]
   - repo: mattpocock/skills
-    skills: [code-review, codebase-design, grill-me, grill-with-docs, grilling, improve-codebase-architecture, tdd, wait-what, wizard]
+    skills:
+      [
+        code-review,
+        codebase-design,
+        grill-me,
+        grill-with-docs,
+        grilling,
+        improve-codebase-architecture,
+        tdd,
+        wait-what,
+        wayfinder,
+        writing-for-agents,
+        wizard,
+        prototype,
+        to-questionnaire,
+        handoff,
+        wiriting-great-skills,
+      ]
   - repo: vercel-labs/skills
     skills: [find-skills]
   - repo: anthropics/skills

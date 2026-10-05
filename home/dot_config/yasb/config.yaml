@@ -239,9 +239,9 @@ widgets:
     options:
       label: "<span>{wifi_icon}</span> {wifi_strength}%"
       label_alt: "<span>{wifi_icon}</span> {wifi_name} {wifi_strength}%"
-      ethernet_label: "<span>{wifi_icon}</span>"
-      ethernet_label_alt: "<span>{wifi_icon}</span> {wifi_name}"
-      ethernet_icon: "\uf108"
+      ethernet_label: "<span>{wifi_icon}</span> {wifi_name}"
+      ethernet_label_alt: "<span>{wifi_icon}</span> {ip_addr}"
+      ethernet_icon: "\ueba9"
       update_interval: 5000
       callbacks:
         on_left: "exec quick_settings"
