@@ -107,6 +107,7 @@ packages:
       - ffmpeg
       - neofetch
       - nushell
+      - wl-clipboard
     personal: []
     work: []
     tmux_source_version: "3.5a"
