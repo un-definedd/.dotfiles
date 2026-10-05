@@ -9,3 +9,11 @@
     clone.args = ["--depth", "1"]
 {{-   end }}
 {{- end }}
+{{- if .wsl }}
+
+[".local/bin/fzf-tmux"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/junegunn/fzf/master/bin/fzf-tmux"
+    executable = true
+    refreshPeriod = "168h"
+{{- end }}

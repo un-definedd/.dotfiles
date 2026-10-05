@@ -1,0 +1,9 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+dir="$HOME/.config/tmux/plugins/tmux-thumbs"
+version=$(grep -m1 '^version =' "$dir/Cargo.toml" | cut -d'"' -f2)
+if [ "$("$dir/target/release/thumbs" --version 2>/dev/null)" != "thumbs $version" ]; then
+    cargo build --release --manifest-path "$dir/Cargo.toml"
+fi
+{{ end -}}
