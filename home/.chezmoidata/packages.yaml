@@ -71,7 +71,7 @@ packages:
       - libsecret
       - playerctl
       - brillo
-      - awww-git
+      - awww
     personal: []
     work: []
 
