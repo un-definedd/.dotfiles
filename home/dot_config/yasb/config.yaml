@@ -41,13 +41,7 @@ bars:
           "separator",
           "power_menu",
         ]
-      center: [
-          "date",
-          "separator",
-          "time_ist",
-          "separator",
-          "time_mountain"
-        ]
+      center: ["date", "separator", "time"]
       right:
         [
           "brightness",
@@ -197,11 +191,16 @@ widgets:
         - "America/New_York"
       tooltip: false
       calendar:
+        country_code: "IN"
+        show_holidays: true
         round_corners: true
         round_corners_type: "small"
         border_color: "#7c6f64"
         alignment: "center"
         offset_top: 0
+        show_week_numbers: true
+        show_years: true
+        extended: true
   weather:
     type: "yasb.weather.WeatherWidget"
     options:
@@ -365,25 +364,28 @@ widgets:
       tooltip: false
       callbacks:
         on_right: "do_nothing"
+      calendar:
+        blur: true
+        country_code: "IN"
+        subdivision: "TN"
+        show_holidays: true
+        round_corners: true
+        round_corners_type: "small"
+        border_color: "#7c6f64"
+        alignment: "center"
+        offset_top: 0
+        show_week_numbers: true
+        show_years: true
+        extended: false
 
-  time_ist:
+  time:
     type: "yasb.clock.ClockWidget"
     options:
-      label: "🇮🇳 {%I:%M %p}"
-      locale: "en_IN"
+      label: "{%I:%M %p %Z}"
+      tooltip: false
       timezones:
         - "Asia/Kolkata"
-      tooltip: false
-      callbacks:
-        on_right: "do_nothing"
-
-  time_mountain:
-    type: "yasb.clock.ClockWidget"
-    options:
-      label: "🇺🇸 {%I:%M %p}"
-      locale: "en_IN"
-      timezones:
         - "America/Denver"
-      tooltip: false
       callbacks:
+        on_left: "next_timezone"
         on_right: "do_nothing"
