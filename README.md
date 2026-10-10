@@ -59,3 +59,9 @@ Start a new login session afterwards. Terminal profiles must not explicitly laun
 | Add packages | edit `home/.chezmoidata/packages.yaml` or `home/dot_config/mise/config.toml.tmpl`, then `chezmoi apply` |
 | Preview / apply | `chezmoi diff` / `chezmoi apply` |
 | Pull and apply | `chezmoi update` |
+
+## Pi mcp login one-shot
+
+```nu
+for name in (pi mcp list --json | jq '.servers[] | select(.state == "needs-auth" or .state == "failed") | .name' | lines | str trim --char '"') { try { pi mcp login $name}}
+```
