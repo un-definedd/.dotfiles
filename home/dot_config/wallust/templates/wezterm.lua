@@ -1,6 +1,6 @@
 return {
 	foreground = "{{foreground}}",
-	background = "{{background}}",
+	background = "#000000",
 	selection = "{{color1 | darken(0.2)}}",
 	surface = "{{color1 | darken(0.2)}}",
 	accent = "{{color5}}",
