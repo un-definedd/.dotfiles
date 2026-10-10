@@ -13,8 +13,8 @@ bars:
     alignment:
       position: "top"
     blur_effect:
-      enabled: false
-      acrylic: false
+      enabled: true
+      acrylic: true
       dark_mode: true
       round_corners: false
       border_color: None
