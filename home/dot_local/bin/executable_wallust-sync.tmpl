@@ -1,8 +1,8 @@
+{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
 #!/usr/bin/env bash
 set -euo pipefail
 
-winhome=$(cd /mnt/c && cmd.exe /c 'echo %USERPROFILE%' 2>/dev/null | tr -d '\r')
-src="$(wslpath -u "$winhome")/.cache/wallust-wsl"
+src="/mnt/c/Users/{{ $private.work.windows_user }}/.cache/wallust-wsl"
 
 if [ ! -d "$src" ]; then
 	echo "No colours in $src. Run set_wall on Windows first." >&2

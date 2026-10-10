@@ -96,13 +96,13 @@ function updateOMPThemes() {
   $zipfile = "$ENV:USERPROFILE\Downloads\themes.zip"
   $outpath = "$ENV:USERPROFILE\Documents\omp_themes"
 
-  Set-Location C:\Users\Keshavv\Downloads
+  Set-Location "$ENV:USERPROFILE\Downloads"
 
   # Download the lates themes
   wget https://github.com/JanDeDobbeleer/oh-my-posh/releases/download/v14.22.0/themes.zip
 
   # Remove old themes
-  Remove-Item C:\Users\Keshavv\Documents\omp_themes\ -Recurse
+  Remove-Item $outpath -Recurse
 
   # Extract themes and copy to correct path
   [System.IO.Compression.ZipFile]::ExtractToDirectory($zipfile, $outpath)
