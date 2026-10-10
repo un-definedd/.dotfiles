@@ -3,6 +3,8 @@ skills:
     skills: [agent-browser]
   - repo: https://github.com/cursor/plugins/tree/main/pstack
     skills: [blast-radius, unslop]
+  - repo: https://github.com/cursor/plugins/tree/main/cursor-team-kit
+    skills: [thermo-nuclear-code-quality-review, deslop]
   - repo: mattpocock/skills
     skills:
       [
