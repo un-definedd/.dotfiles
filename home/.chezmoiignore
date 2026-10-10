@@ -36,6 +36,7 @@ AppData/Local/lazygit/state.yml
 
 {{- if not $wsl }}
 .local/bin/wallust-sync
+.local/bin/code
 {{- end }}
 
 {{- if not $windows }}

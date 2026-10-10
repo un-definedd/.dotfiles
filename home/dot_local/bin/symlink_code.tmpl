@@ -1,0 +1,2 @@
+{{- $winhome := output "/mnt/c/Windows/System32/cmd.exe" "/c" "echo %USERPROFILE%" | trim -}}
+{{ output "wslpath" "-u" $winhome | trim }}/scoop/apps/vscode/current/bin/code

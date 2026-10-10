@@ -55,6 +55,16 @@ alias ga = git add
 alias gl = git log --oneline
 alias man = help
 alias reload = exec nu
+
+def o [target: string = "."] {
+  if ($env.WSL_DISTRO_NAME? | is-empty) {
+    start $target
+  } else {
+    let arg = if ($target =~ '^[a-z]+://') { $target } else { ^wslpath -w ($target | path expand) }
+    ^/mnt/c/Windows/explorer.exe $arg | complete | ignore
+  }
+}
+
 source ~/.zoxide.nu
 
 alias cd = z
