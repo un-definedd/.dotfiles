@@ -346,9 +346,9 @@ widgets:
       brightness_menu:
         blur: true
         round_corners: true
-        round_corners_type: "normal"
-        border_color: "System"
-        alignment: "right"
+        round_corners_type: "small"
+        border_color: "#7c6f64"
+        alignment: "center"
         direction: "down"
         brightness_icon: "\ue706"
         contrast_icon: "\ue7a1"

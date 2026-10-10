@@ -209,9 +209,12 @@
 }
 
 .brightness-menu {
-  font-size: 8px;
   background-color: var(--popup);
   min-width: 300px;
+}
+
+.brightness-menu .monitor-row {
+  margin: 10px;
 }
 
 .power-menu-popup {

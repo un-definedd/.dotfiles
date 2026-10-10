@@ -1,6 +1,6 @@
 :root {
   --bg: {{background}}bf;
-  --popup: {{background}}eb;
+  --popup: {{background}}80;
   --fg: {{color15}};
   --bright: {{color15}};
   --muted: {{foreground | darken(0.4)}};
