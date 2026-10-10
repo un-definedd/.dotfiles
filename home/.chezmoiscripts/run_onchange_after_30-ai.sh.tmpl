@@ -10,7 +10,7 @@ bun add --cwd "$HOME/.pi/agent/npm" --ignore-scripts \
 {{- end }}
 
 {{ range .skills -}}
-bunx skills@latest add {{ .repo | quote }} --global --yes --copy --agent pi --skill{{ range .skills }} {{ . | quote }}{{ end }}
+bunx skills@latest add {{ .repo | quote }} --global --yes --agent pi --agent claude-code --skill{{ range .skills }} {{ . | quote }}{{ end }}
 {{ end -}}
 
 {{- if eq .context "personal" }}
