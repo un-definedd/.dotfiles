@@ -74,6 +74,50 @@ local function isLinux()
 	return false
 end
 
+local nvim_dir = isLinux() and wezterm.home_dir .. "/.config/nvim"
+	or (os.getenv("LOCALAPPDATA") or (wezterm.home_dir .. "\\AppData\\Local")) .. "\\nvim"
+
+local palette = {
+	{ label = "Open lazygit in new tab", action = act.SpawnCommandInNewTab({ args = { "lazygit" } }) },
+	{ label = "Open dotfiles in new tab", action = act.SpawnCommandInNewTab({ cwd = wezterm.home_dir .. "/.dotfiles" }) },
+	{ label = "Open nvim config in new tab", action = act.SpawnCommandInNewTab({ cwd = nvim_dir }) },
+}
+
+if not isLinux() then
+	table.insert(palette, {
+		label = "Open WSL (work) in new tab",
+		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, cwd = "~" }),
+	})
+	table.insert(palette, {
+		label = "Open WSL dotfiles in new tab",
+		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "nu", "-e", "cd ~/.dotfiles" } }),
+	})
+	table.insert(palette, {
+		label = "Open WSL nvim config in new tab",
+		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "nu", "-e", "cd ~/.config/nvim" } }),
+	})
+end
+
+local function open_palette(window, pane)
+	local choices = {}
+	for i, entry in ipairs(palette) do
+		table.insert(choices, { id = tostring(i), label = entry.label })
+	end
+	window:perform_action(
+		act.InputSelector({
+			title = "Commands",
+			fuzzy = true,
+			choices = choices,
+			action = wezterm.action_callback(function(win, p, id)
+				if id then
+					win:perform_action(palette[tonumber(id)].action, p)
+				end
+			end),
+		}),
+		pane
+	)
+end
+
 return {
 	window_decorations = "NONE | RESIZE",
 	front_end = "OpenGL",
@@ -84,12 +128,11 @@ return {
 	enable_wayland = false, -- to get it working on wayland :)
 
 	-- WSL
-	-- default_domain = "WSL:Ubuntu-22.04",
+	-- default_domain = "WSL:work",
 	wsl_domains = {
 		{
-			name = "WSL:Ubuntu-22.04",
-			distribution = "Ubuntu-22.04",
-			username = "keshav",
+			name = "WSL:work",
+			distribution = "work",
 			default_cwd = "~",
 		},
 	},
@@ -191,6 +234,11 @@ return {
 		{
 			key = "p",
 			mods = "CTRL|SHIFT",
+			action = wezterm.action_callback(open_palette),
+		},
+		{
+			key = "p",
+			mods = "LEADER",
 			action = act.ActivateCommandPalette,
 		},
 
