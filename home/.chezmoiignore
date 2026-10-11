@@ -70,6 +70,7 @@ AppData
 .config/rofimoji.rc
 .config/scripts
 .config/swappy
+.config/satty
 .config/hypr
 .config/swaync
 .config/waybar

@@ -84,11 +84,11 @@ hl.bind("SUPER + T", function()
 end)
 
 -- Screenshot
-hl.bind("Print", hl.dsp.exec_cmd("grim -t ppm - | swappy -f -"))
-hl.bind("SUPER + Print", hl.dsp.exec_cmd('grim -t ppm -g "$(slurp)" - | swappy -f -'))
+hl.bind("Print", hl.dsp.exec_cmd("grim -t ppm - | satty -f -"))
+hl.bind("SUPER + Print", hl.dsp.exec_cmd('grim -t ppm -g "$(slurp)" - | satty -f -'))
 -- On laptop, cuz I don't have a ptrscr key :)
-hl.bind("SUPER + S", hl.dsp.exec_cmd("grim -t ppm - | swappy -f -"))
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd('grim -t ppm -g "$(slurp)" - | swappy -f -'))
+hl.bind("SUPER + S", hl.dsp.exec_cmd("grim -t ppm - | satty -f -"))
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd('grim -t ppm -g "$(slurp)" - | satty -f -'))
 -- Just Copy screenshot to clipboard
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("grim -l 1 - | wl-copy --type image/png"))
 hl.bind("CTRL + ALT + S", hl.dsp.exec_cmd('grim -l 1 -g "$(slurp)" - | wl-copy --type image/png'))

@@ -1,0 +1,10 @@
+[general]
+early-exit = true
+initial-tool = "brush"
+copy-command = "wl-copy --type image/png"
+output-filename = "~/Sync/screenshots/%a-%d-%b-%y_%I-%M-%S-%p.png"
+actions-on-enter = ["save-to-clipboard"]
+actions-on-escape = ["exit"]
+
+[font]
+family = "sans-serif"
