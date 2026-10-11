@@ -10,9 +10,14 @@ if ! command -v paru >/dev/null; then
     (cd "$tmp/paru" && makepkg -si)
 fi
 
-paru -S --needed \
+mapfile -t missing < <(pacman -T \
 {{- range concat .packages.arch.common (index .packages.arch .context) }}
     {{ . }} \
 {{- end }}
+)
+
+if ((${#missing[@]})); then
+    paru -S --needed "${missing[@]}"
+fi
 
 {{ end -}}

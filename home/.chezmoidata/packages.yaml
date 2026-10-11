@@ -54,6 +54,7 @@ packages:
       - thunar
       - nautilus
       - wine
+      - obs-studio
       - intellij-idea-community-edition
       - wallust
       - ttf-jetbrains-mono-nerd
@@ -73,8 +74,10 @@ packages:
       - rofimoji
       - vicinae-bin
       - swappy
+      - satty
       - wev
       - wayland-protocols
+      - vulkan-intel
       - wl-clipboard
       - libnotify
       - xdg-utils
