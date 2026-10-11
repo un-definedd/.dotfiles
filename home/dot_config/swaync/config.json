@@ -63,11 +63,11 @@
         },
         {
           "label": "󰌾",
-          "command": "$HOME/.config/hypr/scripts/lock-session.sh"
+          "command": "hyprlock -q"
         },
         {
           "label": "󰍃",
-          "command": "hyprctl dispatch exit"
+          "command": "hyprctl dispatch 'hl.dsp.exit()'"
         },
         {
           "label": "󰤄",
@@ -75,15 +75,15 @@
         },
         {
           "label": "󰕾",
-          "command": "swayosd-client --output-volume mute-toggle"
+          "command": "pamixer -t"
         },
         {
           "label": "󰍬",
-          "command": "swayosd-client --input-volume mute-toggle"
+          "command": "pamixer --default-source -t"
         },
         {
           "label": "󰖩",
-          "command": "$HOME/.local/bin/shved/rofi-menus/wifi-menu.sh"
+          "command": "nm-connection-editor"
         },
         {
           "label": "󰂯",
