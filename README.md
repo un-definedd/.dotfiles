@@ -56,6 +56,7 @@ Start a new login session afterwards. Terminal profiles must not explicitly laun
 |---|---|
 | Edit a config | `chezmoi edit --apply <file>`, or edit in `~` then `chezmoi re-add` (not for `.tmpl`) |
 | Edit private values | `scripts/edit-private.nu` |
+| VS Code extensions | `scripts/vscode-extensions.nu` shows drift; `--save` updates the list, `--prune` uninstalls unlisted ones |
 | Add packages | edit `home/.chezmoidata/packages.yaml` or `home/dot_config/mise/config.toml.tmpl`, then `chezmoi apply` |
 | Preview / apply | `chezmoi diff` / `chezmoi apply` |
 | Pull and apply | `chezmoi update` |

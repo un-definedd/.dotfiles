@@ -1,0 +1,18 @@
+{{ if eq .chezmoi.os "windows" -}}
+$ErrorActionPreference = 'Stop'
+
+$wanted = @(
+{{- range concat .vscode.extensions.common .vscode.extensions.windows }}
+    {{ . | squote }}
+{{- end }}
+)
+
+$installed = code --list-extensions
+$missing = $wanted | Where-Object { $installed -notcontains $_ }
+
+if ($missing) {
+    $arguments = $missing | ForEach-Object { '--install-extension'; $_ }
+    code @arguments
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+}
+{{ end -}}

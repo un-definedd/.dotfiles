@@ -5,24 +5,16 @@
   "[go]": { "editor.defaultFormatter": "golang.go" },
   "[html]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
   "[ignore]": { "editor.defaultFormatter": "foxundermoon.shell-format" },
-  "[java]": { "editor.defaultFormatter": "redhat.java" },
   "[javascript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[nix]": { "editor.defaultFormatter": "jnoortheen.nix-ide" },
   "[powershell]": { "editor.defaultFormatter": "ms-vscode.powershell" },
-  "[prisma]": { "editor.defaultFormatter": "Prisma.prisma" },
   "[python]": { "editor.defaultFormatter": "ms-python.black-formatter" },
-  "[rust]": { "editor.defaultFormatter": "rust-lang.rust-analyzer" },
   "[shellscript]": { "editor.defaultFormatter": "foxundermoon.shell-format" },
   "[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "[xml]": { "editor.defaultFormatter": "DotJoshJohnson.xml" },
+  "[xml]": { "editor.defaultFormatter": "redhat.vscode-xml" },
   "[sql]": { "editor.defaultFormatter": "mtxr.sqltools" },
 
   "accessibility.signals.lineHasInlineSuggestion": {
     "sound": "off",
-  },
-
-  "AHK++.compiler": {
-    "compilerPath": "C:/Program Files/AutoHotkey/v2/AutoHotkey64.exe",
   },
 
   "breadcrumbs.enabled": false,
@@ -35,11 +27,9 @@
   "editor.acceptSuggestionOnEnter": "on",
   "editor.bracketPairColorization.enabled": true,
   "editor.codeActionsOnSave": {
-    "quickfix.biome": "explicit",
     "source.addMissingImports": "explicit",
     "source.fixAll": "explicit",
     "source.organizeimports": "never",
-    "source.organizeImports.biome": "explicit",
     "source.sortimports": "explicit",
   },
   "editor.codeLens": false,
@@ -152,15 +142,11 @@
   "liveServer.settings.donotShowInfoMsg": true,
   "liveServer.settings.donotVerifyTags": true,
 
-  "markdown-preview-enhanced.previewTheme": "monokai.css",
   "markdown.preview.lineHeight": 1.5,
   "markdown.validate.enabled": true,
 
   "merge-conflict.codeLens.enabled": true,
 
-  "powershell.powerShellAdditionalExePaths": {
-    "Powershell 7": "/etc/profiles/per-user/keshav/bin/pwsh",
-  },
   "powershell.promptToUpdatePowerShell": false,
 
   "search.collapseResults": "auto",
@@ -231,7 +217,7 @@
   "vim.incsearch": true,
   "vim.leader": "<space>",
   "vim.mouseSelectionGoesIntoVisualMode": true,
-  "vim.neovimPath": "/etc/profiles/per-user/keshav/bin/nvim",
+  "vim.neovimPath": "",
   "vim.normalModeKeyBindingsNonRecursive": [
     {
       "before": ["leader", "v"],
@@ -265,7 +251,7 @@
     },
     {
       "before": ["leader", "m", "d"],
-      "commands": ["markdown-preview-enhanced.openPreviewToTheSide"],
+      "commands": ["markdown.showPreviewToSide"],
       "silent": true,
     },
     {
@@ -326,11 +312,6 @@
     {
       "after": ["g", "b"],
       "before": ["<c-n>"],
-      "silent": true,
-    },
-    {
-      "before": ["leader", "t", "d"],
-      "commands": ["todo-tree-view.focus"],
       "silent": true,
     },
     {
@@ -507,6 +488,7 @@
 
   "workbench.activityBar.location": "hidden",
   "workbench.colorTheme": "Gruvbox Dark Medium",
+  "workbench.iconTheme": "quill-icons",
   "workbench.editor.empty.hint": "hidden",
   "workbench.editor.enablePreview": true,
   "workbench.editor.limit.enabled": true,

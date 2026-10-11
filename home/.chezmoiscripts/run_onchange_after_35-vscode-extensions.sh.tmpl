@@ -1,0 +1,20 @@
+{{ if and (eq .chezmoi.os "linux") (not .wsl) -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+wanted=(
+{{- range .vscode.extensions.common }}
+    {{ . | quote }}
+{{- end }}
+)
+
+installed=$(code --list-extensions | tr '[:upper:]' '[:lower:]')
+args=()
+for ext in "${wanted[@]}"; do
+    grep -qxF "$ext" <<<"$installed" || args+=(--install-extension "$ext")
+done
+
+if ((${#args[@]})); then
+    code "${args[@]}"
+fi
+{{ end -}}
