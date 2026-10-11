@@ -14,8 +14,4 @@ Invoke-Checked uv @('tool', 'install', 'markitdown-mcp')
 New-Item -ItemType Directory -Force -Path "$HOME/.pi/agent/npm" | Out-Null
 Invoke-Checked bun @('add', '--cwd', "$HOME/.pi/agent/npm", '--ignore-scripts'
 {{- range .pi.common.packages }}, {{ trimPrefix "npm:" . | squote }}{{ end }})
-
-{{ range .skills -}}
-Invoke-Checked bunx @('skills@latest', 'add', {{ .repo | squote }}, '--global', '--yes', '--copy', '--agent', 'pi', '--skill'{{ range .skills }}, {{ . | squote }}{{ end }})
-{{ end -}}
 {{ end -}}

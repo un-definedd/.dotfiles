@@ -1,0 +1,13 @@
+{{ if eq .chezmoi.os "windows" -}}
+$ErrorActionPreference = 'Stop'
+
+function Invoke-Checked([string]$Command, [string[]]$Arguments) {
+    $global:LASTEXITCODE = 0
+    & $Command @Arguments
+    if ($LASTEXITCODE -ne 0) { throw "$Command failed ($LASTEXITCODE)" }
+}
+
+{{ range .skills -}}
+Invoke-Checked bunx @('skills@latest', 'add', {{ .repo | squote }}, '--global', '--yes', '--copy', '--agent', 'pi', '--skill'{{ range .skills }}, {{ . | squote }}{{ end }})
+{{ end -}}
+{{ end -}}

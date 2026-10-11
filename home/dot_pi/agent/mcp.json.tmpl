@@ -10,7 +10,7 @@
       "lifecycle": "lazy",
       "args": ["--transport", "stdio", "--url", "https://codeberg.org"],
       "env": {
-        "FORGEJO_ACCESS_TOKEN": {{ $private.forgejo_token | toJson }},
+        "FORGEJO_ACCESS_TOKEN": {{ $private.personal.forgejo_token | toJson }},
         "FORGEJO_USER_AGENT": "forgejo-mcp/1.0.0"
       }
     },

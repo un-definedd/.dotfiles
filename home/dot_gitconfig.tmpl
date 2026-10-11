@@ -1,5 +1,5 @@
 {{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
-{{- $id := index $private.git .context -}}
+{{- $id := (index $private .context).git -}}
 [user]
     name = {{ $id.name }}
     email = {{ $id.email }}

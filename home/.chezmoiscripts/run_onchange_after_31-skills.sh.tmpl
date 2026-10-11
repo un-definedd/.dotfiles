@@ -1,0 +1,9 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+
+{{ range .skills -}}
+bunx skills@latest add {{ .repo | quote }} --global --yes --agent pi --agent claude-code --skill{{ range .skills }} {{ . | quote }}{{ end }}
+{{ end -}}
+{{ end -}}

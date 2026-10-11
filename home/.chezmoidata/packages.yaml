@@ -12,7 +12,9 @@ packages:
       - tree
       - tldr
       - trash-cli
+      - 7zip
       - ffmpeg
+      - ghostscript
       - neofetch
       - nushell
       - tmux
@@ -28,15 +30,29 @@ packages:
       - lf
       - lazygit
       - git-delta
+      - difftastic
       - github-cli
       - neovim
       - glow
+      - chafa
+      - pistol-bin
+      - fontpreview
       - gum
+      - btop
+      - lolcat
+      - timer-bin
+      - speech-dispatcher
       - sesh-bin
       - kanata-bin
       - wezterm
+      - kitty
       - cava
       - visual-studio-code-bin
+      - powershell-bin
+      - brave-bin
+      - thunar
+      - nautilus
+      - wine
       - intellij-idea-community-edition
       - wallust
       - ttf-jetbrains-mono-nerd
@@ -49,15 +65,18 @@ packages:
       - hyprlock
       - hyprpolkitagent
       - hyprdynamicmonitors-bin
-      - waybar-cava
+      - waybar
       - swaync
       - wlogout
       - rofi
       - rofimoji
+      - vicinae-bin
       - swappy
       - wev
       - wayland-protocols
       - wl-clipboard
+      - libnotify
+      - xdg-utils
       - wlr-randr
       - cliphist
       - grim
@@ -70,7 +89,18 @@ packages:
       - gnome-keyring
       - libsecret
       - playerctl
+      - pamixer
+      - pavucontrol
       - brillo
+      - ddcutil
+      - python-gobject
+      - gtk-layer-shell
+      - network-manager-applet
+      - blueman
+      - kdeconnect
+      - tailscale
+      - syncthing
+      - tuf-fan-boost-notification-git
       - awww
     personal: []
     work: []
@@ -129,6 +159,7 @@ packages:
       - main/bat
       - extras/lazygit
       - main/delta
+      - main/difftastic
       - dotfiles/masir
       - dotfiles/wallust
       - main/winfetch

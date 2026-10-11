@@ -33,11 +33,6 @@ local function is_vim(pane)
 end
 
 local direction_keys = {
-	Left = "h",
-	Down = "j",
-	Up = "k",
-	Right = "l",
-	-- reverse lookup
 	h = "Left",
 	j = "Down",
 	k = "Up",
@@ -65,17 +60,11 @@ local function split_nav(resize_or_move, key)
 	}
 end
 
-local function isLinux()
-	local separator = package.config:sub(1, 1)
+local is_windows = wezterm.target_triple:find("windows") ~= nil
 
-	if separator == "/" then
-		return true
-	end
-	return false
-end
-
-local nvim_dir = isLinux() and wezterm.home_dir .. "/.config/nvim"
-	or (os.getenv("LOCALAPPDATA") or (wezterm.home_dir .. "\\AppData\\Local")) .. "\\nvim"
+local nvim_dir = is_windows
+		and (os.getenv("LOCALAPPDATA") or (wezterm.home_dir .. "\\AppData\\Local")) .. "\\nvim"
+	or wezterm.home_dir .. "/.config/nvim"
 
 local palette = {
 	{ label = "Open lazygit in new tab", action = act.SpawnCommandInNewTab({ args = { "lazygit" } }) },
@@ -83,7 +72,7 @@ local palette = {
 	{ label = "Open nvim config in new tab", action = act.SpawnCommandInNewTab({ cwd = nvim_dir }) },
 }
 
-if not isLinux() then
+if is_windows then
 	table.insert(palette, {
 		label = "Open WSL (work) in new tab",
 		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, cwd = "~" }),
@@ -124,7 +113,7 @@ return {
 	max_fps = 165,
 	animation_fps = 1,
 
-	default_prog = not isLinux() and { "nu" } or nil,
+	default_prog = is_windows and { "nu" } or nil,
 	enable_wayland = false, -- to get it working on wayland :)
 
 	-- WSL
@@ -169,7 +158,7 @@ return {
 
 	-- Window
 	adjust_window_size_when_changing_font_size = false,
-	window_background_opacity = isLinux() and 0.7 or 0.9,
+	window_background_opacity = is_windows and 0.9 or 0.7,
 	window_close_confirmation = "NeverPrompt",
 	-- win32_system_backdrop = "Acrylic",
 	window_padding = {
