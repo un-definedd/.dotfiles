@@ -1,28 +1,26 @@
-#!/bin/sh
-
-$HOME/.config/hypr/scripts/generate_monitor_config.sh
+#!/usr/bin/env bash
 
 case $1 in
 ac)
-	awww-daemon
-	kdeconnectd
-	systemctl --user start syncthing.service
-	tailscale up
 	hyprctl reload
+	pgrep -x awww-daemon >/dev/null || setsid -f awww-daemon >/dev/null 2>&1
+	pgrep -x kdeconnectd >/dev/null || setsid -f kdeconnectd >/dev/null 2>&1
+	systemctl --user start syncthing.service
 	notify-send "Switched to AC mode"
 	;;
 bat)
-	hyprctl --batch "\
-	       keyword animations:enabled 0;\
-	       keyword decoration:blur:enabled 0;\
-	       keyword general:gaps_in 0;\
-	       keyword general:gaps_out 0;\
-	       keyword general:border_size 1;\
-	       keyword decoration:rounding "
-	pkill syncthing
-	tailscale down
-	pkill kdeconnect
-	pkill awww
-	notify-send "Switched to Battery mode" --urgency=0
+	hyprctl eval 'hl.config({
+		animations = { enabled = false },
+		decoration = { blur = { enabled = false }, rounding = 0 },
+		general = { gaps_in = 0, gaps_out = 0, border_size = 1 },
+	})'
+	systemctl --user stop syncthing.service
+	pkill -x kdeconnectd
+	pkill -x awww-daemon
+	notify-send -u low "Switched to Battery mode"
+	;;
+*)
+	echo "Usage: battery_status_change ac|bat" >&2
+	exit 2
 	;;
 esac

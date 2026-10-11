@@ -26,22 +26,14 @@ tooltip label {
 #backlight,
 #custom-brightness,
 #battery,
-#cava,
 #clock,
 #cpu,
 #custom-lock_screen,
-#custom-playerlabel,
-#custom-playpause,
 #custom-power_btn,
-#custom-updates,
-#custom-wallpaper,
 #disk,
-#idle_inhibitor,
 #memory,
 #pulseaudio,
-#taskbar,
 #tray,
-#window,
 #workspaces {
   margin: 5px 10px;
 }

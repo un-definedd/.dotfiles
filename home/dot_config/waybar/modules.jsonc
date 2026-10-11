@@ -1,12 +1,4 @@
 {
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "format-icons": {
-      "activated": "󰛐",
-      "deactivated": "󰛑"
-    },
-    "tooltip": false
-  },
   "clock": {
     "format": " {:%a, %b %d %I:%M}",
     "tooltip": "true",
@@ -34,55 +26,10 @@
       "on-scroll-down": "shift_down"
     }
   },
-  "cava": {
-    "framerate": 60,
-    "autosens": 1,
-    "sensitivity": 100,
-    "bars": 20,
-    "lower_cutoff_freq": 50,
-    "higher_cutoff_freq": 10000,
-    "method": "pulse",
-    "source": "auto",
-    "stereo": false,
-    "reverse": false,
-    "bar_delimiter": 0,
-    "monstercat": false,
-    "waves": false,
-    "noise_reduction": 0.77,
-    "input_delay": 2,
-    "format-icons": [
-      "▁",
-      "▂",
-      "▃",
-      "▄",
-      "▅",
-      "▆",
-      "▇",
-      "█"
-    ],
-    "actions": {
-      "on-click-right": "mode"
-    }
-  },
   "ext/workspaces": {
     "all-outputs": false,
     "active-only": false,
     "on-click": "activate"
-  },
-  "wlr/taskbar": {
-    "format": "{icon}",
-    "icon-size": 14,
-    "icon-theme": "Numix-Circle",
-    "tooltip-format": "{title}",
-    "on-click": "activate",
-    "on-click-middle": "close",
-    "ignore-list": [
-      "kitty",
-      "wezterm"
-    ],
-    "app_ids-mapping": {
-      "firefoxdeveloperedition": "firefox-developer-edition"
-    }
   },
   "cpu": {
     "interval": 2,
@@ -102,11 +49,6 @@
     "format-alt": "󰋊 {used}/{total}",
     "interval": 5,
     "path": "/"
-  },
-  "hyprland/window": {
-    "format": "{}",
-    "max-length": "30",
-    "separate-outputs": true
   },
   "battery": {
     "interval": 1,
@@ -192,28 +134,6 @@
   "custom/lock_screen": {
     "format": "",
     "on-click": "hyprlock -q",
-    "tooltip": false
-  },
-  "custom/playerlabel": {
-    "format": "{}",
-    "max-length": 30,
-    "exec": "playerctl -a metadata --format \"{{artist}} - {{title}}\"",
-    "on-click-middle": "playerctl play-pause",
-    "on-click": "playerctl previous",
-    "on-click-right": "playerctl next",
-    "interval": 1,
-    "tooltip": false
-  },
-  "custom/playpause": {
-    "format": "<span>{}</span>",
-    "exec": "$HOME/.config/waybar/scripts/music",
-    "on-click": "playerctl play-pause",
-    "interval": 1,
-    "tooltip": false
-  },
-  "custom/wallpaper": {
-    "format": "󰸉",
-    "on-click": "set_wall",
     "tooltip": false
   },
   "custom/separator": {

@@ -33,11 +33,9 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("brave --incognito"))
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -an"))
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock -q"))
 hl.bind("SUPER + W", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/set_wall"))
-hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/generate_monitor_config.sh"))
 
 -- Launchers
 local rofiScriptDir = "~/.config/rofi/scripts/"
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(rofiScriptDir .. "/monitor_options.sh"))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("vicinae toggle"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd("wlogout --buttons-per-row 4 -c 20 --margin 400 -p layer-shell"))
 hl.bind("SUPER + V", hl.dsp.exec_cmd(rofiScriptDir .. "/cliphist"))
@@ -49,10 +47,10 @@ hl.bind("SUPER + A", hl.dsp.exec_cmd("swaync-client -t -sw"))
 -- Audio control
 hl.bind("xf86audioraisevolume", hl.dsp.exec_cmd("pamixer -i 5 --allow-boost"), { repeating = true })
 hl.bind("xf86audiolowervolume", hl.dsp.exec_cmd("pamixer -d 5"), { repeating = true })
-hl.bind("xf86audiomute", hl.dsp.exec_cmd("pamixer -t"), { repeating = true })
+hl.bind("xf86audiomute", hl.dsp.exec_cmd("pamixer -t"))
 hl.bind("SUPER + Equal", hl.dsp.exec_cmd("pamixer -i 5 --allow-boost"), { repeating = true })
 hl.bind("SUPER + Minus", hl.dsp.exec_cmd("pamixer -d 5"), { repeating = true })
-hl.bind("SUPER + Backspace", hl.dsp.exec_cmd("pamixer -t"), { repeating = true })
+hl.bind("SUPER + Backspace", hl.dsp.exec_cmd("pamixer -t"))
 
 -- Media control
 hl.bind("xf86audioplay", hl.dsp.exec_cmd("playerctl play-pause"))
@@ -72,11 +70,18 @@ hl.bind("SUPER + d", hl.dsp.exec_cmd("brillo -U 5 -q -u 150000"), { repeating = 
 hl.bind("SUPER + i", hl.dsp.exec_cmd("brillo -A 5 -q -u 150000"), { repeating = true })
 
 -- Toggle mic
-hl.bind("xf86audiomicmute", hl.dsp.exec_cmd("~/.config/scripts/toggle_mic.sh"))
-hl.bind("SUPER + M", hl.dsp.exec_cmd("~/.config/scripts/toggle_mic.sh"))
+hl.bind("xf86audiomicmute", hl.dsp.exec_cmd("pamixer --default-source -t"))
+hl.bind("SUPER + M", hl.dsp.exec_cmd("pamixer --default-source -t"))
 
 -- Toggle touchpad
-hl.bind("SUPER + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/touchpad_hyprland"))
+local touchpad = "elan1205:00-04f3:30e9-touchpad"
+local touchpadEnabled = true
+hl.device({ name = touchpad, enabled = touchpadEnabled })
+hl.bind("SUPER + T", function()
+	touchpadEnabled = not touchpadEnabled
+	hl.device({ name = touchpad, enabled = touchpadEnabled })
+	hl.exec_cmd("notify-send Touchpad " .. (touchpadEnabled and "Enabled" or "Disabled"))
+end)
 
 -- Screenshot
 hl.bind("Print", hl.dsp.exec_cmd("grim - | swappy -f -"))

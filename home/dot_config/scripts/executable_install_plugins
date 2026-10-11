@@ -1,6 +1,0 @@
-#!/usr/bin/env bash
-
-rm -rf ~/.config/tmux/plugins/tpm/
-cd ~/.config/tmux/
-mkdir -p plugins && cd plugins
-git clone https://github.com/tmux-plugins/tpm

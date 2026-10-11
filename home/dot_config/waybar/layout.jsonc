@@ -19,8 +19,6 @@
     "custom/power_btn"
   ],
   "modules-center": [
-    // "custom/playerlabel",
-    // "custom/playpause"
     "clock"
   ],
   "modules-right": [
