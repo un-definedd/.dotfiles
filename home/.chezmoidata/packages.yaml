@@ -33,6 +33,7 @@ packages:
       - difftastic
       - github-cli
       - neovim
+      - tree-sitter-cli
       - glow
       - chafa
       - pistol-bin
@@ -165,6 +166,7 @@ packages:
       - main/winfetch
       - main/lf
       - main/neovim
+      - main/tree-sitter
       - main/unzip
       - main/trashy
       - main/lsd
