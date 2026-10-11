@@ -73,6 +73,15 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
+		class = "^(com.gabm.satty)$",
+	},
+	float = true,
+	size = "(monitor_w*0.8) (monitor_h*0.8)",
+	center = true,
+})
+
+hl.window_rule({
+	match = {
 		class = "^(io.bassi.Amberol)$",
 	},
 	opacity = 0.95,
