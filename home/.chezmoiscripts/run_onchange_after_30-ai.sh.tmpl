@@ -2,12 +2,9 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+pi_settings_sha256={{ .pi | toJson | sha256sum }}
 
-mkdir -p "$HOME/.pi/agent/npm"
-bun add --cwd "$HOME/.pi/agent/npm" --ignore-scripts \
-{{- range .pi.common.packages }}
-    {{ trimPrefix "npm:" . | quote }} \
-{{- end }}
+pi update --extensions
 
 {{ if eq .context "personal" -}}
 (

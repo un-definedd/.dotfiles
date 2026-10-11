@@ -11,7 +11,6 @@ Invoke-Checked bun @('add', '--global', '--ignore-scripts', 'context-mode')
 Invoke-Checked uv @('tool', 'install', 'markitdown[all]')
 Invoke-Checked uv @('tool', 'install', 'markitdown-mcp')
 
-New-Item -ItemType Directory -Force -Path "$HOME/.pi/agent/npm" | Out-Null
-Invoke-Checked bun @('add', '--cwd', "$HOME/.pi/agent/npm", '--ignore-scripts'
-{{- range .pi.common.packages }}, {{ trimPrefix "npm:" . | squote }}{{ end }})
+$piSettingsSha256 = '{{ .pi | toJson | sha256sum }}'
+Invoke-Checked pi @('update', '--extensions')
 {{ end -}}
