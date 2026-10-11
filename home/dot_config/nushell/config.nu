@@ -35,7 +35,8 @@ $env.config.hooks.pre_prompt = $env.config.hooks.pre_prompt | append {
       let p = $env.WALLUST_PROMPT
       let dir = if ($env.PWD | str starts-with $nu.home-dir) { $env.PWD | str replace $nu.home-dir "~" } else { $env.PWD }
       let sep = $"(ansi reset)(ansi $p.separator)/(ansi reset)(ansi $p.path)"
-      $"(ansi $p.path)($dir | str replace --all "/" $sep)(ansi reset)"
+      let wsl = if ($env.WSL_DISTRO_NAME? | is-not-empty) { "[WSL] " } else { "" }
+      $"($wsl)(ansi $p.path)($dir | str replace --all "/" $sep)(ansi reset)"
     }
   }
 }
