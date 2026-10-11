@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/master/schema.asc.json",
+  "Dbeaver": {
+    "ignore": [
+      {
+        "kind": "Title",
+        "id": "SWT_Window_DBeaver",
+        "matching_strategy": "Contains"
+      }
+    ]
+  }
+}

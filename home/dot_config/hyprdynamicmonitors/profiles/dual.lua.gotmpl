@@ -1,0 +1,24 @@
+{{- $laptop := index .MonitorsByTag "laptop" }}
+{{- $external := index .MonitorsByTag "external" -}}
+hl.monitor({
+	output = "desc:{{ $laptop.Description }}",
+	mode = "{{ if isOnAC }}{{ .laptop_mode_ac }}{{ else }}{{ .laptop_mode_bat }}{{ end }}",
+	position = "0x0",
+	scale = "1",
+})
+
+hl.monitor({
+	output = "desc:{{ $external.Description }}",
+	mode = "{{ .external_mode }}",
+	position = "1920x-180",
+	scale = "1",
+})
+
+hl.workspace_rule({ workspace = "10", monitor = "desc:{{ $laptop.Description }}", default = true })
+for i = 1, 9 do
+	hl.workspace_rule({
+		workspace = tostring(i),
+		monitor = "desc:{{ $external.Description }}",
+		default = (i == 1),
+	})
+end

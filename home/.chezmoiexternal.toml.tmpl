@@ -17,3 +17,10 @@
     executable = true
     refreshPeriod = "168h"
 {{- end }}
+{{- if eq .chezmoi.os "windows" }}
+
+[".config/komorebi/applications.json"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/LGUG2Z/komorebi-application-specific-configuration/master/applications.json"
+    refreshPeriod = "168h"
+{{- end }}

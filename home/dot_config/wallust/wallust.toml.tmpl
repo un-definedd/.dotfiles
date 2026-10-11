@@ -44,32 +44,19 @@ palette = "dark"
 #no_hooks = true
 
 [templates]
-{{- if eq .chezmoi.os "windows" }}
-wezterm = { template = 'wezterm.lua', target = '~/.config/wezterm/wallust.lua' }
-delta = { template = 'delta.gitconfig', target = '~/.config/delta/wallust.gitconfig' }
-nushell = { template = 'nushell.nuon', target = '~/AppData/Roaming/nushell/wallust.nuon' }
-lazygit = { template = 'lazygit.yml', target = '~/AppData/Local/lazygit/wallust.yml' }
-fzf = { template = 'fzf', target = '~/.config/fzf/wallust' }
-yasb = { template = 'yasb.css', target = '~/.config/yasb/wallust.css' }
-wsl-delta = { template = 'delta.gitconfig', target = '~/.cache/wallust-wsl/delta.gitconfig' }
-wsl-nushell = { template = 'nushell.nuon', target = '~/.cache/wallust-wsl/nushell.nuon' }
-wsl-lazygit = { template = 'lazygit.yml', target = '~/.cache/wallust-wsl/lazygit.yml' }
-wsl-fzf = { template = 'fzf', target = '~/.cache/wallust-wsl/fzf' }
-wsl-tmux = { template = 'tmux.conf', target = '~/.cache/wallust-wsl/tmux.conf' }
-{{- else }}
-hyprland = { template = 'hyprland', target = '~/.config/hypr/conf/colors.lua' }
-cava = { template = 'cava', target = '~/.config/cava/config' }
-wlogout = { template = 'css', target = '~/.config/wlogout/colors.css' }
-waybar = { template = 'css', target = '~/.config/waybar/colors.css' }
-swaync = { template = 'css', target = '~/.config/swaync/colors.css' }
-wezterm = { template = 'wezterm.lua', target = '~/.config/wezterm/wallust.lua' }
-lazygit = { template = 'lazygit.yml', target = '~/.config/lazygit/wallust.yml' }
-delta = { template = 'delta.gitconfig', target = '~/.config/delta/wallust.gitconfig' }
-nushell = { template = 'nushell.nuon', target = '~/.config/nushell/wallust.nuon' }
-rofi = { template = 'rofi.rasi', target = '~/.config/rofi/wallust.rasi' }
-hyprlock = { template = 'hyprlock.conf', target = '~/.config/hypr/hyprlock-colors.conf' }
-tmux = { template = 'tmux.conf', target = '~/.config/tmux/wallust.conf' }
-fzf = { template = 'fzf', target = '~/.config/fzf/wallust' }
+{{- $os := ternary "windows" "linux" (eq .chezmoi.os "windows") }}
+{{- range $out := .wallust }}
+{{-   $target := index $out $os }}
+{{-   if $target }}
+{{ $out.name }} = { template = {{ $out.template | squote }}, target = {{ printf "~/%s" $target | squote }} }
+{{-   end }}
+{{- end }}
+{{- if eq $os "windows" }}
+{{-   range $out := .wallust }}
+{{-     if index $out "wsl" }}
+wsl-{{ $out.name }} = { template = {{ $out.template | squote }}, target = {{ printf "~/.cache/wallust-wsl/%s" $out.template | squote }} }
+{{-     end }}
+{{-   end }}
 {{- end }}
 
 [hooks]

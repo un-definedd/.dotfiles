@@ -1,0 +1,53 @@
+wallust:
+  - name: hyprland
+    template: hyprland
+    linux: .config/hypr/conf/colors.lua
+  - name: hyprlock
+    template: hyprlock.conf
+    linux: .config/hypr/hyprlock-colors.conf
+  - name: cava
+    template: cava
+    linux: .config/cava/config
+  - name: wlogout
+    template: css
+    linux: .config/wlogout/colors.css
+  - name: waybar
+    template: css
+    linux: .config/waybar/colors.css
+  - name: swaync
+    template: css
+    linux: .config/swaync/colors.css
+  - name: rofi
+    template: rofi.rasi
+    linux: .config/rofi/wallust.rasi
+  - name: wezterm
+    template: wezterm.lua
+    linux: .config/wezterm/wallust.lua
+    windows: .config/wezterm/wallust.lua
+  - name: yasb
+    template: yasb.css
+    windows: .config/yasb/wallust.css
+  - name: delta
+    template: delta.gitconfig
+    linux: .config/delta/wallust.gitconfig
+    windows: .config/delta/wallust.gitconfig
+    wsl: true
+  - name: nushell
+    template: nushell.nuon
+    linux: .config/nushell/wallust.nuon
+    windows: AppData/Roaming/nushell/wallust.nuon
+    wsl: true
+  - name: lazygit
+    template: lazygit.yml
+    linux: .config/lazygit/wallust.yml
+    windows: AppData/Local/lazygit/wallust.yml
+    wsl: true
+  - name: fzf
+    template: fzf
+    linux: .config/fzf/wallust
+    windows: .config/fzf/wallust
+    wsl: true
+  - name: tmux
+    template: tmux.conf
+    linux: .config/tmux/wallust.conf
+    wsl: true

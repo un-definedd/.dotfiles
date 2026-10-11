@@ -1,0 +1,14 @@
+{{- $laptop := index .MonitorsByTag "laptop" -}}
+hl.monitor({
+	output = "desc:{{ $laptop.Description }}",
+	mode = "{{ if isOnAC }}{{ .laptop_mode_ac }}{{ else }}{{ .laptop_mode_bat }}{{ end }}",
+	position = "0x0",
+	scale = "1",
+})
+{{- range .ExtraMonitors }}
+
+hl.monitor({
+	output = "desc:{{ .Description }}",
+	disabled = true,
+})
+{{- end }}

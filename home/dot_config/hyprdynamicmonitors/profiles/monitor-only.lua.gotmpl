@@ -1,0 +1,14 @@
+{{- $external := index .MonitorsByTag "external" -}}
+hl.monitor({
+	output = "desc:{{ $external.Description }}",
+	mode = "{{ .external_mode }}",
+	position = "0x0",
+	scale = "1",
+})
+{{- range .ExtraMonitors }}
+
+hl.monitor({
+	output = "desc:{{ .Description }}",
+	disabled = true,
+})
+{{- end }}

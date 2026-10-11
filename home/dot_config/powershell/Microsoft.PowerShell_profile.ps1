@@ -320,9 +320,6 @@ Set-PSReadLineKeyHandler -Key Ctrl+V `
   }
 }
 
-######################## Exports #########################
-Set-Environment "KOMOREBI_CONFIG_HOME" "$ENV:USERPROFILE\.config\komorebi"
-
 #f45873b3-b655-43a6-b217-97c00aa0db58 PowerToys CommandNotFound module
 
 Import-Module -Name Microsoft.WinGet.CommandNotFound

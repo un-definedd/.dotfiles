@@ -14,10 +14,10 @@ copy() {
 	cp --remove-destination "$src/$1" "$2"
 }
 
-copy delta.gitconfig ~/.config/delta/wallust.gitconfig
-copy nushell.nuon ~/.config/nushell/wallust.nuon
-copy lazygit.yml ~/.config/lazygit/wallust.yml
-copy fzf ~/.config/fzf/wallust
-copy tmux.conf ~/.config/tmux/wallust.conf
+{{- range $out := .wallust }}
+{{-   if index $out "wsl" }}
+copy {{ $out.template }} ~/{{ $out.linux }}
+{{-   end }}
+{{- end }}
 
 tmux source-file -q ~/.config/tmux/wallust.conf 2>/dev/null || true

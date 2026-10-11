@@ -7,6 +7,10 @@ $config = Join-Path $HOME '.config\kanata\kanata.kbd'
 New-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Kanata' -PropertyType String -Force `
     -Value "`"$kanata`" --cfg `"$config`"" | Out-Null
 
+$komorebiConfig = Join-Path $HOME '.config\komorebi'
+[Environment]::SetEnvironmentVariable('KOMOREBI_CONFIG_HOME', $komorebiConfig, 'User')
+$env:KOMOREBI_CONFIG_HOME = $komorebiConfig
+
 komorebic enable-autostart --masir
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 

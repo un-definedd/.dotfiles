@@ -1,23 +1,14 @@
 key.txt.age
 private.yaml.age
 
-.config/hypr/conf/colors.lua
 .config/hypr/conf/monitor.lua
-.config/waybar/colors.css
-.config/wlogout/colors.css
-.config/cava/config
-.config/wezterm/wallust.lua
-.config/rofi/wallust.rasi
-.config/hypr/hyprlock-colors.conf
-.config/lazygit/wallust.yml
-.config/delta/wallust.gitconfig
-.config/nushell/wallust.nuon
-.config/tmux/wallust.conf
-.config/fzf/wallust
-.config/swaync/colors.css
-.config/yasb/wallust.css
-AppData/Roaming/nushell/wallust.nuon
-AppData/Local/lazygit/wallust.yml
+{{- range $out := .wallust }}
+{{-   range $os := list "linux" "windows" }}
+{{-     with index $out $os }}
+{{ . }}
+{{-     end }}
+{{-   end }}
+{{- end }}
 .config/nushell/history.txt
 .config/nushell/mise.nu
 .config/lazygit/state.yml
