@@ -10,7 +10,7 @@ RunHidden(cmd) {
 }
 
 #SuspendExempt true
-!+p:: Suspend(-1)
+!+s:: Suspend(-1)
 #SuspendExempt False
 
 ; General
