@@ -53,8 +53,11 @@ AppData
 .config/tmux
 {{- end }}
 
-{{- if $wsl }}
+{{- if or $wsl (and $windows (eq .context "work")) }}
 .config/kanata
+{{- end }}
+
+{{- if $wsl }}
 .config/wallust
 .ideavimrc
 {{- end }}

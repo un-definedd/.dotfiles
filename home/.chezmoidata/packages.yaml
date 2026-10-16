@@ -195,10 +195,8 @@ packages:
       - nerd-fonts/JetBrains-Mono
       - extras/komorebi
       - extras/whkd
-      - extras/kanata
       - extras/yasb
       - extras/autohotkey
-      - extras/powertoys
       - extras/winmerge
       - extras/notepadplusplus
       - main/fastfetch
@@ -206,7 +204,9 @@ packages:
       - extras/flameshot
       - extras/vcredist2022
       - main/less
-    personal: []
+    personal:
+      - extras/kanata
+      - extras/powertoys
     work:
       - extras/dbeaver
       - extras/sqldeveloper

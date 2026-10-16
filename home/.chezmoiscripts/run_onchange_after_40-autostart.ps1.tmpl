@@ -1,12 +1,14 @@
 {{ if eq .chezmoi.os "windows" -}}
 $ErrorActionPreference = 'Stop'
 
+{{ if eq .context "personal" -}}
 $scoop = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
 $kanata = Join-Path $scoop 'apps\kanata\current\kanata_windows_gui_winIOv2_x64.exe'
 $config = Join-Path $HOME '.config\kanata\kanata.kbd'
 New-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Kanata' -PropertyType String -Force `
     -Value "`"$kanata`" --cfg `"$config`"" | Out-Null
 
+{{ end -}}
 $komorebiConfig = Join-Path $HOME '.config\komorebi'
 [Environment]::SetEnvironmentVariable('KOMOREBI_CONFIG_HOME', $komorebiConfig, 'User')
 $env:KOMOREBI_CONFIG_HOME = $komorebiConfig
