@@ -217,13 +217,98 @@
   margin: 10px;
 }
 
+.cpu-popup,
+.memory-popup {
+  background-color: var(--popup);
+  min-width: 360px;
+}
+
+.cpu-popup .header,
+.memory-popup .header {
+  background: transparent;
+  padding: 12px;
+}
+
+.cpu-popup .header .text,
+.memory-popup .header .text {
+  font-size: 14px;
+  color: var(--bright);
+}
+
+.cpu-popup .header .pin-btn,
+.memory-popup .header .pin-btn {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  color: var(--dim);
+}
+
+.cpu-popup .header .pin-btn:hover,
+.memory-popup .header .pin-btn:hover,
+.cpu-popup .header .pin-btn.pinned,
+.memory-popup .header .pin-btn.pinned {
+  color: var(--accent);
+}
+
+.cpu-popup .graph-container,
+.memory-popup .graph-container {
+  background: transparent;
+  min-height: 64px;
+}
+
+.cpu-popup .cpu-graph,
+.memory-popup .memory-graph {
+  color: var(--accent);
+}
+
+.cpu-popup .cpu-graph-grid,
+.memory-popup .memory-graph-grid {
+  color: var(--separator);
+}
+
+.cpu-popup .graph-title,
+.memory-popup .graph-title {
+  padding: 0 12px 4px 12px;
+  color: var(--dim);
+}
+
+.cpu-popup .stats,
+.memory-popup .stats {
+  background: transparent;
+  padding: 6px;
+}
+
+.cpu-popup .stats .stat-item,
+.memory-popup .stats .stat-item {
+  background-color: var(--hover);
+  border: 1px solid var(--separator);
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 6px;
+}
+
+.cpu-popup .stats .stat-label,
+.memory-popup .stats .stat-label {
+  padding: 0;
+  color: var(--muted);
+}
+
+.cpu-popup .stats .stat-value,
+.memory-popup .stats .stat-value {
+  padding: 4px 0 0 0;
+  font-size: 16px;
+  color: var(--bright);
+}
+
 .power-menu-popup {
   background-color: transparent;
+  padding: 12px;
 }
 
 .power-menu-popup .button {
   width: 180px;
   height: 230px;
+  padding: 24px 12px;
   border-radius: 8px;
   background-color: var(--popup);
   border: 1px solid var(--separator);
@@ -235,7 +320,7 @@
 }
 
 .power-menu-popup .button .label {
-  margin-bottom: 8px;
+  margin: 12px 0 0 0;
   font-size: 16px;
   font-weight: 500;
   color: var(--fg);
@@ -243,7 +328,7 @@
 
 .power-menu-popup .button .icon {
   font-size: 64px;
-  padding-top: 32px;
+  padding: 0;
   color: var(--fg);
 }
 
@@ -254,6 +339,7 @@
 
 .power-menu-popup .button.cancel {
   height: 32px;
+  padding: 0 12px;
   border-radius: 4px;
 }
 
@@ -269,7 +355,7 @@
 
 .uptime {
   font-size: 14px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   color: var(--dim);
   font-weight: 600;
 }
