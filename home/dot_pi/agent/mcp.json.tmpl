@@ -4,6 +4,9 @@
     "context-mode": {
       "command": "context-mode"
     },
+    "markitdown": {
+      "command": "markitdown-mcp"
+    },
 {{- if eq .context "personal" }}
     "forgejo": {
       "command": "forgejo-mcp",
@@ -25,6 +28,7 @@
       "transport": "http"
     },
     "work-github": {
+      "enabled": false,
       "url": {{ printf "%s/github/mcp" $private.work.common_mcp_gateway | toJson }},
       "transport": "http"
     },
@@ -36,9 +40,10 @@
       "url": {{ printf "%s/logging/mcp" $private.work.obsv_mcp_gateway | toJson }},
       "transport": "http"
     },
-{{- end }}
-    "markitdown": {
-      "command": "markitdown-mcp"
+    "work-catalyst-beta": {
+      "url": {{ printf "%s/catalyst-beta/mcp" $private.work.common_mcp_gateway | toJson }},
+      "transport": "http"
     }
+{{- end }}
   }
 }
