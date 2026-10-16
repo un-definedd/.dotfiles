@@ -7,7 +7,17 @@ function Invoke-Checked([string]$Command, [string[]]$Arguments) {
     if ($LASTEXITCODE -ne 0) { throw "$Command failed ($LASTEXITCODE)" }
 }
 
+$global:LASTEXITCODE = 0
+$installed = @((bunx skills@latest ls --global --json | ConvertFrom-Json) | ForEach-Object { $_.name })
+if ($LASTEXITCODE -ne 0) { throw "skills ls failed ($LASTEXITCODE)" }
+
+function Add-Missing([string]$Repo, [string[]]$Skills) {
+    $missing = @($Skills | Where-Object { $installed -notcontains $_ })
+    if (-not $missing.Count) { return }
+    Invoke-Checked bunx (@('skills@latest', 'add', $Repo, '--global', '--yes', '--copy', '--agent', 'pi', '--skill') + $missing)
+}
+
 {{ range .skills -}}
-Invoke-Checked bunx @('skills@latest', 'add', {{ .repo | squote }}, '--global', '--yes', '--copy', '--agent', 'pi', '--skill'{{ range .skills }}, {{ . | squote }}{{ end }})
+Add-Missing {{ .repo | squote }} @({{ range $i, $s := .skills }}{{ if $i }}, {{ end }}{{ $s | squote }}{{ end }})
 {{ end -}}
 {{ end -}}
