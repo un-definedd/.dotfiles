@@ -5,11 +5,22 @@ def main [] {
   try {
     chezmoi decrypt $src | save -f $tmp
     let before = open --raw $tmp | hash sha256
-    run-external ($env.EDITOR? | default "nvim") $tmp
-    if (open --raw $tmp | hash sha256) == $before {
+    let editor = $env.EDITOR? | default "nvim"
+    mut discard = false
+    loop {
+      run-external $editor $tmp
+      let err = try { open --raw $tmp | from yaml | ignore; "" } catch {|e| $e.msg }
+      if ($err | is-empty) { break }
+      if (input $"invalid YAML: ($err)\nenter to edit again, q to discard: ") == "q" {
+        $discard = true
+        break
+      }
+    }
+    if $discard {
+      print "discarded"
+    } else if (open --raw $tmp | hash sha256) == $before {
       print "unchanged"
     } else {
-      open --raw $tmp | from yaml | ignore
       chezmoi encrypt --output $src $tmp
       print $"re-encrypted ($src)"
     }

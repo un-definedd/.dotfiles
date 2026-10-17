@@ -110,10 +110,11 @@ echo "Journald: $journal_before  ->  $journal_after"
 
 # ---------- 6. Failed systemd units --------------------------------------
 announce "Scanning for failed systemd services"
-if systemctl --failed --quiet; then
+failed_units=$(systemctl --failed --no-legend --plain)
+if [[ -z $failed_units ]]; then
   echo "No failed units detected."
 else
-  systemctl --failed --no-pager --plain
+  echo "$failed_units"
 fi
 
 announce "Spring‑Clean finished in ${SECONDS}s — log saved to $LOG_FILE"

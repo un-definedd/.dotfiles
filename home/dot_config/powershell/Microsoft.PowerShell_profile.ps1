@@ -100,8 +100,7 @@ function add_to_path {
     [string]$Scope = 'Process'
   )
   if (Test-Path $addPath) {
-    $regexAddPath = [regex]::Escape($addPath)
-    $arrPath = [System.Environment]::GetEnvironmentVariable('PATH', $Scope) | Where-Object { $_ -notMatch "^$regexAddPath\\?" }
+    $arrPath = @([System.Environment]::GetEnvironmentVariable('PATH', $Scope) -split ';' | Where-Object { $_ -and $_.TrimEnd('\') -ne $addPath.TrimEnd('\') })
     $value = ($arrPath + $addPath) -join ';'
     [System.Environment]::SetEnvironmentVariable('PATH', $value, $Scope)
   }
@@ -113,11 +112,6 @@ function add_to_path {
 function Set-Environment([String] $variable, [String] $value) {
   Set-ItemProperty "HKCU:\Environment" $variable $value
   Set-Item -Force -Path "env:$variable" -Value $value
-}
-
-function Clear-RecycleBin {
-  $RecBin = (New-Object -ComObject Shell.Application).Namespace(0xA)
-  $RecBin.Items() | ForEach-Object { Remove-Item $_.Path -Recurse -Confirm:$false }
 }
 
 function New-Dir([String] $path) {
@@ -133,7 +127,6 @@ else {
 }
 Set-Alias -Name ff -Value find-file
 Set-Alias -Name mkd -Value New-Dir
-Set-Alias -Name trsh -Value Clear-RecycleBin
 
 ${function:admin} = { Start-Process wezterm-gui -Verb runAs }
 ${function:betterCat} = { bat -p $args }

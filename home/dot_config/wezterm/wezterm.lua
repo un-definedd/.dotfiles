@@ -255,8 +255,6 @@ return {
 		{ key = "4", mods = "CTRL", action = act.ActivateTab(3) },
 		{ key = "5", mods = "CTRL", action = act.ActivateTab(4) },
 		{ key = "6", mods = "CTRL", action = act.ActivateTab(5) },
-		{ key = "[", mods = "CTRL", action = act.ActivateTabRelative(-1) },
-		{ key = "]", mods = "CTRL", action = act.ActivateTabRelative(1) },
 
 		-- Move with leader as well
 		{ key = "1", mods = "LEADER", action = act.ActivateTab(0) },

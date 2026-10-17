@@ -35,7 +35,6 @@ AppData
 .config/powershell
 .wezterm.lua
 .config/winfetch
-.config/whkdrc
 .config/yasb
 .config/komorebi
 .local/bin/set_wall.ps1

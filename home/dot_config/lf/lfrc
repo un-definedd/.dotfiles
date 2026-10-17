@@ -9,7 +9,7 @@ set icons true
 cmd mkdir ${{
   printf "Directory Name: "
   read ans
-  mkdir $ans
+  mkdir -p -- "$ans"
 }}
 
 cmd mkfile ${{
@@ -36,16 +36,8 @@ cmd unarchive ${{
 
 # Trash bindings
 cmd trash ${{
-  files=$(printf "$fx" | tr '\n' ';')
-  while [ "$files" ]; do
-    file=${files%%;*}
-
-    trash-put "$(basename "$file")"
-    if [ "$files" = "$file" ]; then
-      files=''
-    else
-      files="${files#*;}"
-    fi
+  printf '%s\n' "$fx" | while IFS= read -r file; do
+    trash-put -- "$file"
   done
 }}
 

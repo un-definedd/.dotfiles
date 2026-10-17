@@ -65,14 +65,6 @@ def write(target, value, maximum=100):
     )
 
 
-def launch(args):
-    """Start a Waybar action without making Waybar wait for the device."""
-    subprocess.Popen(
-        args, stdout=subprocess.DEVNULL,
-        env={**os.environ, "LC_ALL": "C"}, start_new_session=True,
-    )
-
-
 def waybar(target, value=None, error=None):
     if error:
         return {"text": "N/A", "class": "unavailable", "tooltip": f"{LABELS[target]}: {error}"}
@@ -82,7 +74,7 @@ def waybar(target, value=None, error=None):
         "text": f"{value:.0f}%",
         "percentage": round(value),
         "class": target,
-        "tooltip": f"{LABELS[target]}: {value:.0f}%\nScroll: adjust this monitor by 5%\nClick: open brightness sliders",
+        "tooltip": f"{LABELS[target]}: {value:.0f}%",
     }
 
 
@@ -360,11 +352,7 @@ def run_popup(argv):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("status", "watch", "set", "change"):
-        cmd = sub.add_parser(name)
-        cmd.add_argument("target", choices=TARGETS)
-        if name in ("set", "change"):
-            cmd.add_argument("value", type=float)
+    sub.add_parser("watch").add_argument("target", choices=TARGETS)
     sub.add_parser("popup")
     args, extra = parser.parse_known_args()
     if args.command == "popup":
@@ -376,22 +364,7 @@ def main():
         return run_popup([sys.argv[0], "popup", extra[0]])
     if extra:
         parser.error(f"unrecognized arguments: {' '.join(extra)}")
-    try:
-        if args.command == "status":
-            value, _ = read(args.target)
-            print(json.dumps(waybar(args.target, value)))
-        elif args.command == "watch":
-            run_watch(args.target)
-        elif args.command == "set":
-            write(args.target, args.value)
-        else:
-            if args.target == "laptop":
-                launch(["brillo", "-s", "intel_backlight", "-p", "-A" if args.value >= 0 else "-U", str(abs(args.value))])
-            else:
-                launch(["ddcutil", *DDC_DISPLAY, "setvcp", "10", "+" if args.value >= 0 else "-", str(round(abs(args.value))), "--noverify"])
-    except (OSError, RuntimeError, ValueError) as exc:
-        print(str(exc), file=sys.stderr)
-        return 1
+    run_watch(args.target)
     return 0
 
 

@@ -194,7 +194,6 @@ packages:
       - nerd-fonts/JetBrainsMono-NF-Propo
       - nerd-fonts/JetBrains-Mono
       - extras/komorebi
-      - extras/whkd
       - extras/yasb
       - extras/autohotkey
       - extras/winmerge
