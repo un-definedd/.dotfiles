@@ -1,0 +1,11 @@
+{{ if and (eq .chezmoi.os "linux") (eq .context "personal") -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+git clone --depth 1 https://git.b4mad.industries/agentic-forges/forgejo-mcp.git "$tmp/forgejo"
+cd "$tmp/forgejo"
+mkdir -p "$HOME/.local/bin"
+GOBIN="$HOME/.local/bin" go install .
+{{ end -}}

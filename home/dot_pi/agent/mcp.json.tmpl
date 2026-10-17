@@ -4,9 +4,6 @@
     "context-mode": {
       "command": "context-mode"
     },
-    "markitdown": {
-      "command": "markitdown-mcp"
-    },
 {{- if eq .context "personal" }}
     "forgejo": {
       "command": "forgejo-mcp",
@@ -43,7 +40,10 @@
     "work-catalyst-beta": {
       "url": {{ printf "%s/catalyst-beta/mcp" $private.work.common_mcp_gateway | toJson }},
       "transport": "http"
-    }
+    },
 {{- end }}
+    "markitdown": {
+      "command": "markitdown-mcp"
+    }
   }
 }

@@ -1,6 +1,8 @@
 pi:
   common:
     theme: dark
+    quietStartup: true
+    collapseChangelog: true
     packages:
       - npm:pi-subagents
       - npm:pi-web-access

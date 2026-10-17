@@ -2,18 +2,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
-pi_settings_sha256={{ .pi | toJson | sha256sum }}
+pi_packages_sha256={{ (mergeOverwrite (deepCopy .pi.common) (deepCopy (index .pi .context))).packages | toJson | sha256sum }}
 
 pi update --extensions
-
-{{ if eq .context "personal" -}}
-(
-    tmp=$(mktemp -d)
-    trap 'rm -rf -- "$tmp"' EXIT
-    git clone --depth 1 https://git.b4mad.industries/agentic-forges/forgejo-mcp.git "$tmp/forgejo"
-    cd "$tmp/forgejo"
-    mkdir -p "$HOME/.local/bin"
-    GOBIN="$HOME/.local/bin" go install .
-)
-{{- end }}
 {{ end -}}
