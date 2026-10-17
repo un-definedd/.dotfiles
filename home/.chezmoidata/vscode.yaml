@@ -45,5 +45,5 @@ vscode:
     - yoavbls.pretty-ts-errors
     - yzane.markdown-pdf
     - yzhang.markdown-all-in-one
+    windows:
     - ms-vscode-remote.remote-wsl
-    windows: []
