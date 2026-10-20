@@ -106,8 +106,8 @@ widgets:
       label_alt: "<span>󰆼</span> VIRT: {virtual_mem_percent}% SWAP: {swap_mem_percent}%"
       update_interval: 5000
       callbacks:
-        on_left: "toggle_label"
-        on_right: "toggle_menu"
+        on_right: "toggle_label"
+        on_left: "toggle_menu"
       memory_thresholds:
         low: 25
         medium: 50
@@ -328,8 +328,8 @@ widgets:
         - "\u2588" # 80%+
       histogram_num_columns: 8
       callbacks:
-        on_left: "toggle_label"
-        on_right: "toggle_menu"
+        on_right: "toggle_label"
+        on_left: "toggle_menu"
       menu:
         enabled: true
         show_graph: true

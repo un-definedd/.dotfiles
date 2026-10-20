@@ -318,6 +318,9 @@ return {
 
 		-- Full screen
 		{ action = act.ToggleFullScreen, key = "F11" },
+
+		-- Fix shift + enter inside wsl hopefully
+		{ key = "Enter", mods = "SHIFT", action = act.SendString("\n") }
 	},
 
 	-- https://github.com/keshav13142
