@@ -167,7 +167,7 @@
   "terminal.integrated.confirmOnExit": "hasChildProcesses",
   "terminal.integrated.copyOnSelection": true,
   "terminal.integrated.cursorStyle": "line",
-  "terminal.integrated.defaultProfile.linux": "nu",
+  "terminal.integrated.defaultProfile.linux": "zsh",
   "terminal.integrated.defaultProfile.windows": "nu",
   "terminal.integrated.enableMultiLinePasteWarning": "never",
   "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font Mono','JetBrains Mono Regular',Consolas, 'Courier New', monospace",
@@ -177,6 +177,7 @@
   "terminal.integrated.profiles.linux": {
     "fish": { "path": "fish" },
     "nu": { "path": "nu" },
+    "zsh": { "path": "zsh" },
   },
   "terminal.integrated.profiles.windows": {
     "nu": {

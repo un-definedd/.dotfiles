@@ -79,11 +79,11 @@ if is_windows then
 	})
 	table.insert(palette, {
 		label = "Open WSL dotfiles in new tab",
-		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "nu", "-e", "cd ~/.dotfiles" } }),
+		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "zsh", "-c", "cd ~/.dotfiles && exec zsh" } }),
 	})
 	table.insert(palette, {
 		label = "Open WSL nvim config in new tab",
-		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "nu", "-e", "cd ~/.config/nvim" } }),
+		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "zsh", "-c", "cd ~/.config/nvim && exec zsh" } }),
 	})
 end
 
