@@ -1,0 +1,80 @@
+HISTFILE=$XDG_STATE_HOME/zsh_history
+HISTSIZE=100000
+SAVEHIST=100000
+setopt extended_history hist_ignore_all_dups hist_ignore_space hist_reduce_blanks share_history
+setopt auto_cd interactive_comments prompt_subst no_beep
+
+autoload -Uz compinit
+zcomp_dirs=(/usr/share/zsh/(site-functions|vendor-completions)(N/om))
+[[ $XDG_CACHE_HOME/zcompdump -nt $zcomp_dirs[1] ]] || rm -f $XDG_CACHE_HOME/zcompdump
+compinit -C -d $XDG_CACHE_HOME/zcompdump
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
+
+bindkey -v
+KEYTIMEOUT=1
+bindkey -M viins '^?' backward-delete-char
+bindkey -M viins '^H' backward-delete-char
+bindkey -M viins '^A' beginning-of-line
+bindkey -M viins '^E' end-of-line
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey -M viins '^O' edit-command-line
+bindkey -M vicmd v edit-command-line
+
+_mode=:
+zle-keymap-select zle-line-init() {
+  if [[ $KEYMAP == vicmd ]]; then _mode='>'; print -n '\e[2 q'; else _mode=':'; print -n '\e[6 q'; fi
+  zle reset-prompt
+}
+zle -N zle-keymap-select
+zle -N zle-line-init
+
+WALLUST_PATH=magenta WALLUST_SEP=8 WALLUST_IND=cyan ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE=fg=8
+zmodload -F zsh/stat b:zstat
+precmd() {
+  local m
+  if zstat -A m +mtime $ZDOTDIR/wallust.zsh 2>/dev/null && [[ $m != $_wallust_mtime ]]; then
+    _wallust_mtime=$m
+    source $ZDOTDIR/wallust.zsh
+    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE=fg=$WALLUST_HINT
+  fi
+  local dir=${${(%):-%~}//\%/%%}
+  _path=${dir//\//%b%F{$WALLUST_SEP}/%B%F{$WALLUST_PATH}}
+}
+PROMPT='${WSL_DISTRO_NAME:+[WSL] }%B%F{$WALLUST_PATH}$_path%f%b%B%F{$WALLUST_IND}$_mode %f%b'
+
+alias et=exit
+alias ls='ls --color=auto'
+alias ll='ls -l'
+alias lg=lazygit
+alias cat=bat
+alias copy=wl-copy
+alias v=nvim vi=nvim vim=nvim
+alias g=git
+alias gs='git status'
+alias gc='git commit -m'
+alias ga='git add'
+alias gl='git log --oneline'
+alias rm=trash-put
+alias reload='exec zsh'
+
+o() {
+  if [[ -z $WSL_DISTRO_NAME ]]; then
+    xdg-open ${1:-.}
+  elif [[ ${1:-.} =~ '^[a-z]+://' ]]; then
+    /mnt/c/Windows/explorer.exe $1
+  else
+    /mnt/c/Windows/explorer.exe "$(wslpath -w ${${1:-.}:A})"
+  fi
+}
+
+_cached() {
+  local f=$XDG_CACHE_HOME/zsh-$1.zsh
+  [[ $f -nt $commands[$1] ]] || { "$@" >| $f.tmp && mv $f.tmp $f }
+  source $f
+}
+(( $+commands[fzf] )) && _cached fzf --zsh
+(( $+commands[zoxide] )) && _cached zoxide init zsh && alias cd=z
+
+for zsh_plugin in /usr/share/{zsh/plugins/,}zsh-autosuggestions/zsh-autosuggestions.zsh(N); do source $zsh_plugin; done
