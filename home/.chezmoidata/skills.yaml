@@ -2,7 +2,21 @@ skills:
   - repo: vercel-labs/agent-browser
     skills: [agent-browser]
   - repo: https://github.com/cursor/plugins/tree/main/pstack
-    skills: [blast-radius, unslop, tdd]
+    skills:
+      [
+        blast-radius,
+        unslop,
+        tdd,
+        technical-writing,
+        sharpen,
+        in-your-own-words,
+        correct,
+        principle-prove-it-works,
+        principle-explain-the-number,
+        principle-fix-root-causes,
+        principle-attack-the-premise,
+        principle-minimize-reader-load,
+      ]
   - repo: https://github.com/cursor/plugins/tree/main/cursor-team-kit
     skills: [thermo-nuclear-code-quality-review, deslop]
   - repo: mattpocock/skills
