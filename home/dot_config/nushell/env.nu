@@ -64,7 +64,7 @@ let zoxide_init = if (which zoxide | is-not-empty) {
 } else {
   'def --env z [directory?: path] { if $directory == null { cd } else { cd $directory } }'
 }
-$zoxide_init | save -f ~/.zoxide.nu
+$zoxide_init | save -f ($nu.default-config-dir | path join zoxide.nu)
 
 let mise_nu = $nu.default-config-dir | path join "mise.nu"
 if $is_linux and (which mise | is-not-empty) {

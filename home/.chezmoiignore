@@ -15,7 +15,8 @@ private.yaml.age
 AppData/Roaming/nushell/history.txt
 AppData/Roaming/nushell/mise.nu
 AppData/Local/lazygit/state.yml
-.zoxide.nu
+.config/nushell/zoxide.nu
+AppData/Roaming/nushell/zoxide.nu
 .pi/agent/*
 !.pi/agent/settings.json
 !.pi/agent/mcp.json
@@ -48,7 +49,7 @@ AppData
 .config/nushell-local
 .config/lazygit
 .config/mise
-.fdignore
+.config/fd
 .config/lf
 .config/neofetch
 .config/tmux
@@ -60,7 +61,7 @@ AppData
 
 {{- if $wsl }}
 .config/wallust
-.ideavimrc
+.config/ideavim
 {{- end }}
 
 {{- if not $arch }}
