@@ -26,5 +26,5 @@ typeset -U path
 path=(
   ${JAVA_HOME:+$JAVA_HOME/bin} $GOBIN ${^${(s.:.)GOPATH}}/bin
   $UV_PYTHON_BIN_DIR $UV_TOOL_BIN_DIR $BUN_INSTALL/bin $CARGO_HOME/bin $HOME/.local/bin
-  $XDG_DATA_HOME/mise/shims $path
+  $XDG_DATA_HOME/vite-plus/bin $XDG_DATA_HOME/mise/shims $path
 )
