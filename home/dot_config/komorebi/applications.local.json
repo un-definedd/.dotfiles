@@ -8,21 +8,5 @@
         "matching_strategy": "Contains"
       }
     ]
-  },
-  "New Outlook": {
-    "floating": [
-      [
-        {
-          "kind": "Exe",
-          "id": "olk.exe",
-          "matching_strategy": "Equals"
-        },
-        {
-          "kind": "Title",
-          "id": "Reminders - ",
-          "matching_strategy": "StartsWith"
-        }
-      ]
-    ]
   }
 }
