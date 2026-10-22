@@ -82,6 +82,7 @@ AppData
 .config/waybar
 .config/wlogout
 .config/hyprdynamicmonitors
+.config/nwg-look
 .config/MangoHud
 .local/share/mangologs
 {{- end }}
