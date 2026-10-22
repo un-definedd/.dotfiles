@@ -1,7 +1,6 @@
-export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
-export XDG_DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
-export XDG_CACHE_HOME=${XDG_CACHE_HOME:-$HOME/.cache}
-export XDG_STATE_HOME=${XDG_STATE_HOME:-$HOME/.local/state}
+{{ range $k, $v := .xdgEnv -}}
+{{ printf "export %s=${%s:-%s/%s}" $k $k $.chezmoi.homeDir $v }}
+{{ end -}}
 export ZDOTDIR=$XDG_CONFIG_HOME/zsh
 skip_global_compinit=1
 
@@ -20,9 +19,6 @@ skip_global_compinit=1
 [[ -f $XDG_CONFIG_HOME/fzf/wallust ]] && export FZF_DEFAULT_OPTS_FILE=$XDG_CONFIG_HOME/fzf/wallust
 
 export EDITOR=nvim
-export CARGO_HOME=${CARGO_HOME:-$HOME/.cargo}
-export BUN_INSTALL=${BUN_INSTALL:-$HOME/.bun}
-export GOPATH=${GOPATH:-$HOME/go}
 export UV_TOOL_BIN_DIR=${UV_TOOL_BIN_DIR:-${XDG_BIN_HOME:-$HOME/.local/bin}}
 export UV_PYTHON_BIN_DIR=${UV_PYTHON_BIN_DIR:-${XDG_BIN_HOME:-$HOME/.local/bin}}
 

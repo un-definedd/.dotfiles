@@ -50,6 +50,7 @@ AppData
 .config/lazygit
 .config/mise
 .config/fd
+.config/wgetrc
 .config/lf
 .config/neofetch
 .config/tmux

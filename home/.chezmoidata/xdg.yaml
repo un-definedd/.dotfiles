@@ -1,0 +1,17 @@
+# Linux env vars, relative to ~. Rendered into .zshenv, nushell env.nu and hypr env.lua.
+xdgEnv:
+  XDG_CONFIG_HOME: .config
+  XDG_DATA_HOME: .local/share
+  XDG_CACHE_HOME: .cache
+  XDG_STATE_HOME: .local/state
+  CARGO_HOME: .local/share/cargo
+  GOPATH: .local/share/go
+  BUN_INSTALL: .local/share/bun
+  BUN_INSTALL_CACHE_DIR: .cache/bun
+  GRADLE_USER_HOME: .local/share/gradle
+  NPM_CONFIG_CACHE: .cache/npm
+  WINEPREFIX: .local/share/wine
+  CUDA_CACHE_PATH: .cache/nv
+  ANSIBLE_HOME: .local/share/ansible
+  PYTHON_HISTORY: .local/state/python_history
+  WGETRC: .config/wgetrc
