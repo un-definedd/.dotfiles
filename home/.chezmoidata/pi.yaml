@@ -7,6 +7,5 @@ pi:
       - npm:pi-subagents
       - npm:pi-web-access
       - npm:context-mode
-      - git:github.com/DietrichGebert/ponytail
   personal: {}
   work: {}
