@@ -67,7 +67,7 @@ local nvim_dir = is_windows
 	or wezterm.home_dir .. "/.config/nvim"
 
 local palette = {
-	{ label = "Open lazygit in new tab", action = act.SpawnCommandInNewTab({ args = { "lazygit" } }) },
+	{ label = "Open lazygit in new tab", action = act.SpawnCommandInNewTab({ domain = "CurrentPaneDomain", args = { "lazygit" } }) },
 	{ label = "Open dotfiles in new tab", action = act.SpawnCommandInNewTab({ cwd = wezterm.home_dir .. "/.dotfiles" }) },
 	{ label = "Open nvim config in new tab", action = act.SpawnCommandInNewTab({ cwd = nvim_dir }) },
 }

@@ -39,6 +39,7 @@ precmd() {
     source $ZDOTDIR/wallust.zsh
     ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE=fg=$WALLUST_HINT
   fi
+  printf '\e]7;file://%s%s\e\\' "$HOST" "${PWD// /%20}"
   local dir=${${(%):-%~}//\%/%%}
   _path=${dir//\//%b%F{$WALLUST_SEP}/%B%F{$WALLUST_PATH}}
 }
