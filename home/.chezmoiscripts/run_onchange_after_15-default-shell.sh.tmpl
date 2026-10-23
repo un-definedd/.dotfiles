@@ -2,8 +2,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-zsh=$(command -v zsh)
-if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$zsh" ]; then
-    sudo chsh -s "$zsh" "$USER"
+nu=$(command -v nu)
+if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$nu" ]; then
+    sudo chsh -s "$nu" "$USER"
 fi
 {{ end -}}

@@ -43,8 +43,6 @@ AppData
 {{- end }}
 
 {{- if not (eq .chezmoi.os "linux") }}
-.zshenv
-.config/zsh
 .config/nushell
 .config/nushell-local
 .config/lazygit

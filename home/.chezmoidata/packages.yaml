@@ -17,8 +17,6 @@ packages:
       - ghostscript
       - neofetch
       - nushell
-      - zsh
-      - zsh-autosuggestions
       - tmux
       - mise
       - go
@@ -143,8 +141,6 @@ packages:
       - ffmpeg
       - neofetch
       - nushell
-      - zsh
-      - zsh-autosuggestions
       - wl-clipboard
     personal: []
     work: []

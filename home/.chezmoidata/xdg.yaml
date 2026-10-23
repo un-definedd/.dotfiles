@@ -1,4 +1,4 @@
-# Linux env vars, relative to ~. Rendered into .zshenv, nushell env.nu and hypr env.lua.
+# Linux env vars, relative to ~. Rendered into nushell env.nu and hypr env.lua.
 xdgEnv:
   XDG_CONFIG_HOME: .config
   XDG_DATA_HOME: .local/share

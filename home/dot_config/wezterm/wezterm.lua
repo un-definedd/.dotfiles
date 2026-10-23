@@ -70,7 +70,7 @@ local palette = {
 	{
 		label = "Open lazygit in new tab",
 		action = wezterm.action_callback(function(win, pane)
-			local args = pane:get_domain_name():find("^WSL:") and { "zsh", "-c", "exec lazygit" } or { "lazygit" }
+			local args = pane:get_domain_name():find("^WSL:") and { "nu", "-l", "-c", "lazygit" } or { "lazygit" }
 			win:perform_action(act.SpawnCommandInNewTab({ args = args }), pane)
 		end),
 	},
@@ -85,11 +85,11 @@ if is_windows then
 	})
 	table.insert(palette, {
 		label = "Open WSL dotfiles in new tab",
-		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "zsh", "-c", "cd ~/.dotfiles && exec zsh" } }),
+		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "nu", "-e", "cd ~/.dotfiles" } }),
 	})
 	table.insert(palette, {
 		label = "Open WSL nvim config in new tab",
-		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "zsh", "-c", "cd ~/.config/nvim && exec zsh" } }),
+		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "nu", "-e", "cd ~/.config/nvim" } }),
 	})
 end
 

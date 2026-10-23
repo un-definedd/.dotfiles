@@ -1,4 +1,0 @@
-WALLUST_PATH='{{color5}}'
-WALLUST_SEP='{{color8}}'
-WALLUST_IND='{{color6}}'
-WALLUST_HINT='{{foreground | darken(0.5)}}'

@@ -37,10 +37,6 @@ wallust:
     linux: .config/nushell/wallust.nuon
     windows: AppData/Roaming/nushell/wallust.nuon
     wsl: true
-  - name: zsh
-    template: zsh
-    linux: .config/zsh/wallust.zsh
-    wsl: true
   - name: lazygit
     template: lazygit.yml
     linux: .config/lazygit/wallust.yml

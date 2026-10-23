@@ -2,3 +2,5 @@
 .ideavimrc
 .fdignore
 .zoxide.nu
+.zshenv
+.config/zsh
