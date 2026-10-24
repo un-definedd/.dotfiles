@@ -77,13 +77,13 @@
           "label": "󰕾",
           "type": "toggle",
           "command": "pamixer -t",
-          "update-command": "sh -c '[ \"$(pamixer --get-mute)\" = false ] && echo true || echo false'"
+          "update-command": "pamixer --get-mute | grep -qx false && echo true || echo false"
         },
         {
           "label": "󰍬",
           "type": "toggle",
           "command": "pamixer --default-source -t",
-          "update-command": "sh -c '[ \"$(pamixer --default-source --get-mute)\" = false ] && echo true || echo false'"
+          "update-command": "pamixer --default-source --get-mute | grep -qx false && echo true || echo false"
         },
         {
           "label": "󰖩",

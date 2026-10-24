@@ -215,7 +215,7 @@
   color: @text-color;
 }
 
-.widget-buttons-grid>flowbox>flowboxchild>button.active {
+.widget-buttons-grid>flowbox>flowboxchild>button:checked {
   background: @accent;
   color: @cc-bg;
 }
