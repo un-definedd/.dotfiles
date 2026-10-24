@@ -23,6 +23,9 @@ tree-sitter = "latest"
 glow = "latest"
 gum = "latest"
 "aqua:joshmedeski/sesh" = "latest"
+{{- if eq .context "work" }}
+cf = "latest"
+{{- end }}
 {{- end }}
 
 "npm:@earendil-works/pi-coding-agent" = "latest"

@@ -5,3 +5,8 @@
 .zshenv
 .config/zsh
 .config/tmux/plugins/tmux-thumbs
+.config/swappy
+.config/tmux/gitmux.conf
+.config/scripts/set_charge_threshold
+.config/scripts/clean_nvim
+.config/scripts/maintenance.sh
