@@ -67,6 +67,8 @@ packages:
       - cliphist
       - grim
       - slurp
+      - tesseract
+      - tesseract-data-eng
       - nwg-displays
       - sddm
       - qt6-svg
@@ -88,7 +90,8 @@ packages:
       - syncthing
       - tuf-fan-boost-notification-git
       - awww
-    personal: []
+    personal:
+      - cliamp-bin
     work: []
 
   wsl:
