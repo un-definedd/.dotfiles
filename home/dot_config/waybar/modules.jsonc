@@ -105,7 +105,8 @@
   "custom/brightness": {
     "format": "󰃠 {text}",
     "return-type": "json",
-    "restart-interval": 2,
+    "interval": "once",
+    "signal": 8,
     "exec-on-event": false,
     "tooltip": false
   },

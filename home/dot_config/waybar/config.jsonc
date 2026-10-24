@@ -18,9 +18,9 @@
     "output": "Lenovo Group Limited R27q-30 U533MLPB",
     "include": ["$HOME/.config/waybar/layout.jsonc"],
     "custom/brightness": {
-      "exec": "$HOME/.config/waybar/scripts/brightness watch lenovo",
-      "on-scroll-up": "ddcutil --sn U533MLPB setvcp 10 + 5 --noverify",
-      "on-scroll-down": "ddcutil --sn U533MLPB setvcp 10 - 5 --noverify",
+      "exec": "$HOME/.config/waybar/scripts/brightness get lenovo",
+      "on-scroll-up": "ddcutil --sn U533MLPB setvcp 10 + 5 --noverify; pkill -RTMIN+8 -x waybar",
+      "on-scroll-down": "ddcutil --sn U533MLPB setvcp 10 - 5 --noverify; pkill -RTMIN+8 -x waybar",
       "on-click": "$HOME/.config/waybar/scripts/brightness popup lenovo"
     }
   }

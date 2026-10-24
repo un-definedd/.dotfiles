@@ -4,15 +4,15 @@ Each bar controls its own display:
 
 - **Laptop bar:** Waybar's native `backlight` module reads `intel_backlight`.
   Scroll actions call `brillo` directly.
-- **Lenovo bar:** the Python helper supplies the DDC brightness status stream.
+- **Lenovo bar:** the Python helper prints a one-shot DDC brightness reading.
   Scroll actions call `ddcutil --sn U533MLPB ... --noverify` directly.
 - **Click either widget:** the Python helper opens the GTK sliders for both
   displays.
 
-The Python helper is not involved in Waybar scroll actions. There is no daemon,
-IPC socket, monitor-discovery helper, write verification, or post-write
-readback. The Lenovo status stream refreshes every five seconds so its DDC
-reads do not constantly compete with scroll and slider writes.
+The Python helper is not involved in Waybar scroll actions. The Lenovo widget
+reads DDC once at startup and again only when Waybar gets `SIGRTMIN+8`, which
+the scroll actions and the popup (on close) send after writing. Nothing polls
+the monitor in the background.
 
 ## Files
 
@@ -20,7 +20,7 @@ reads do not constantly compete with scroll and slider writes.
 |---|---|
 | `config.jsonc` | Selects the native laptop module and external custom module |
 | `modules.jsonc` | Shared module definitions and direct laptop actions |
-| `scripts/brightness` | Lenovo status stream and GTK popup |
+| `scripts/brightness` | One-shot Lenovo reading and GTK popup |
 | `brightness-popup.css` | Popup styling |
 
 The external monitor is selected by its EDID serial (`U533MLPB`), not by I²C
