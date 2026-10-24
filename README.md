@@ -43,8 +43,6 @@ Linux (Arch or WSL Ubuntu, from Bash):
     chezmoi age decrypt --passphrase -o ~/.config/chezmoi/key.txt ~/.dotfiles/home/key.txt.age
     chmod 600 ~/.config/chezmoi/key.txt
     chezmoi apply
-    grep -Fxq /usr/bin/nu /etc/shells || echo /usr/bin/nu | sudo tee -a /etc/shells
-    chsh -s /usr/bin/nu
 }
 ```
 

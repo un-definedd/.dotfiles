@@ -8,11 +8,7 @@ if (-not $pwsh) { $pwsh = Join-Path $scoop 'shims\pwsh.exe' }
 $target = & $pwsh -NoLogo -NoProfile -Command '$PROFILE.CurrentUserCurrentHost'
 $stub = '. "$HOME\.config\powershell\Microsoft.PowerShell_profile.ps1"'
 
-$item = Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
-if ($item -and $item.LinkType) {
-    Remove-Item -LiteralPath $target -Force
-}
-elseif ($item -and "$(Get-Content -LiteralPath $target -Raw)".Trim() -ne $stub) {
+if ((Test-Path -LiteralPath $target) -and "$(Get-Content -LiteralPath $target -Raw)".Trim() -ne $stub) {
     Copy-Item -LiteralPath $target -Destination "$target.bak" -Force
 }
 

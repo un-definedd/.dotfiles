@@ -11,11 +11,6 @@ $env.config.datetime_format.normal = "%d/%m/%y %I:%M:%S %p"
 $env.config.datetime_format.table = "%d/%m/%y %I:%M:%S %p"
 $env.config.table.mode = 'default'
 
-if ($env.WSL_DISTRO_NAME? | is-not-empty) {
-  let original_prompt = $env.PROMPT_COMMAND? | default {|| $env.PWD }
-  $env.PROMPT_COMMAND = {|| $"[WSL] (do $original_prompt)" }
-}
-
 $env.config.hooks.pre_prompt = $env.config.hooks.pre_prompt | append {
   code: {||
     let file = $nu.default-config-dir | path join "wallust.nuon"
@@ -26,9 +21,6 @@ $env.config.hooks.pre_prompt = $env.config.hooks.pre_prompt | append {
     $env.WALLUST_MODIFIED = $modified
     $env.WALLUST_PROMPT = $wal.prompt
     $env.config.color_config = $env.config.color_config | merge $wal.color_config
-    if ($env.TMUX? | is-not-empty) {
-      ^tmux source-file -q ($nu.home-dir | path join ".config" "tmux" "wallust.conf")
-    }
     $env.PROMPT_INDICATOR_VI_INSERT = $"(ansi $wal.prompt.indicator): (ansi reset)"
     $env.PROMPT_INDICATOR_VI_NORMAL = $"(ansi $wal.prompt.indicator)> (ansi reset)"
     $env.PROMPT_COMMAND = {||
@@ -45,7 +37,6 @@ alias et = exit
 alias ll = ls -l
 alias lg = lazygit
 alias cat = bat
-alias copy = clip
 alias v = nvim
 alias vi = nvim
 alias vim = nvim
@@ -56,6 +47,10 @@ alias ga = git add
 alias gl = git log --oneline
 alias man = help
 alias reload = exec nu
+
+def copy [] {
+  if $nu.os-info.name == "windows" { $in | ^clip } else { $in | ^wl-copy }
+}
 
 def o [target: string = "."] {
   if ($env.WSL_DISTRO_NAME? | is-empty) {

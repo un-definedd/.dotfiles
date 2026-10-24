@@ -3,6 +3,7 @@
 set -Eeuo pipefail
 
 nu=$(command -v nu)
+grep -Fxq "$nu" /etc/shells || echo "$nu" | sudo tee -a /etc/shells >/dev/null
 if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$nu" ]; then
     sudo chsh -s "$nu" "$USER"
 fi
