@@ -38,6 +38,10 @@ packages:
       - ffmpegthumbnailer
       - gvfs-mtp
       - gvfs-smb
+      - imv
+      - mpv
+      - zathura
+      - zathura-pdf-mupdf
       - wine
       - obs-studio
       - mangohud

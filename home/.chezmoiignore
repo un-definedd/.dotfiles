@@ -85,5 +85,7 @@ AppData/Roaming/flameshot
 .config/xdg-desktop-portal
 .config/nwg-look
 .config/MangoHud
+.config/mimeapps.list
+.local/share/applications/nvim.desktop
 .local/share/mangologs
 {{- end }}

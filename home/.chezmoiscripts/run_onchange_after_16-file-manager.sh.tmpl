@@ -1,8 +1,0 @@
-{{ if and (eq .chezmoi.os "linux") (not .wsl) -}}
-#!/usr/bin/env bash
-set -Eeuo pipefail
-
-if [ "$(xdg-mime query default inode/directory)" != "org.gnome.Nautilus.desktop" ]; then
-    xdg-mime default org.gnome.Nautilus.desktop inode/directory
-fi
-{{ end -}}
