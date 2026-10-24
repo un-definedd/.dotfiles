@@ -1,19 +1,15 @@
 [Default Applications]
 inode/directory=org.gnome.Nautilus.desktop
-
 text/html=brave-browser.desktop
 x-scheme-handler/http=brave-browser.desktop
 x-scheme-handler/https=brave-browser.desktop
 x-scheme-handler/about=brave-browser.desktop
 x-scheme-handler/unknown=brave-browser.desktop
-
 x-scheme-handler/claude=claude-desktop.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
 x-scheme-handler/t3code=com.t3tools.T3Code.desktop
-
 application/pdf=org.pwmt.zathura-pdf-mupdf.desktop
 application/epub+zip=org.pwmt.zathura-pdf-mupdf.desktop
-
 image/png=imv.desktop
 image/jpeg=imv.desktop
 image/jpg=imv.desktop
@@ -26,7 +22,6 @@ image/avif=imv.desktop
 image/heif=imv.desktop
 image/jxl=imv.desktop
 image/qoi=imv.desktop
-
 video/mp4=mpv.desktop
 video/x-matroska=mpv.desktop
 video/webm=mpv.desktop
@@ -44,7 +39,6 @@ audio/x-wav=mpv.desktop
 audio/mp4=mpv.desktop
 audio/aac=mpv.desktop
 audio/webm=mpv.desktop
-
 text/plain=nvim.desktop
 text/markdown=nvim.desktop
 text/x-log=nvim.desktop

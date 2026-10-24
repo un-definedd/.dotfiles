@@ -117,6 +117,7 @@ return {
 	animation_fps = 1,
 
 	default_prog = is_windows and { "nu" } or nil,
+	enable_wayland = false,
 
 	-- WSL
 	wsl_domains = {
