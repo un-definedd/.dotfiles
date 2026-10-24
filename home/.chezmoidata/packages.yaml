@@ -175,7 +175,6 @@ packages:
       - main/lsd
       - java/openjdk11
       - main/go
-      - main/rust
       - main/nodejs-lts
       - main/bun
       - main/uv
