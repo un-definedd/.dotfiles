@@ -1,0 +1,14 @@
+{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+{{- $dir := dig "work" "screenshots_dir" (joinPath .chezmoi.homeDir "Pictures" "Screenshots") $private -}}
+[General]
+savePath={{ $dir | replace "\\" "/" }}
+savePathFixed=true
+filenamePattern=%F_%H-%M-%S
+showStartupLaunchMessage=false
+showHelp=false
+checkForUpdates=false
+copyPathAfterSave=false
+ignorePrntScrForcesSnipping=true
+
+[Shortcuts]
+TAKE_SCREENSHOT=Print

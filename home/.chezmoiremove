@@ -10,3 +10,5 @@
 .config/scripts/set_charge_threshold
 .config/scripts/clean_nvim
 .config/scripts/maintenance.sh
+.config/neofetch
+.config/winfetch

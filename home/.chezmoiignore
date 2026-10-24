@@ -35,7 +35,6 @@ AppData/Roaming/nushell/zoxide.nu
 AppData
 .config/powershell
 .wezterm.lua
-.config/winfetch
 .config/yasb
 .config/komorebi
 .local/bin/set_wall.ps1
@@ -50,12 +49,15 @@ AppData
 .config/fd
 .config/wgetrc
 .config/lf
-.config/neofetch
 .config/tmux
 {{- end }}
 
 {{- if or $wsl (and $windows (eq .context "work")) }}
 .config/kanata
+{{- end }}
+
+{{- if not (and $windows (eq .context "work")) }}
+AppData/Roaming/flameshot
 {{- end }}
 
 {{- if $wsl }}
@@ -67,7 +69,8 @@ AppData
 .config/wezterm
 .config/Code
 .config/cava
-.config/neofetch/assets
+.config/fastfetch/assets
+.config/fastfetch/cat.ans
 .local/bin/pomo
 .local/bin/set_wall
 .config/rofi

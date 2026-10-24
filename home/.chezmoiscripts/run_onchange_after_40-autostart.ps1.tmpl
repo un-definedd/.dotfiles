@@ -9,6 +9,17 @@ New-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Na
     -Value "`"$kanata`" --cfg `"$config`"" | Out-Null
 
 {{ end -}}
+{{ if eq .context "work" -}}
+{{- $private := include "private.yaml.age" | decrypt | fromYaml }}
+$screenshots = {{ dig "work" "screenshots_dir" (joinPath .chezmoi.homeDir "Pictures" "Screenshots") $private | squote }}
+New-Item -ItemType Directory -Force -Path $screenshots | Out-Null
+New-ItemProperty -Path 'HKCU:\Control Panel\Keyboard' -Name 'PrintScreenKeyForSnippingEnabled' -PropertyType DWord -Value 0 -Force | Out-Null
+$scoop = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
+$flameshot = Join-Path $scoop 'apps\flameshot\current\bin\flameshot.exe'
+New-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Flameshot' -PropertyType String -Force `
+    -Value "`"$flameshot`"" | Out-Null
+
+{{ end -}}
 $komorebiConfig = Join-Path $HOME '.config\komorebi'
 [Environment]::SetEnvironmentVariable('KOMOREBI_CONFIG_HOME', $komorebiConfig, 'User')
 $env:KOMOREBI_CONFIG_HOME = $komorebiConfig

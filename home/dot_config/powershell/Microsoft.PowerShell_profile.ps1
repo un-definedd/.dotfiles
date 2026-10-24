@@ -130,7 +130,7 @@ Set-Alias -Name mkd -Value New-Dir
 
 ${function:admin} = { Start-Process wezterm-gui -Verb runAs }
 ${function:betterCat} = { bat -p $args }
-${function:ll} = { lsd -l $args }
+${function:ll} = { eza -l --icons $args }
 ${function:open} = { explorer $args }
 ${function:touch} = { New-Item $args }
 ${function:Set-ParentLocation} = { Set-Location .. }

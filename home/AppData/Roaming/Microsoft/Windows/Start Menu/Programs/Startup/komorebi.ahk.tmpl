@@ -127,6 +127,9 @@ RunHidden(cmd) {
 !+m:: Komorebic("cycle-monitor next")
 {{- if eq .context "work" }}
 
+!s:: Run("flameshot screen -c")
+^!s:: Run("flameshot gui -c -s")
+
 *CapsLock:: {
     global capsDown
     if !capsDown

@@ -15,7 +15,7 @@ packages:
       - 7zip
       - ffmpeg
       - ghostscript
-      - neofetch
+      - fastfetch
       - nushell
       - tmux
       - mise
@@ -138,7 +138,6 @@ packages:
       - unrar
       - tldr
       - ffmpeg
-      - neofetch
       - nushell
       - wl-clipboard
     personal: []
@@ -165,13 +164,11 @@ packages:
       - main/difftastic
       - dotfiles/masir
       - dotfiles/wallust
-      - main/winfetch
       - main/lf
       - main/neovim
       - main/tree-sitter
       - main/unzip
       - main/trashy
-      - main/lsd
       - java/openjdk11
       - main/go
       - main/nodejs-lts
