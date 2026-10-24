@@ -10,17 +10,13 @@ hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("hyprctl kill"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + SHIFT + Space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + V", hl.dsp.layout("togglesplit"))
-hl.bind(
-	mainMod .. " + M",
-	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
-)
 
 -- Quick access to wallpapers and screenshots
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("nautilus ~/Sync/wallpapers"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("nautilus ~/Sync/screenshots"))
 
 -- Restart/reload stuff
-hl.bind("SUPER + Escape", hl.dsp.exec_cmd("~/.config/waybar/scripts/launch"))
+hl.bind("SUPER + Escape", hl.dsp.exec_cmd("pkill -x waybar; waybar"))
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("pkill waybar"))
 hl.bind("CTRL + ALT + Delete", hl.dsp.exit())
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprctl reload"))

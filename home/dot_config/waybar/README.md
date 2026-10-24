@@ -31,5 +31,5 @@ re-enumerated. If the monitor changes, update the serial in both
 Reload Waybar after configuration changes:
 
 ```bash
-~/.config/waybar/scripts/launch
+pkill -x waybar; waybar &
 ```

@@ -13,8 +13,6 @@ if [ -z "$wall" ]; then
 	exit 1
 fi
 
-cp -f "$wall" /var/tmp/wallpaper
-
 wallust run "$wall" -qs
 
 awww img "$wall" --transition-type=fade --transition-fps=144 --transition-duration=2

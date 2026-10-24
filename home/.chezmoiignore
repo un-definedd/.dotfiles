@@ -34,7 +34,6 @@ AppData/Roaming/nushell/zoxide.nu
 {{- if not $windows }}
 AppData
 .config/powershell
-.wezterm.lua
 .config/yasb
 .config/komorebi
 .local/bin/set_wall.ps1
@@ -61,12 +60,12 @@ AppData/Roaming/flameshot
 {{- end }}
 
 {{- if $wsl }}
+.config/wezterm
 .config/wallust
 .config/ideavim
 {{- end }}
 
 {{- if not $arch }}
-.config/wezterm
 .config/Code
 .config/cava
 .config/fastfetch/assets
@@ -74,7 +73,6 @@ AppData/Roaming/flameshot
 .local/bin/pomo
 .local/bin/set_wall
 .config/rofi
-.config/rofimoji.rc
 .config/scripts
 .config/satty
 .config/hypr
@@ -83,7 +81,6 @@ AppData/Roaming/flameshot
 .config/wlogout
 .config/hyprdynamicmonitors
 .config/xdg-desktop-portal
-.config/nwg-look
 .config/MangoHud
 .config/mimeapps.list
 .local/share/applications/nvim.desktop

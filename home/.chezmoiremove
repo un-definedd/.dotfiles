@@ -1,7 +1,3 @@
-.gitconfig
-.ideavimrc
-.fdignore
-.zoxide.nu
 .zshenv
 .config/zsh
 .config/tmux/plugins/tmux-thumbs
@@ -12,3 +8,13 @@
 .config/scripts/maintenance.sh
 .config/neofetch
 .config/winfetch
+.config/rofimoji.rc
+.config/rofi/scripts/cliphist
+.config/rofi/config/cliphist.rasi
+.config/rofi/config/confirm.rasi
+.config/rofi/config/launcher-dmenu.rasi
+.config/rofi/config/launcher.rasi
+.config/rofi/config/powermenu-border.rasi
+.config/rofi/config/refresh.rasi
+.config/rofi/config/screenshot.rasi
+.wezterm.lua

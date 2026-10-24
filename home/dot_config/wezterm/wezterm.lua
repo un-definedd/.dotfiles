@@ -26,9 +26,7 @@ wezterm.on("update-right-status", function(window, _)
 	}))
 end)
 
--- if you are *NOT* lazy-loading smart-splits.nvim (recommended)
 local function is_vim(pane)
-	-- this is set by the plugin, and unset on ExitPre in Neovim
 	return pane:get_user_vars().IS_NVIM == "true"
 end
 
@@ -45,7 +43,6 @@ local function split_nav(resize_or_move, key)
 		mods = resize_or_move == "resize" and "CTRL|SHIFT" or "LEADER",
 		action = wezterm.action_callback(function(win, pane)
 			if is_vim(pane) then
-				-- pass the keys through to vim/nvim
 				win:perform_action({
 					SendKey = { key = key, mods = resize_or_move == "resize" and "META" or "CTRL" },
 				}, pane)
@@ -120,10 +117,8 @@ return {
 	animation_fps = 1,
 
 	default_prog = is_windows and { "nu" } or nil,
-	enable_wayland = false, -- to get it working on wayland :)
 
 	-- WSL
-	-- default_domain = "WSL:work",
 	wsl_domains = {
 		{
 			name = "WSL:work",
@@ -141,12 +136,9 @@ return {
 	-- Tab bar
 	hide_tab_bar_if_only_one_tab = true,
 	show_new_tab_button_in_tab_bar = false,
-	show_tab_index_in_tab_bar = true,
-	show_tabs_in_tab_bar = true,
 	tab_bar_at_bottom = true,
 	use_fancy_tab_bar = false,
 
-	-- cursor_thickness = 0.5,
 	default_cursor_style = "SteadyBar",
 
 	-- General
@@ -156,8 +148,6 @@ return {
 		fade_out_duration_ms = 0,
 	},
 	pane_focus_follows_mouse = true,
-	automatically_reload_config = true,
-	exit_behavior = "Close",
 	force_reverse_video_cursor = true,
 	scrollback_lines = 10000,
 	use_dead_keys = false,
@@ -166,7 +156,6 @@ return {
 	adjust_window_size_when_changing_font_size = false,
 	window_background_opacity = is_windows and 0.9 or 0.7,
 	window_close_confirmation = "NeverPrompt",
-	-- win32_system_backdrop = "Acrylic",
 	window_padding = {
 		left = 10,
 		right = 10,
@@ -210,7 +199,6 @@ return {
 	color_scheme = "Gruvbox Dark (Gogh)",
 
 	-- Keymaps
-	disable_default_key_bindings = false,
 	leader = { key = ";", mods = "CTRL", timeout_milliseconds = 1000 },
 	keys = {
 		-- Splits
@@ -290,10 +278,6 @@ return {
 			end),
 		},
 
-		-- Copy/Paste
-		{ action = act.CopyTo("Clipboard"), mods = "CTRL|SHIFT", key = "C" },
-		{ action = act.PasteFrom("Clipboard"), mods = "CTRL|SHIFT", key = "V" },
-
 		-- Open new tab
 		{
 			key = "c",
@@ -307,29 +291,18 @@ return {
 			mods = "LEADER",
 			action = act.CloseCurrentPane({ confirm = true }),
 		},
-		{
-			key = "w",
-			mods = "CTRL|SHIFT",
-			action = act.CloseCurrentTab({ confirm = true }),
-		},
 
 		-- Cycle through tabs
 		{ key = "{", mods = "CTRL|SHIFT", action = act.MoveTabRelative(-1) },
 		{ key = "}", mods = "CTRL|SHIFT", action = act.MoveTabRelative(1) },
 
-		-- Font stuff
-		{ action = act.DecreaseFontSize, mods = "CTRL", key = "-" },
-		{ action = act.IncreaseFontSize, mods = "CTRL", key = "=" },
-		{ action = act.ResetFontSize, mods = "CTRL", key = "0" },
-
 		-- Full screen
 		{ action = act.ToggleFullScreen, key = "F11" },
 
 		-- Fix shift + enter inside wsl hopefully
-		{ key = "Enter", mods = "SHIFT", action = act.SendString("\n") }
+		{ key = "Enter", mods = "SHIFT", action = act.SendString("\n") },
 	},
 
-	-- https://github.com/keshav13142
 	mouse_bindings = {
 		-- Ctrl-click will open the link under the mouse cursor
 		{
