@@ -67,6 +67,8 @@ packages:
       - wayland-protocols
       - vulkan-intel
       - wl-clipboard
+      - wtype
+      - voxtype-bin
       - libnotify
       - xdg-utils
       - wlr-randr

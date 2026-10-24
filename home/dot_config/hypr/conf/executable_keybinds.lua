@@ -40,6 +40,13 @@ hl.bind("SUPER + R", hl.dsp.exec_cmd(rofiScriptDir .. "/hyprland_profiles"))
 hl.bind("SUPER + Period", hl.dsp.exec_cmd("vicinae cmd launch core:search-emojis"))
 hl.bind("SUPER + A", hl.dsp.exec_cmd("swaync-client -t -sw"))
 
+-- Dictation
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("voxtype record toggle"))
+hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd("voxtype record toggle --profile clipboard"))
+hl.define_submap("voxtype_suppress", function()
+	hl.bind("F12", hl.dsp.submap("reset"))
+end)
+
 -- Audio control
 hl.bind("xf86audioraisevolume", hl.dsp.exec_cmd("pamixer -i 5 --allow-boost"), { repeating = true })
 hl.bind("xf86audiolowervolume", hl.dsp.exec_cmd("pamixer -d 5"), { repeating = true })

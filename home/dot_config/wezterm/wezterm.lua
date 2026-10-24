@@ -111,13 +111,12 @@ local function open_palette(window, pane)
 end
 
 return {
-	window_decorations = "NONE | RESIZE",
+	window_decorations = is_windows and "NONE | RESIZE" or "NONE",
 	front_end = "OpenGL",
 	max_fps = 165,
 	animation_fps = 1,
 
 	default_prog = is_windows and { "nu" } or nil,
-	enable_wayland = false,
 
 	-- WSL
 	wsl_domains = {

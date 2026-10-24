@@ -1,0 +1,21 @@
+engine = "parakeet"
+state_file = "auto"
+
+[hotkey]
+enabled = false
+mode = "toggle"
+
+[parakeet]
+model = "parakeet-tdt-0.6b-v3"
+
+[output]
+mode = "type"
+pre_output_command = "hyprctl dispatch 'hl.dsp.submap(\"voxtype_suppress\")'"
+post_output_command = "hyprctl dispatch 'hl.dsp.submap(\"reset\")'"
+
+[output.notification]
+on_transcription = false
+on_no_speech = false
+
+[profiles.clipboard]
+output_mode = "clipboard"
