@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+config="$HOME/.config/hyprdynamicmonitors/config.toml"
+
+if grep -q '^laptop_display = "off"' "$config"; then
+	state=on
+else
+	state=off
+fi
+
+sed -i "s/^laptop_display = \".*\"/laptop_display = \"$state\"/" "$config"
+pkill -HUP -x hyprdynamicmonitors
+notify-send -u low "Laptop display $state"

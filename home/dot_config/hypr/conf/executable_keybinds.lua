@@ -68,6 +68,7 @@ hl.bind("xf86monbrightnessup", hl.dsp.exec_cmd("brillo -A 5 -q -u 150000"), { re
 hl.bind("xf86monbrightnessdown", hl.dsp.exec_cmd("brillo -U 5 -q -u 150000"), { repeating = true })
 hl.bind("SUPER + d", hl.dsp.exec_cmd("brillo -U 5 -q -u 150000"), { repeating = true })
 hl.bind("SUPER + i", hl.dsp.exec_cmd("brillo -A 5 -q -u 150000"), { repeating = true })
+hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("~/.config/scripts/toggle_laptop_display"))
 
 -- Toggle mic
 hl.bind("xf86audiomicmute", hl.dsp.exec_cmd("pamixer --default-source -t"))
