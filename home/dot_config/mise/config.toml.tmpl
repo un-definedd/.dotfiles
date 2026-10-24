@@ -1,16 +1,13 @@
 [tools]
 node = "lts"
 bun = "latest"
-java = "temurin-11"
 uv = "latest"
 python = "3.14"
 
-{{- if .wsl }}
 go = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
 fd = "latest"
-ripgrep = "latest"
 bat = "latest"
-fzf = "latest"
 zoxide = "latest"
 eza = "latest"
 "aqua:gokcehan/lf" = "latest"
@@ -24,7 +21,16 @@ glow = "latest"
 gum = "latest"
 "aqua:joshmedeski/sesh" = "latest"
 fastfetch = "latest"
+
+{{- if eq .context "personal" }}
+"go:git.b4mad.industries/agentic-forges/forgejo-mcp/v3" = "latest"
+{{- end }}
+
+{{- if .wsl }}
+ripgrep = "latest"
+fzf = "latest"
 {{- if eq .context "work" }}
+java = "temurin-11"
 cf = "latest"
 {{- end }}
 {{- end }}
@@ -32,7 +38,6 @@ cf = "latest"
 "npm:@earendil-works/pi-coding-agent" = "latest"
 "npm:context-mode" = "latest"
 "npm:agent-browser" = "latest"
-"npm:ctx7" = "latest"
 "pipx:markitdown" = { version = "latest", extras = "all" }
 "pipx:markitdown-mcp" = "0.0.1a7"
 
