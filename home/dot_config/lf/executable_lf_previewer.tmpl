@@ -4,13 +4,13 @@ file=$1
 w=$2
 h=$3
 
-if [[ -n ${WSL_DISTRO_NAME:-}${WSL_INTEROP:-} ]] || grep -qi microsoft /proc/sys/kernel/osrelease; then
-	case "$(file --mime-type -b -- "$file")" in
-	text/* | application/json) head -n 100 -- "$file" ;;
-	*) file -b -- "$file" ;;
-	esac
-	exit 0
-fi
+{{- if .wsl }}
+
+case "$(file --mime-type -b -- "$file")" in
+text/* | application/json) head -n 100 -- "$file" ;;
+*) file -b -- "$file" ;;
+esac
+{{- else }}
 
 thumbnail="${XDG_CACHE_HOME:-$HOME/.cache}/lf-thumbnail.png"
 
@@ -37,3 +37,4 @@ case "$(basename "$file" | tr '[:upper:]' '[:lower:]')" in
 	;;
 *) pistol "$file" ;;
 esac
+{{- end }}

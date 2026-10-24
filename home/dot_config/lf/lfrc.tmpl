@@ -1,3 +1,4 @@
+# chezmoi:template:left-delimiter="[[" right-delimiter="]]"
 set previewer ~/.config/lf/lf_previewer
 
 # Basic Settings
@@ -18,10 +19,11 @@ cmd mkfile ${{
   $EDITOR $ans
 }}
 
+[[- if not .wsl ]]
 cmd setwallpaper ${{
-  if [ -n "$WSL_DISTRO_NAME$WSL_INTEROP" ] || grep -qi microsoft /proc/sys/kernel/osrelease; then exit 0; fi
   set_wall "$f" &
 }}
+[[- end ]]
 
 # Archive bindings
 cmd unarchive ${{
@@ -50,16 +52,18 @@ map d
 map m
 
 cmd open ${{
-  if [ -n "$WSL_DISTRO_NAME$WSL_INTEROP" ] || grep -qi microsoft /proc/sys/kernel/osrelease; then
-    "${EDITOR:-nvim}" "$f"
-  else
-    xdg-open "$f"
-  fi
+[[- if .wsl ]]
+  "${EDITOR:-nvim}" "$f"
+[[- else ]]
+  xdg-open "$f"
+[[- end ]]
 }}
 map c open
 
 map au unarchive
-map ae $if [ -z "$WSL_DISTRO_NAME$WSL_INTEROP" ] && ! grep -qi microsoft /proc/sys/kernel/osrelease; then wine "$f"; fi
+[[- if not .wsl ]]
+map ae $wine "$f"
+[[- end ]]
 
 # Basic Functions
 map . set hidden!
@@ -72,7 +76,9 @@ map <enter> open
 map R reload
 map mf mkfile
 map md mkdir
+[[- if not .wsl ]]
 map bg setwallpaper
+[[- end ]]
 map C clear
 
 # Movement

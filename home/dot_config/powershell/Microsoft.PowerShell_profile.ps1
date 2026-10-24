@@ -1,6 +1,5 @@
 [console]::InputEncoding = [console]::OutputEncoding = New-Object System.Text.UTF8Encoding
 
-Import-Module PSReadLine
 Set-PSReadLineOption -PredictionSource History
 Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
 Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
@@ -45,10 +44,7 @@ Set-Alias -Name fe -Value Invoke-FuzzyEdit
 Set-Alias -Name fh -Value Invoke-FuzzyHistory
 Set-Alias -Name fkill -Value Invoke-FuzzyKillProcess
 
-Invoke-Expression (& {
-    $hook = if ($PSVersionTable.PSVersion.Major -lt 6) { 'prompt' } else { 'pwd' }
-    (zoxide init --hook $hook powershell | Out-String)
-  })
+Invoke-Expression (zoxide init powershell | Out-String)
 Set-Alias -Name cd -Value z -Force -Option AllScope
 
 Register-ArgumentCompleter -Native -CommandName winget -ScriptBlock {
@@ -85,14 +81,6 @@ function find-file($name) {
   }
 }
 
-function winGrep($regex, $dir) {
-  if ($dir) {
-    Get-ChildItem $dir | Select-String $regex
-    return
-  }
-  $input | Select-String $regex
-}
-
 function add_to_path {
   param (
     [string]$addPath,
@@ -119,12 +107,7 @@ function New-Dir([String] $path) {
   Set-Location $path
 }
 
-if (Get-Command rg -ErrorAction SilentlyContinue) {
-  Set-Alias grep rg
-}
-else {
-  Set-Alias grep winGrep
-}
+Set-Alias grep rg
 Set-Alias -Name ff -Value find-file
 Set-Alias -Name mkd -Value New-Dir
 
