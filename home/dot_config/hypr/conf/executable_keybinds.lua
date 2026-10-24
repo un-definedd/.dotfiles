@@ -96,7 +96,6 @@ local function frozenRegion(grimArgs, cmd)
 		cmd
 	))
 end
-local ocr = frozenRegion("-t png", 'tesseract "$f" stdout --psm 6 -l eng 2>/dev/null | wl-copy && notify-send "Text copied"')
 hl.bind("Print", screenshotFocused("grim -t ppm -o %s - | satty -f -"))
 hl.bind("SUPER + Print", frozenRegion("-t ppm", 'satty -f "$f"'))
 -- On laptop, cuz I don't have a ptrscr key :)
@@ -105,8 +104,7 @@ hl.bind("SUPER + SHIFT + S", frozenRegion("-t ppm", 'satty -f "$f"'))
 -- Just Copy screenshot to clipboard
 hl.bind(mainMod .. " + S", screenshotFocused("grim -l 1 -o %s - | wl-copy --type image/png"))
 hl.bind("CTRL + ALT + S", frozenRegion("-l 1", 'wl-copy --type image/png < "$f"'))
-hl.bind("SUPER + CTRL + Print", ocr)
-hl.bind("SUPER + O", ocr)
+hl.bind("SUPER + O", frozenRegion("-t png", 'tesseract "$f" stdout --psm 6 -l eng 2>/dev/null | wl-copy && notify-send "Text copied"'))
 
 -- Move focus with mainMod + vim keys
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
