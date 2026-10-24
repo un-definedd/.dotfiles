@@ -18,3 +18,4 @@
 .config/rofi/config/refresh.rasi
 .config/rofi/config/screenshot.rasi
 .wezterm.lua
+.local/bin/tmux
