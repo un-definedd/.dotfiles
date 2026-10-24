@@ -4,3 +4,4 @@
 .zoxide.nu
 .zshenv
 .config/zsh
+.config/tmux/plugins/tmux-thumbs
