@@ -215,6 +215,11 @@
   color: @text-color;
 }
 
+.widget-buttons-grid>flowbox>flowboxchild>button.active {
+  background: @accent;
+  color: @cc-bg;
+}
+
 .widget-buttons-grid>flowbox>flowboxchild>button:hover {
   background: @accent;
   color: @cc-bg;

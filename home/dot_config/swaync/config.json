@@ -75,11 +75,15 @@
         },
         {
           "label": "󰕾",
-          "command": "pamixer -t"
+          "type": "toggle",
+          "command": "pamixer -t",
+          "update-command": "sh -c '[ \"$(pamixer --get-mute)\" = false ] && echo true || echo false'"
         },
         {
           "label": "󰍬",
-          "command": "pamixer --default-source -t"
+          "type": "toggle",
+          "command": "pamixer --default-source -t",
+          "update-command": "sh -c '[ \"$(pamixer --default-source --get-mute)\" = false ] && echo true || echo false'"
         },
         {
           "label": "󰖩",

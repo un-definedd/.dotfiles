@@ -38,10 +38,10 @@ hl.bind("SUPER + W", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/set_wall"
 local rofiScriptDir = "~/.config/rofi/scripts/"
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("vicinae toggle"))
 hl.bind("SUPER + E", hl.dsp.exec_cmd("wlogout --buttons-per-row 4 -c 20 --margin 400 -p layer-shell"))
-hl.bind("SUPER + V", hl.dsp.exec_cmd(rofiScriptDir .. "/cliphist"))
-hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(rofiScriptDir .. "/cliphist"))
+hl.bind("SUPER + V", hl.dsp.exec_cmd("vicinae cmd launch clipboard:history"))
+hl.bind(mainMod .. " + U", hl.dsp.exec_cmd("vicinae cmd launch clipboard:history"))
 hl.bind("SUPER + R", hl.dsp.exec_cmd(rofiScriptDir .. "/hyprland_profiles"))
-hl.bind("SUPER + Period", hl.dsp.exec_cmd("rofimoji"))
+hl.bind("SUPER + Period", hl.dsp.exec_cmd("vicinae cmd launch core:search-emojis"))
 hl.bind("SUPER + A", hl.dsp.exec_cmd("swaync-client -t -sw"))
 
 -- Audio control

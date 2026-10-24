@@ -37,7 +37,7 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
-		title = "^(btop)$",
+		class = "^(btop)$",
 	},
 	float = true,
 })
