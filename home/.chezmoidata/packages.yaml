@@ -32,7 +32,6 @@ packages:
       - wezterm
       - cava
       - visual-studio-code-bin
-      - powershell-bin
       - brave-bin
       - thunar
       - nautilus

@@ -26,7 +26,6 @@ vscode:
     - ms-python.python
     - ms-python.vscode-pylance
     - ms-python.vscode-python-envs
-    - ms-vscode.powershell
     - mtxr.sqltools
     - naumovs.color-highlight
     - oxc.oxc-vscode
@@ -47,3 +46,4 @@ vscode:
     - yzhang.markdown-all-in-one
     windows:
     - ms-vscode-remote.remote-wsl
+    - ms-vscode.powershell
