@@ -19,7 +19,8 @@
     "custom/power_btn"
   ],
   "modules-center": [
-    "clock"
+    "clock",
+    "custom/voxtype"
   ],
   "modules-right": [
     "custom/brightness",

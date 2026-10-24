@@ -1,6 +1,10 @@
 engine = "parakeet"
 state_file = "auto"
 
+[audio]
+duck_media = true
+duck_media_volume_percent = 20
+
 [hotkey]
 enabled = false
 mode = "toggle"
@@ -16,6 +20,15 @@ post_output_command = "hyprctl dispatch 'hl.dsp.submap(\"reset\")'"
 [output.notification]
 on_transcription = false
 on_no_speech = false
+
+[osd]
+enabled = false
+
+[status.icons]
+idle = ""
+stopped = ""
+transcribing = ""
+recording = "󰍬"
 
 [profiles.clipboard]
 output_mode = "clipboard"

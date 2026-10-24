@@ -137,6 +137,12 @@
     "on-click": "hyprlock -q",
     "tooltip": false
   },
+  "custom/voxtype": {
+    "exec": "voxtype status --follow --format json",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": false
+  },
   "custom/separator": {
     "format": "|",
     "tooltip": false
