@@ -33,6 +33,8 @@ hl.window_rule({
 		class = "^(btop)$",
 	},
 	float = true,
+	size = "(monitor_w*0.6) (monitor_h*0.65)",
+	center = true,
 })
 
 hl.window_rule({
