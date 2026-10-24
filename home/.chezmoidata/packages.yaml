@@ -33,8 +33,11 @@ packages:
       - cava
       - visual-studio-code-bin
       - brave-bin
-      - thunar
       - nautilus
+      - sushi
+      - ffmpegthumbnailer
+      - gvfs-mtp
+      - gvfs-smb
       - wine
       - obs-studio
       - mangohud
