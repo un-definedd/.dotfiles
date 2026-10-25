@@ -36,6 +36,7 @@ AppData
 .config/powershell
 .config/yasb
 .config/komorebi
+.config/win-picker
 .local/bin/set_wall.ps1
 .local/bin/set_wall.cmd
 {{- end }}
@@ -57,6 +58,7 @@ AppData
 
 {{- if not (and $windows (eq .context "work")) }}
 AppData/Roaming/flameshot
+.config/ghw
 {{- end }}
 
 {{- if $wsl }}
@@ -77,6 +79,7 @@ AppData/Roaming/flameshot
 .config/satty
 .config/hypr
 .config/swaync
+.config/voxtype
 .config/waybar
 .config/wlogout
 .config/hyprdynamicmonitors

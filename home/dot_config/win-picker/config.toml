@@ -1,0 +1,23 @@
+# win-picker: https://codeberg.org/un-defined/win-picker
+# Reloaded each time the palette opens; a hotkey change needs a restart.
+
+# Was the AutoHotkey palette's key in komorebi.ahk.
+hotkey = "alt+shift+p"
+
+# "windows": every open window, then the apps below that aren't running.
+# "pinned": only the apps below. `win-picker toggle pinned` (or `windows`)
+# opens the other list.
+mode = "windows"
+
+include_unmanaged = true
+exclude_exe = ["TextInputHost.exe", "ShellExperienceHost.exe"]
+
+[gui]
+theme = "gruvbox"
+appearance = "system"
+
+# Pinned apps: listed (or launched) even when not running.
+
+[[app]]
+name = "Edge"
+exe = "msedge.exe"

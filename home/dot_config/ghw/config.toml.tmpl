@@ -1,0 +1,36 @@
+{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+{{- $ghw := dig "work" "ghw" dict $private -}}
+{{- range list "orgs" "distro" "root" "jira_project" }}
+{{-   if not (hasKey $ghw .) }}{{ fail (printf "private.yaml.age: set work.ghw.%s" .) }}{{ end }}
+{{- end -}}
+orgs = {{ $ghw.orgs | toJson }}
+default_distro = {{ $ghw.distro | quote }}
+default_ide = 'idea'
+clone_protocol = 'ssh'
+parallel = 4
+partial_clone = false
+copy_untracked = []
+
+[distros]
+[distros.{{ $ghw.distro | quote }}]
+root = {{ $ghw.root | quote }}
+
+[branch]
+types = ['feat', 'fix', 'chore', 'refactor']
+template = '{type}/{jira}-{desc}'
+jira_project = {{ $ghw.jira_project | quote }}
+desc_max_len = 50
+
+[ide]
+idea = ''
+code = ''
+
+[terminal]
+preset = 'wezterm'
+command = []
+
+[gui]
+default_mode = "quick"              # quick | task: the mode the window starts in
+theme = "gruvbox-nvchad"            # github | catppuccin | tokyo-night | gruvbox | solarized | one | nord | dracula
+appearance = "system"               # system | light | dark
+accent = ""                         # "" (theme's) | "windows" | "#rrggbb"

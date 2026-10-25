@@ -29,4 +29,16 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 yasbc enable-autostart
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+# win-picker isn't a chezmoi-managed file (make install puts it in ~\bin), so
+# point a startup shortcut at it like komorebic enable-autostart does.
+$winPicker = Join-Path $HOME 'bin\win-picker.exe'
+if (Test-Path $winPicker) {
+    $startup = [Environment]::GetFolderPath('Startup')
+    $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $startup 'win-picker.lnk'))
+    $shortcut.TargetPath = $winPicker
+    $shortcut.Save()
+} else {
+    Write-Warning "win-picker not installed at $winPicker; no autostart shortcut"
+}
 {{ end -}}
