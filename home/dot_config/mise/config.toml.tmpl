@@ -2,7 +2,9 @@
 node = "lts"
 bun = "latest"
 uv = "latest"
+{{- if or (ne .chezmoi.os "linux") .wsl }}
 python = "3.14"
+{{- end }}
 
 go = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
