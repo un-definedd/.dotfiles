@@ -74,16 +74,16 @@
           "command": "systemctl suspend"
         },
         {
-          "label": "󰕾",
+          "label": "󰝟",
           "type": "toggle",
-          "command": "pamixer -t",
-          "update-command": "pamixer --get-mute | grep -qx false && echo true || echo false"
+          "command": "sh -c '[ \"$SWAYNC_TOGGLE_STATE\" = true ] && pamixer -m || pamixer -u'",
+          "update-command": "pamixer --get-mute"
         },
         {
-          "label": "󰍬",
+          "label": "󰍭",
           "type": "toggle",
-          "command": "pamixer --default-source -t",
-          "update-command": "pamixer --default-source --get-mute | grep -qx false && echo true || echo false"
+          "command": "sh -c '[ \"$SWAYNC_TOGGLE_STATE\" = true ] && pamixer --default-source -m || pamixer --default-source -u'",
+          "update-command": "pamixer --default-source --get-mute"
         },
         {
           "label": "󰖩",

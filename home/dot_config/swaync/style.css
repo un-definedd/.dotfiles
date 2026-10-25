@@ -221,7 +221,12 @@
 }
 
 .widget-buttons-grid>flowbox>flowboxchild>button:hover {
-  background: @accent;
+  background: @noti-bg-hover;
+  color: @text-color;
+}
+
+.widget-buttons-grid>flowbox>flowboxchild>button:checked:hover {
+  background: @accent-hover;
   color: @cc-bg;
 }
 
