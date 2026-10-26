@@ -36,6 +36,7 @@ skills:
         prototype,
         to-questionnaire,
         handoff,
+        teach,
       ]
   - repo: vercel-labs/skills
     skills: [find-skills]
