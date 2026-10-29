@@ -64,5 +64,3 @@ def o [target: string = "."] {
 source ($nu.default-config-dir | path join zoxide.nu)
 
 alias cd = z
-
-use ($nu.default-config-dir | path join mise.nu)

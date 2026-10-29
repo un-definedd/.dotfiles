@@ -9,3 +9,6 @@ xdgEnv:
   BUN_INSTALL: .local/share/bun
   BUN_INSTALL_CACHE_DIR: .cache/bun
   NPM_CONFIG_CACHE: .cache/npm
+xdgEnvArchPersonal:
+  WINEPREFIX: .local/share/wine
+  WGETRC: .config/wgetrc
