@@ -8,10 +8,4 @@ xdgEnv:
   GOPATH: .local/share/go
   BUN_INSTALL: .local/share/bun
   BUN_INSTALL_CACHE_DIR: .cache/bun
-  GRADLE_USER_HOME: .local/share/gradle
   NPM_CONFIG_CACHE: .cache/npm
-  WINEPREFIX: .local/share/wine
-  CUDA_CACHE_PATH: .cache/nv
-  ANSIBLE_HOME: .local/share/ansible
-  PYTHON_HISTORY: .local/state/python_history
-  WGETRC: .config/wgetrc

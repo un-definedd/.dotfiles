@@ -4,7 +4,6 @@ pi:
     quietStartup: true
     collapseChangelog: true
     packages:
-      - npm:pi-subagents
       - npm:pi-web-access
       - npm:context-mode
   personal: {}
