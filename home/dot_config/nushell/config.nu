@@ -49,7 +49,38 @@ alias man = help
 alias reload = exec nu
 
 def copy [] {
-  if $nu.os-info.name == "windows" { $in | ^clip } else { $in | ^wl-copy }
+  if $nu.os-info.name == "windows" {
+    $in | ^clip
+  } else if ($env.WSL_DISTRO_NAME? | is-not-empty) {
+    $in | ^/mnt/c/Windows/System32/clip.exe
+  } else {
+    $in | ^wl-copy
+  }
+}
+
+def cwd [--windows (-w)] {
+  if $windows { ^wslpath -w $env.PWD | str trim | copy } else { $env.PWD | copy }
+}
+
+def fzf-history [] {
+  let pick = history
+    | get command
+    | reverse
+    | uniq
+    | str join (char nul)
+    | ^fzf --read0 --scheme=history --height=40% --query (commandline)
+    | complete
+  if $pick.exit_code == 0 {
+    commandline edit --replace ($pick.stdout | str trim --right)
+  }
+}
+
+$env.config.keybindings = $env.config.keybindings | append {
+  name: fzf_history
+  modifier: control
+  keycode: char_r
+  mode: [vi_insert vi_normal]
+  event: { send: executehostcommand cmd: "fzf-history" }
 }
 
 def o [target: string = "."] {
