@@ -17,6 +17,7 @@ skills:
         principle-fix-root-causes,
         principle-attack-the-premise,
         principle-minimize-reader-load,
+        principle-guard-the-context-window,
       ]
   - repo: https://github.com/cursor/plugins/tree/main/cursor-team-kit
     skills: [thermo-nuclear-code-quality-review, deslop, verify-this]
