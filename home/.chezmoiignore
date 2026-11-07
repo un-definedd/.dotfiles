@@ -74,6 +74,7 @@ AppData/Roaming/flameshot
 .config/fastfetch/cat.ans
 .local/bin/pomo
 .local/bin/set_wall
+.local/bin/set_theme
 .config/rofi
 .config/scripts
 .config/satty

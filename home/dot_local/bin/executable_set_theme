@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/wallust-theme"
+
+theme="$1"
+if [ -z "$theme" ]; then
+	list=$(
+		echo wallpaper
+		wallust theme list | sed -n 's/^- //p'
+	)
+	current=$(cat "$state" 2>/dev/null || echo wallpaper)
+	row=$(grep -nxF "$current" <<<"$list" | cut -d: -f1)
+	row=$((${row:-1} - 1))
+	theme=$(rofi -dmenu -i -p "󰏘" -a "$row" -selected-row "$row" \
+		-theme "$HOME/.config/rofi/config/theme-picker.rasi" <<<"$list")
+	[ -n "$theme" ] || exit 0
+fi
+
+if [ "$theme" = wallpaper ]; then
+	wall="${2:-$(awww query | sed -n '1s/.*image: //p')}"
+	wallust run "$wall" -qs || exit 1
+	rm -f "$state"
+else
+	wallust theme "$theme" -qs || exit 1
+	mkdir -p "$(dirname "$state")"
+	printf '%s\n' "$theme" >"$state"
+fi
+
+pkill -USR2 cava
+swaync-client -rs >/dev/null 2>&1
+tmux source-file -q ~/.config/tmux/wallust.conf 2>/dev/null

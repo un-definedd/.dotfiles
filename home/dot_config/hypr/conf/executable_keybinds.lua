@@ -30,6 +30,7 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("brave --incognito"))
 hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -an"))
 hl.bind("SUPER + L", hl.dsp.exec_cmd("hyprlock -q"))
 hl.bind("SUPER + W", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/set_wall"))
+hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/set_theme"))
 
 -- Launchers
 local rofiScriptDir = "~/.config/rofi/scripts/"

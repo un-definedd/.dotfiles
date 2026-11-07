@@ -13,10 +13,8 @@ if [ -z "$wall" ]; then
 	exit 1
 fi
 
-wallust run "$wall" -qs
+if [ -z "$1" ] || [ ! -s "${XDG_STATE_HOME:-$HOME/.local/state}/wallust-theme" ]; then
+	"$HOME/.local/bin/set_theme" wallpaper "$wall"
+fi
 
 awww img "$wall" --transition-type=fade --transition-fps=144 --transition-duration=2
-
-pkill -USR2 cava
-swaync-client -rs >/dev/null 2>&1
-tmux source-file -q ~/.config/tmux/wallust.conf 2>/dev/null

@@ -1,0 +1,100 @@
+@import "~/.config/rofi/wallust.rasi"
+
+configuration {
+    show-icons: false;
+}
+
+* {
+    font: "JetBrainsMono Nerd Font 12";
+    spacing: 0;
+    text-color: @foreground;
+}
+
+window {
+    width: 420px;
+    padding: 0;
+    border: 1px solid;
+    border-color: @dim;
+    border-radius: 10px;
+    background-color: @background;
+}
+
+mainbox {
+    padding: 12px;
+    spacing: 10px;
+    background-color: transparent;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 10px 14px;
+    spacing: 10px;
+    border-radius: 8px;
+    background-color: @alternate-normal-background;
+    border: 1px solid;
+    border-color: @dim;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @accent;
+}
+
+entry {
+    background-color: transparent;
+    placeholder: "search themes";
+    placeholder-color: @dim;
+    cursor: text;
+}
+
+listview {
+    lines: 10;
+    columns: 1;
+    fixed-height: true;
+    scrollbar: true;
+    spacing: 2px;
+    border: 0;
+    padding: 0;
+    background-color: transparent;
+}
+
+scrollbar {
+    width: 3px;
+    handle-width: 3px;
+    handle-color: @dim;
+    border-radius: 3px;
+    background-color: transparent;
+}
+
+element {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: transparent;
+}
+
+element normal.normal, element alternate.normal {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element normal.active, element alternate.active {
+    background-color: transparent;
+    text-color: @active-foreground;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color: @background;
+}
+
+element selected.active {
+    background-color: @selected-active-background;
+    text-color: @background;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
