@@ -11,6 +11,9 @@ hl.monitor({
 	mode = "{{ .external_mode }}",
 	position = "0x0",
 	scale = "1",
+	cm = "srgb",
+	supports_hdr = -1,
+	supports_wide_color = -1,
 })
 
 for i = 1, 10 do
@@ -33,6 +36,9 @@ hl.monitor({
 	mode = "{{ .external_mode }}",
 	position = "1920x-180",
 	scale = "1",
+	cm = "srgb",
+	supports_hdr = -1,
+	supports_wide_color = -1,
 })
 
 hl.workspace_rule({ workspace = "10", monitor = "desc:{{ $laptop.Description }}", default = true })

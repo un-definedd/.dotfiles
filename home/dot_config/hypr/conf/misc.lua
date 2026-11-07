@@ -7,6 +7,9 @@ hl.config({
 		animate_manual_resizes = true,
 		vrr = true,
 	},
+	render = {
+		cm_auto_hdr = 0,
+	},
 	ecosystem = {
 		no_update_news = true,
 		no_donation_nag = true,
