@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+conf=/boot/limine.conf
+bg=/boot/limine-bg.png
+theme="${XDG_CONFIG_HOME:-$HOME/.config}/limine/theme.conf"
+
+if [ ! -s "$theme" ]; then
+	echo "No $theme. Run set_wall or set_theme first." >&2
+	exit 1
+fi
+
+wall=$(awww query | sed -n '1s/.*image: //p')
+size=$(hyprctl monitors -j | jq -r 'map(select(.focused)) | .[0] | "\(.width)x\(.height)"')
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+awk -v theme="$theme" '
+	BEGIN {
+		while ((getline line < theme) > 0) {
+			split(line, kv, ":")
+			owned[kv[1]] = 1
+			block = block line "\n"
+		}
+		owned["wallpaper"] = owned["wallpaper_style"] = 1
+	}
+	!entries && /^\// {
+		printf "%s", block
+		print "wallpaper: boot():/limine-bg.png"
+		print "wallpaper_style: stretched"
+		print ""
+		entries = 1
+	}
+	entries { print; next }
+	{ split($0, kv, ":"); if (!(kv[1] in owned) && $0 != "") print }
+' "$conf" >"$tmp/limine.conf"
+
+if ! grep -q '^/' "$tmp/limine.conf" || ! grep -q 'protocol:' "$tmp/limine.conf"; then
+	echo "Generated config has no boot entries, leaving $conf alone." >&2
+	exit 1
+fi
+
+if [ -n "$wall" ]; then
+	magick -quiet "$wall" -strip -resize "${size}^" -gravity center -extent "$size" "$tmp/bg.png"
+fi
+
+diff -u "$conf" "$tmp/limine.conf" || true
+
+sudo cp "$conf" "$conf.bak"
+sudo cp "$tmp/limine.conf" "$conf"
+if [ -s "$tmp/bg.png" ]; then
+	sudo cp "$tmp/bg.png" "$bg"
+fi

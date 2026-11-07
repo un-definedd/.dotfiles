@@ -51,3 +51,6 @@ wallust:
     template: tmux.conf
     linux: .config/tmux/wallust.conf
     wsl: true
+  - name: limine
+    template: limine.conf
+    linux: .config/limine/theme.conf

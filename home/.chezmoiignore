@@ -75,6 +75,7 @@ AppData/Roaming/flameshot
 .local/bin/pomo
 .local/bin/set_wall
 .local/bin/set_theme
+.local/bin/limine-sync
 .config/rofi
 .config/scripts
 .config/satty
