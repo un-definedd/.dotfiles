@@ -7,7 +7,7 @@ window#brightness-overlay {
 #brightness-panel {
   background: @background;
   color: @color15;
-  border: 1px solid @color5;
+  border: 1px solid @accent;
   border-radius: 12px;
   font-family: "JetBrainsMono Nerd Font";
   font-size: 13px;
@@ -35,7 +35,7 @@ window#brightness-overlay {
 }
 
 #brightness-panel button:hover {
-  background: @color5;
+  background: @accent;
   color: @background;
 }
 
@@ -46,12 +46,12 @@ window#brightness-overlay {
 #brightness-panel scale trough {
   min-height: 6px;
   border-radius: 6px;
-  background: @color8;
+  background: @surface;
 }
 
 #brightness-panel scale highlight {
   border-radius: 6px;
-  background: @color5;
+  background: @accent;
 }
 
 #brightness-panel scale slider {

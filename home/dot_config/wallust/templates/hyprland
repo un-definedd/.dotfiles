@@ -1,6 +1,6 @@
 foregroundCol = "{{foreground}}"
 backgroundCol = "{{background}}"
-dimCol = "{{foreground | darken(0.4)}}"
+dimCol = "{{color8}}"
 color0 = "{{color0}}"
 color1 = "{{color1}}"
 color2 = "{{color2}}"

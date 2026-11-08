@@ -3,9 +3,9 @@
   --popup: {{background}}80;
   --fg: {{color15}};
   --bright: {{color15}};
-  --muted: {{foreground | darken(0.4)}};
-  --dim: {{foreground | darken(0.4)}};
-  --accent: {{color5}};
+  --muted: {{color8}};
+  --dim: {{color8}};
+  --accent: {{cursor}};
   --hover: {{color15}}14;
   --selected: {{color15}}24;
   --separator: {{foreground | darken(0.6)}};

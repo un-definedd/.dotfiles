@@ -168,6 +168,8 @@ return {
 		foreground = wal.foreground,
 		background = wal.background,
 		selection_bg = wal.selection,
+		ansi = wal.ansi,
+		brights = wal.brights,
 		tab_bar = {
 			background = wal.background,
 

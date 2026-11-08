@@ -1,11 +1,11 @@
 [delta]
-    plus-style = syntax "{{ "#1f5f1f" | blend(color1) | blend("#1f5f1f") }}"
-    plus-emph-style = syntax "{{ "#2f8f2f" | blend(color1) | blend("#2f8f2f") }}"
-    minus-style = syntax "{{ "#7a1f1f" | blend(color1) | blend("#7a1f1f") }}"
-    minus-emph-style = syntax "{{ "#b02a2a" | blend(color1) | blend("#b02a2a") }}"
-    line-numbers-left-style = "{{foreground | darken(0.4)}}"
-    line-numbers-right-style = "{{foreground | darken(0.4)}}"
-    line-numbers-zero-style = "{{foreground | darken(0.4)}}"
-    file-style = "{{color5}}" bold
-    file-decoration-style = "{{color5}}" ul
-    hunk-header-decoration-style = "{{foreground | darken(0.4)}}" box
+    plus-style = syntax "{{ "#1f5f1f" | blend(background) | blend("#1f5f1f") }}"
+    plus-emph-style = syntax "{{ "#2f8f2f" | blend(background) | blend("#2f8f2f") }}"
+    minus-style = syntax "{{ "#7a1f1f" | blend(background) | blend("#7a1f1f") }}"
+    minus-emph-style = syntax "{{ "#b02a2a" | blend(background) | blend("#b02a2a") }}"
+    line-numbers-left-style = "{{color8}}"
+    line-numbers-right-style = "{{color8}}"
+    line-numbers-zero-style = "{{color8}}"
+    file-style = "{{cursor}}" bold
+    file-decoration-style = "{{cursor}}" ul
+    hunk-header-decoration-style = "{{color8}}" box

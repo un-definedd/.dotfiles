@@ -16,7 +16,7 @@ tooltip {
   background: @background;
   opacity: 0.8;
   border-radius: 10px;
-  border: 1px solid @color5;
+  border: 1px solid @accent;
 }
 
 tooltip label {
@@ -52,7 +52,7 @@ tooltip label {
 }
 
 #workspaces button.active {
-  color: @color5;
+  color: @accent;
 }
 
 #custom-separator {

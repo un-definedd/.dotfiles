@@ -1,10 +1,12 @@
 return {
 	foreground = "{{foreground}}",
 	background = "#000000",
-	selection = "{{color1 | darken(0.2)}}",
-	surface = "{{color1 | darken(0.2)}}",
-	accent = "{{color5}}",
+	selection = "{{color0}}",
+	surface = "{{color0}}",
+	accent = "{{cursor}}",
 	muted = "{{color6}}",
-	dim = "{{foreground | darken(0.4)}}",
+	dim = "{{color8}}",
 	status = "{{color8}}",
+	ansi = { "{{color0}}", "{{color1}}", "{{color2}}", "{{color3}}", "{{color4}}", "{{color5}}", "{{color6}}", "{{color7}}" },
+	brights = { "{{color8}}", "{{color9}}", "{{color10}}", "{{color11}}", "{{color12}}", "{{color13}}", "{{color14}}", "{{color15}}" },
 }

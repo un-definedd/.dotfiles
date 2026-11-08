@@ -2,15 +2,14 @@
 
 @define-color cc-bg alpha(@background, 0.85);
 @define-color noti-border-color mix(@color15, @background, 0.5);
-@define-color noti-bg mix(@background, @color1, 0.6);
-@define-color noti-bg-darker mix(@background, @color1, 0.4);
-@define-color noti-bg-hover mix(@background, @color1, 0.8);
+@define-color noti-bg @surface;
+@define-color noti-bg-darker mix(@background, @surface, 0.5);
+@define-color noti-bg-hover mix(@surface, @color15, 0.1);
 @define-color noti-bg-focus alpha(@background, 0.6);
 @define-color text-color @color15;
 @define-color text-color-disabled mix(@color15, @background, 0.4);
-@define-color bg-selected @color7;
-@define-color accent @color7;
-@define-color accent-hover mix(@color7, @color15, 0.3);
+@define-color bg-selected @accent;
+@define-color accent-hover mix(@accent, @color15, 0.3);
 
 * {
   font-family: JetBrainsMono NFP;

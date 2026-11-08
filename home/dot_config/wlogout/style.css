@@ -30,9 +30,9 @@ button {
 button:focus,
 button:active,
 button:hover {
-  color: @color7;
+  color: @accent;
   background-color: alpha(@background, 0.5);
-  border: 3px solid @color7;
+  border: 3px solid @accent;
 }
 
 #logout {

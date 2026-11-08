@@ -1,8 +1,8 @@
 * {
     background: {{background}};
     foreground: {{foreground}};
-    accent: {{color7}};
-    dim: {{foreground | darken(0.4)}};
+    accent: {{cursor}};
+    dim: {{color8}};
     selected: @accent;
 
     normal-background: @background;
