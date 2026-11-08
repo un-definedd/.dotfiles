@@ -76,10 +76,12 @@ packages:
       - slurp
       - tesseract
       - tesseract-data-eng
+      - imagemagick
       - nwg-displays
+      - limine
       - sddm
       - qt6-svg
-      - qt6-virtualkeyboard
+      - qt6-5compat
       - qt6-multimedia-ffmpeg
       - gnome-keyring
       - libsecret

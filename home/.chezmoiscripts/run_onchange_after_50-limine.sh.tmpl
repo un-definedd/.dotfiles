@@ -1,0 +1,17 @@
+{{ if and (eq .chezmoi.os "linux") (not .wsl) -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+sudo install -Dm644 /dev/stdin /etc/pacman.d/hooks/99-limine.hook <<'HOOK'
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = limine
+
+[Action]
+Description = Deploying Limine after upgrade...
+When = PostTransaction
+Exec = /usr/bin/sh -c 'cp /usr/share/limine/BOOTX64.EFI /boot/EFI/limine/BOOTX64.EFI && cp /usr/share/limine/BOOTX64.EFI /boot/EFI/BOOT/BOOTX64.EFI'
+HOOK
+{{ end -}}

@@ -3,18 +3,28 @@ set -euo pipefail
 
 conf=/boot/limine.conf
 bg=/boot/limine-bg.png
-theme="${XDG_CONFIG_HOME:-$HOME/.config}/limine/theme.conf"
+wallust_dir="${XDG_CONFIG_HOME:-$HOME/.config}/wallust"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+if [ -n "${1:-}" ]; then
+	wall="$1"
+	theme="$tmp/theme.conf"
+	sed '/^\[templates\]/,$d' "$wallust_dir/wallust.toml" >"$tmp/wallust.toml"
+	printf '[templates]\nlimine = { template = "limine.conf", target = "%s" }\n' "$theme" >>"$tmp/wallust.toml"
+	XDG_CACHE_HOME="$tmp/cache" wallust -C "$tmp/wallust.toml" --templates-dir "$wallust_dir/templates" run "$wall" -sq
+else
+	wall=$(awww query | sed -n '1s/.*image: //p')
+	theme="${XDG_CONFIG_HOME:-$HOME/.config}/limine/theme.conf"
+fi
 
 if [ ! -s "$theme" ]; then
 	echo "No $theme. Run set_wall or set_theme first." >&2
 	exit 1
 fi
 
-wall=$(awww query | sed -n '1s/.*image: //p')
-size=$(hyprctl monitors -j | jq -r 'map(select(.focused)) | .[0] | "\(.width)x\(.height)"')
-
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
+size=$(hyprctl monitors -j 2>/dev/null | jq -r 'map(select(.focused)) | .[0] | "\(.width)x\(.height)"' || true)
 
 awk -v theme="$theme" '
 	BEGIN {
@@ -42,7 +52,11 @@ if ! grep -q '^/' "$tmp/limine.conf" || ! grep -q 'protocol:' "$tmp/limine.conf"
 fi
 
 if [ -n "$wall" ]; then
-	magick -quiet "$wall" -strip -resize "${size}^" -gravity center -extent "$size" "$tmp/bg.png"
+	if [[ "$size" =~ ^[0-9]+x[0-9]+$ ]]; then
+		magick -quiet "$wall" -strip -resize "${size}^" -gravity center -extent "$size" "$tmp/bg.png"
+	else
+		magick -quiet "$wall" -strip "$tmp/bg.png"
+	fi
 fi
 
 diff -u "$conf" "$tmp/limine.conf" || true
