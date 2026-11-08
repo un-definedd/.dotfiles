@@ -2,8 +2,15 @@ param([string]$Path)
 $ErrorActionPreference = 'Stop'
 
 if (-not $Path) {
-    [Console]::Error.WriteLine("Usage: set_wall <image>")
-    exit 1
+    $theme = Get-Content (Join-Path $HOME '.local/state/theme') -ErrorAction SilentlyContinue
+    $dir = Join-Path $HOME ".local/share/wallpapers/$theme"
+    if ($theme -and (Test-Path -LiteralPath $dir)) {
+        $Path = Get-ChildItem -LiteralPath $dir -File | Get-Random | ForEach-Object FullName
+    }
+    if (-not $Path) {
+        [Console]::Error.WriteLine("No wallpapers for theme '$theme' in $dir")
+        exit 1
+    }
 }
 if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
     [Console]::Error.WriteLine("Wallpaper not found: $Path")
@@ -21,11 +28,4 @@ public static class Wallpaper {
 if ([Wallpaper]::SystemParametersInfo(20, 0, $Path, 3) -eq 0) {
     [Console]::Error.WriteLine("Could not set wallpaper: $Path")
     exit 1
-}
-
-wallust run $Path -s -q -d (Join-Path $HOME '.config/wallust')
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-if (Get-Command yasbc -ErrorAction SilentlyContinue) {
-    yasbc reload | Out-Null
 }

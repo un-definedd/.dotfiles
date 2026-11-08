@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
 
-state="${XDG_STATE_HOME:-$HOME/.local/state}/wallust-theme"
+schemes="$HOME/.config/wallust/colorschemes"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/theme"
 
 theme="$1"
 if [ -z "$theme" ]; then
-	list=$(
-		echo wallpaper
-		wallust theme list | sed -n 's/^- //p'
-	)
-	current=$(cat "$state" 2>/dev/null || echo wallpaper)
+	list=$(fd -e json . "$schemes" -x basename {} .json | sort)
+	current=$(cat "$state" 2>/dev/null)
 	row=$(grep -nxF "$current" <<<"$list" | cut -d: -f1)
 	row=$((${row:-1} - 1))
 	theme=$(rofi -dmenu -i -p "󰏘" -a "$row" -selected-row "$row" \
@@ -16,16 +14,17 @@ if [ -z "$theme" ]; then
 	[ -n "$theme" ] || exit 0
 fi
 
-if [ "$theme" = wallpaper ]; then
-	wall="${2:-$(awww query | sed -n '1s/.*image: //p')}"
-	wallust run "$wall" -qs || exit 1
-	rm -f "$state"
-else
-	wallust theme "$theme" -qs || exit 1
-	mkdir -p "$(dirname "$state")"
-	printf '%s\n' "$theme" >"$state"
+if [ ! -f "$schemes/$theme.json" ]; then
+	echo "Unknown theme: $theme" >&2
+	exit 1
 fi
+
+wallust cs "$schemes/$theme.json" -qs || exit 1
+mkdir -p "$(dirname "$state")"
+printf '%s\n' "$theme" >"$state"
 
 pkill -USR2 cava
 swaync-client -rs >/dev/null 2>&1
 tmux source-file -q ~/.config/tmux/wallust.conf 2>/dev/null
+
+exec "$HOME/.local/bin/set_wall"

@@ -37,6 +37,8 @@ AppData
 .config/win-picker
 .local/bin/set_wall.ps1
 .local/bin/set_wall.cmd
+.local/bin/set_theme.ps1
+.local/bin/set_theme.cmd
 {{- end }}
 
 {{- if not (eq .chezmoi.os "linux") }}
@@ -60,6 +62,7 @@ AppData/Roaming/flameshot
 {{- if $wsl }}
 .config/wezterm
 .config/wallust
+.local/share/wallpapers
 .config/ideavim
 {{- end }}
 

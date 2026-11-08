@@ -1,0 +1,37 @@
+@import "theme-picker.rasi"
+
+configuration {
+    show-icons: true;
+}
+
+window {
+    width: 1180px;
+}
+
+entry {
+    placeholder: "search wallpapers";
+}
+
+listview {
+    lines: 2;
+    columns: 4;
+    spacing: 10px;
+    flow: horizontal;
+}
+
+element {
+    orientation: vertical;
+    padding: 8px;
+    spacing: 6px;
+    border-radius: 8px;
+}
+
+element-icon {
+    size: 256px;
+    background-color: transparent;
+    border-radius: 6px;
+}
+
+element-text {
+    horizontal-align: 0.5;
+}
