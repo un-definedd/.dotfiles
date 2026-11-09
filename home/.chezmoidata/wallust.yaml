@@ -42,6 +42,13 @@ wallust:
   - name: komorebi-bar
     template: komorebi.bar.json
     windows: .config/komorebi/komorebi.bar.json
+  - name: win-picker
+    template: gui-theme.toml
+    windows: .config/win-picker/wallust.toml
+  - name: ghw
+    template: gui-theme.toml
+    windows: .config/ghw/wallust.toml
+    context: work
   - name: delta
     template: delta.gitconfig
     linux: .config/delta/wallust.gitconfig

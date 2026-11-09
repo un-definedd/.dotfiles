@@ -3,5 +3,6 @@
 {{- if .chezmoi.stdin | trim -}}
 {{-   $current = fromToml .chezmoi.stdin -}}
 {{- end -}}
+{{- with $current.gui }}{{ $_ := unset . "theme" }}{{ end -}}
 {{- $managed := includeTemplate "win-picker.toml" . | fromToml -}}
 {{ mergeOverwrite $current $managed | toToml }}

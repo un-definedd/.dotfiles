@@ -1,0 +1,7 @@
+bg = "{{background}}"
+fg = "{{foreground}}"
+dim = "{{color8}}"
+accent = "{{cursor}}"
+ok = "{{color2}}"
+err = "{{color1}}"
+hues = ["{{color6}}", "{{color3}}", "{{color4}}", "{{color2}}"]

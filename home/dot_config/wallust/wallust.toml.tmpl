@@ -6,7 +6,7 @@ palette = "dark"
 {{- $os := ternary "windows" "linux" (eq .chezmoi.os "windows") }}
 {{- range $out := .wallust }}
 {{-   $target := index $out $os }}
-{{-   if $target }}
+{{-   if and $target (eq (index $out "context" | default $.context) $.context) }}
 {{ $out.name }} = { template = {{ $out.template | squote }}, target = {{ printf "~/%s" $target | squote }} }
 {{-   end }}
 {{- end }}

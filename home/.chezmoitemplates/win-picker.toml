@@ -13,8 +13,7 @@ include_unmanaged = true
 exclude_exe = ["TextInputHost.exe", "ShellExperienceHost.exe"]
 
 [gui]
-theme = "gruvbox-nvchad"
-appearance = "system"
+theme_file = "wallust.toml"
 
 # Pinned apps: listed (or launched) even when not running.
 
