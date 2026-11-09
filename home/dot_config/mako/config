@@ -1,0 +1,9 @@
+font=JetBrainsMono Nerd Font 11
+width=380
+padding=12
+margin=10
+border-size=1
+border-radius=10
+max-icon-size=40
+default-timeout=5000
+include=~/.config/mako/colors

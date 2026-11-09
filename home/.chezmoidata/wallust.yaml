@@ -17,9 +17,9 @@ wallust:
   - name: waybar-calendar
     template: waybar-calendar.jsonc
     linux: .config/waybar/calendar.jsonc
-  - name: swaync
-    template: css
-    linux: .config/swaync/colors.css
+  - name: mako
+    template: mako
+    linux: .config/mako/colors
   - name: rofi
     template: rofi.rasi
     linux: .config/rofi/wallust.rasi

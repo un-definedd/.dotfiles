@@ -33,7 +33,7 @@ mode=Dark
 pkill -USR2 cava
 pkill -USR2 -x btop
 pkill -USR2 -x waybar
-swaync-client -rs >/dev/null 2>&1
+makoctl reload 2>/dev/null
 tmux source-file -q ~/.config/tmux/wallust.conf 2>/dev/null
 
 exec "$HOME/.local/bin/set_wall"

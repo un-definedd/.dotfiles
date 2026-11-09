@@ -19,3 +19,4 @@
 .config/rofi/config/screenshot.rasi
 .wezterm.lua
 .local/bin/tmux
+.config/swaync

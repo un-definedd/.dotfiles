@@ -61,7 +61,7 @@ packages:
       - hyprpolkitagent
       - hyprdynamicmonitors-bin
       - waybar
-      - swaync
+      - mako
       - wlogout
       - rofi
       - vicinae-bin

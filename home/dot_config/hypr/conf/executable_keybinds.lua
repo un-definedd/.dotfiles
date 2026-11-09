@@ -40,7 +40,6 @@ hl.bind("SUPER + V", hl.dsp.exec_cmd("vicinae cmd launch clipboard:history"))
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd("vicinae cmd launch clipboard:history"))
 hl.bind("SUPER + R", hl.dsp.exec_cmd(rofiScriptDir .. "/hyprland_profiles"))
 hl.bind("SUPER + Period", hl.dsp.exec_cmd("vicinae cmd launch core:search-emojis"))
-hl.bind("SUPER + A", hl.dsp.exec_cmd("swaync-client -t -sw"))
 
 -- Dictation
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("voxtype record toggle"))

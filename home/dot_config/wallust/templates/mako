@@ -1,0 +1,8 @@
+background-color={{background}}
+text-color={{foreground}}
+border-color={{color8}}
+progress-color=over {{color0}}
+
+[urgency=critical]
+border-color={{color1}}
+default-timeout=0
