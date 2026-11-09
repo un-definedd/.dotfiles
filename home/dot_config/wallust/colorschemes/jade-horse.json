@@ -1,0 +1,26 @@
+{
+  "special": {
+    "background": "#142620",
+    "foreground": "#DFEDE5",
+    "cursor": "#8BCBB1"
+  },
+  "colors": {
+    "color0": "#2B5147",
+    "color1": "#D88D91",
+    "color2": "#8BCBB1",
+    "color3": "#C5CC91",
+    "color4": "#96B7D0",
+    "color5": "#B7A1C8",
+    "color6": "#86C7C5",
+    "color7": "#DFEDE5",
+    "color8": "#BED6C9",
+    "color9": "#E6A6AA",
+    "color10": "#A7DFC5",
+    "color11": "#DCE1AC",
+    "color12": "#B0CDE3",
+    "color13": "#CFBCE0",
+    "color14": "#A2DCDA",
+    "color15": "#F0FAF4"
+  },
+  "icons": "Yaru-sage"
+}
