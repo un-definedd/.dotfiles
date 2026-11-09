@@ -1,8 +1,8 @@
 [delta]
-    plus-style = syntax "{{ "#1f5f1f" | blend(background) | blend("#1f5f1f") }}"
-    plus-emph-style = syntax "{{ "#2f8f2f" | blend(background) | blend("#2f8f2f") }}"
-    minus-style = syntax "{{ "#7a1f1f" | blend(background) | blend("#7a1f1f") }}"
-    minus-emph-style = syntax "{{ "#b02a2a" | blend(background) | blend("#b02a2a") }}"
+    plus-style = syntax "{{ color2 | blend(background) | blend(background) | blend(background) }}"
+    plus-emph-style = syntax "{{ color2 | blend(background) | blend(background) }}"
+    minus-style = syntax "{{ color1 | blend(background) | blend(background) | blend(background) }}"
+    minus-emph-style = syntax "{{ color1 | blend(background) | blend(background) }}"
     line-numbers-left-style = "{{color8}}"
     line-numbers-right-style = "{{color8}}"
     line-numbers-zero-style = "{{color8}}"

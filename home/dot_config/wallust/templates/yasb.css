@@ -8,5 +8,5 @@
   --accent: {{cursor}};
   --hover: {{color15}}14;
   --selected: {{color15}}24;
-  --separator: {{foreground | darken(0.6)}};
+  --separator: {{color0}};
 }
