@@ -1,8 +1,23 @@
 background-color={{background}}
 text-color={{foreground}}
-border-color={{color8}}
+border-color={{cursor}}
 progress-color=over {{color0}}
 
+[grouped]
+format=(%g) <b>%s</b>\n<span alpha="75%%">%b</span>
+
+[body=""]
+format=<b>%s</b>
+
+[grouped body=""]
+format=(%g) <b>%s</b>
+
+[urgency=low]
+border-color={{color8 | blend(background)}}
+default-timeout=3000
+
 [urgency=critical]
-border-color={{color1}}
+border-color=#F85149
+border-size=2
+layer=overlay
 default-timeout=0

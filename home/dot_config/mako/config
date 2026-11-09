@@ -1,9 +1,11 @@
-font=JetBrainsMono Nerd Font 11
+font=sans-serif 11
+format=<b>%s</b>\n<span alpha="75%%">%b</span>
 width=380
-padding=12
+padding=10,16
 margin=10
 border-size=1
-border-radius=10
+border-radius=8
 max-icon-size=40
 default-timeout=5000
+group-by=app-name
 include=~/.config/mako/colors
