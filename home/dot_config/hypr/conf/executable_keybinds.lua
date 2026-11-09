@@ -78,6 +78,7 @@ hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("~/.config/scripts/toggle_laptop_di
 -- Toggle mic
 hl.bind("xf86audiomicmute", hl.dsp.exec_cmd("pamixer --default-source -t"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd("pamixer --default-source -t"))
+hl.bind("SUPER + A", hl.dsp.exec_cmd("wezterm start --class wiremix -- wiremix -v input"))
 
 -- Toggle touchpad
 local touchpad = "elan1205:00-04f3:30e9-touchpad"

@@ -89,6 +89,7 @@ packages:
       - playerctl
       - pamixer
       - pavucontrol
+      - wiremix
       - brillo
       - ddcutil
       - python-gobject

@@ -85,6 +85,7 @@ AppData/Roaming/flameshot
 .local/bin/set_wall
 .local/bin/set_theme
 .local/bin/limine-sync
+.local/bin/voxtype-mic
 .config/rofi
 .config/scripts
 .config/satty

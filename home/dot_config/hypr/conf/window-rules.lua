@@ -39,6 +39,15 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
+		class = "^(wiremix)$",
+	},
+	float = true,
+	size = "(monitor_w*0.5) (monitor_h*0.55)",
+	center = true,
+})
+
+hl.window_rule({
+	match = {
 		title = "Bitwarden",
 	},
 	float = true,
