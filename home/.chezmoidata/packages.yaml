@@ -171,6 +171,7 @@ packages:
       - main/pi-coding-agent
       - extras/idea
       - extras/vscode
+      - extras/zed
       - extras/wezterm
       - nerd-fonts/JetBrainsMono-NF
       - nerd-fonts/JetBrainsMono-NF-Mono

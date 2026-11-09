@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+start=$PWD
+if [ "${1:-}" = "-C" ]; then
+    start=$2
+    shift 2
+fi
+
+dir=$(cd "$start" && pwd)
+while [ "$dir" != / ] && [ ! -x "$dir/gradlew" ]; do
+    dir=$(dirname "$dir")
+done
+
+if [ ! -x "$dir/gradlew" ]; then
+    echo "gw: no gradlew in $start or any parent" >&2
+    exit 1
+fi
+
+cd "$dir"
+exec ./gradlew "$@"

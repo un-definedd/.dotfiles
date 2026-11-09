@@ -33,7 +33,7 @@ ripgrep = "latest"
 fzf = "latest"
 lazydocker = "latest"
 {{- if eq .context "work" }}
-java = "temurin-11"
+java = ["temurin-11", "temurin-17"]
 cf = "latest"
 {{- end }}
 {{- end }}

@@ -1,0 +1,15 @@
+[
+  {
+    "label": "Java: attach to JVM on :5005",
+    "adapter": "Java",
+    "request": "attach",
+    "hostName": "localhost",
+    "port": 5005
+  },
+  {
+    "label": "Java: launch main class",
+    "adapter": "Java",
+    "request": "launch",
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
+]

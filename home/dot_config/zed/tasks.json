@@ -1,0 +1,39 @@
+[
+  {
+    "label": "gradle: bootRun",
+    "command": "gw",
+    "args": ["-C", "${ZED_DIRNAME:.}", "bootRun"],
+    "reveal": "always"
+  },
+  {
+    "label": "gradle: bootRun --debug-jvm (attach :5005)",
+    "command": "gw",
+    "args": ["-C", "${ZED_DIRNAME:.}", "bootRun", "--debug-jvm"],
+    "reveal": "always"
+  },
+  {
+    "label": "gradle: build",
+    "command": "gw",
+    "args": ["-C", "${ZED_DIRNAME:.}", "build"]
+  },
+  {
+    "label": "gradle: clean build",
+    "command": "gw",
+    "args": ["-C", "${ZED_DIRNAME:.}", "clean", "build"]
+  },
+  {
+    "label": "gradle: test",
+    "command": "gw",
+    "args": ["-C", "${ZED_DIRNAME:.}", "test"]
+  },
+  {
+    "label": "gradle: refresh dependencies",
+    "command": "gw",
+    "args": ["-C", "${ZED_DIRNAME:.}", "build", "--refresh-dependencies", "-x", "test"]
+  },
+  {
+    "label": "gradle: tasks",
+    "command": "gw",
+    "args": ["-C", "${ZED_DIRNAME:.}", "tasks", "--all"]
+  }
+]

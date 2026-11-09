@@ -42,6 +42,8 @@ AppData
 {{- end }}
 
 {{- if not (eq .chezmoi.os "linux") }}
+.config/zed
+.local/bin/gw
 .config/nushell
 .config/lazygit
 .config/mise
@@ -61,6 +63,9 @@ AppData/Roaming/flameshot
 {{- end }}
 
 {{- if $wsl }}
+.config/zed/keymap.json
+.config/zed/tasks.json
+.config/zed/debug.json
 .config/wezterm
 .config/wallust
 .local/share/wallpapers
