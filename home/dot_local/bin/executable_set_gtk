@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+mode=$1
+accent=$2
+background=$3
+icons=$4
+iface=org.gnome.desktop.interface
+src="/usr/share/themes/Orchis-$mode-Compact"
+
+if [ -d "$src" ]; then
+	name="Wallust-$mode"
+	dst="${XDG_DATA_HOME:-$HOME/.local/share}/themes/$name"
+	on=$([ "$mode" = Dark ] && echo "$background" || echo white)
+	rgb="$((16#${accent:1:2})), $((16#${accent:3:2})), $((16#${accent:5:2}))"
+	for gtk in gtk-3.0 gtk-4.0; do
+		mkdir -p "$dst/$gtk"
+		ln -sfn "$src/$gtk/assets" "$dst/$gtk/assets"
+		for css in gtk.css gtk-dark.css; do
+			ACCENT=$accent ON=$on RGB=$rgb perl -0pe '
+				s/#(?:1b73e8|428bec|70a7f0|478eec|5194ed|5b9aee|2c7eea|3181ea|5f9def|3c88eb|488fed)\b/#3281EA/gi;
+				s/\{([^}]*)\}/my $b = $1; $b =~ s{(^|[;\s])color:\s*white}{$1color: $ENV{ON}}gi if $b =~ m{background(?:-color)?:\s*#(?:3281EA|1A73E8)}i; "{$b}"/ge;
+				s/#(?:3281EA|1A73E8)\b/$ENV{ACCENT}/gi;
+				s/rgba\((?:50, 129, 234|26, 115, 232),/rgba($ENV{RGB},/g;
+				s/(\@define-color accent_fg_color )white/$1$ENV{ON}/;
+			' "$src/$gtk/$css" >"$dst/$gtk/$css"
+		done
+	done
+else
+	name=$([ "$mode" = Dark ] && echo Adwaita-dark || echo Adwaita)
+fi
+mkdir -p "$HOME/.config/gtk-4.0"
+ln -sfn "${XDG_CACHE_HOME:-$HOME/.cache}/wallust/gtk4.css" "$HOME/.config/gtk-4.0/gtk.css"
+
+[ "$(gsettings get $iface color-scheme)" = "'prefer-${mode,,}'" ] || gsettings set $iface color-scheme "prefer-${mode,,}"
+[ "$(gsettings get $iface gtk-theme)" = "'$name'" ] || gsettings set $iface gtk-theme "$name"
+[ "$(gsettings get $iface icon-theme)" = "'$icons'" ] || gsettings set $iface icon-theme "$icons"
+dark=$([ "$mode" = Dark ] && echo 1 || echo 0)
+sed -i -e "s/^gtk-theme-name=.*/gtk-theme-name=$name/" \
+	-e "s/^gtk-icon-theme-name=.*/gtk-icon-theme-name=$icons/" \
+	-e "s/^gtk-application-prefer-dark-theme=.*/gtk-application-prefer-dark-theme=$dark/" \
+	"$HOME"/.config/gtk-{3,4}.0/settings.ini 2>/dev/null

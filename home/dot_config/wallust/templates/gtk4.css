@@ -1,0 +1,26 @@
+:root {
+  --accent-bg-color: {{cursor}};
+  --accent-fg-color: {{background}};
+  --accent-color: {{cursor}};
+  --window-bg-color: {{background}};
+  --window-fg-color: {{foreground}};
+  --view-bg-color: {{background}};
+  --view-fg-color: {{foreground}};
+  --headerbar-bg-color: {{background}};
+  --headerbar-fg-color: {{foreground}};
+  --headerbar-backdrop-color: {{background}};
+  --sidebar-bg-color: {{color0 | blend(background)}};
+  --sidebar-fg-color: {{foreground}};
+  --sidebar-backdrop-color: {{color0 | blend(background)}};
+  --secondary-sidebar-bg-color: {{color0 | blend(background)}};
+  --secondary-sidebar-fg-color: {{foreground}};
+  --secondary-sidebar-backdrop-color: {{color0 | blend(background)}};
+  --card-bg-color: {{color0 | blend(background)}};
+  --card-fg-color: {{foreground}};
+  --dialog-bg-color: {{background}};
+  --dialog-fg-color: {{foreground}};
+  --popover-bg-color: {{color0 | blend(background)}};
+  --popover-fg-color: {{foreground}};
+  --thumbnail-bg-color: {{color0 | blend(background)}};
+  --thumbnail-fg-color: {{foreground}};
+}

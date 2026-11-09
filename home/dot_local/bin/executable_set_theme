@@ -23,28 +23,12 @@ wallust cs "$schemes/$theme.json" -qs || exit 1
 mkdir -p "$(dirname "$state")"
 printf '%s\n' "$theme" >"$state"
 
-read -r bg icons < <(jq -r '"\(.special.background) \(.icons // "Yaru")"' "$schemes/$theme.json")
+read -r bg accent icons < <(jq -r '"\(.special.background) \(.special.cursor) \(.icons // "Yaru")"' "$schemes/$theme.json")
 mode=Dark
 ((16#${bg:1:2} + 16#${bg:3:2} + 16#${bg:5:2} > 384)) && mode=Light
 [ "$mode" = Dark ] && icons+=-dark
 [ -d "/usr/share/icons/$icons" ] || icons="Papirus-$mode"
-gtk_settings=("$HOME"/.config/gtk-{3,4}.0/settings.ini)
-if [ "$(gsettings get org.gnome.desktop.interface color-scheme)" != "'prefer-${mode,,}'" ]; then
-	gtk="Orchis-$mode-Compact"
-	gsettings set org.gnome.desktop.interface color-scheme "prefer-${mode,,}"
-	gsettings set org.gnome.desktop.interface gtk-theme "$gtk"
-	for f in gtk.css gtk-dark.css assets; do
-		ln -sfn "/usr/share/themes/$gtk/gtk-4.0/$f" "$HOME/.config/gtk-4.0/$f"
-	done
-	dark=$([ "$mode" = Dark ] && echo 1 || echo 0)
-	sed -i -e "s/^gtk-theme-name=.*/gtk-theme-name=$gtk/" \
-		-e "s/^gtk-application-prefer-dark-theme=.*/gtk-application-prefer-dark-theme=$dark/" \
-		"${gtk_settings[@]}" 2>/dev/null
-fi
-if [ "$(gsettings get org.gnome.desktop.interface icon-theme)" != "'$icons'" ]; then
-	gsettings set org.gnome.desktop.interface icon-theme "$icons"
-	sed -i "s/^gtk-icon-theme-name=.*/gtk-icon-theme-name=$icons/" "${gtk_settings[@]}" 2>/dev/null
-fi
+"$HOME/.local/bin/set_gtk" "$mode" "$accent" "$bg" "$icons"
 
 pkill -USR2 cava
 pkill -USR2 -x btop
