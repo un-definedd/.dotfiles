@@ -3,5 +3,5 @@
 mise_config_sha256={{ includeTemplate "dot_config/mise/config.toml.tmpl" . | sha256sum }}
 set -Eeuo pipefail
 PATH="$HOME/.local/bin:$PATH"
-mise install --yes
+mise install --yes || echo "warning: some mise tools failed to install; run 'mise install' to retry" >&2
 {{ end -}}

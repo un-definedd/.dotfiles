@@ -78,6 +78,7 @@ AppData/Roaming/flameshot
 
 {{- if not $arch }}
 .config/Code
+.config/brave-flags.conf
 .config/cava
 .config/fastfetch/assets
 .config/fastfetch/cat.ans

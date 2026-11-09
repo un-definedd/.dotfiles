@@ -35,7 +35,9 @@ awk -v theme="$theme" '
 		}
 		owned["wallpaper"] = owned["wallpaper_style"] = 1
 	}
+	/^timeout:/ { has_timeout = 1 }
 	!entries && /^\// {
+		if (!has_timeout) print "timeout: 1"
 		printf "%s", block
 		print "wallpaper: boot():/limine-bg.png"
 		print "wallpaper_style: stretched"
