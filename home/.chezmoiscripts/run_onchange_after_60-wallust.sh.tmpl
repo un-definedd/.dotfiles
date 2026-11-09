@@ -1,0 +1,14 @@
+{{ if and (eq .chezmoi.os "linux") (not .wsl) -}}
+{{- $sums := list -}}
+{{- range concat (glob (joinPath .chezmoi.sourceDir "dot_config/wallust/templates/*")) (glob (joinPath .chezmoi.sourceDir "dot_config/wallust/colorschemes/*.json")) (list (joinPath .chezmoi.sourceDir ".chezmoidata/wallust.yaml")) -}}
+{{-   $sums = append $sums (include . | sha256sum) -}}
+{{- end -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+wallust_sha256={{ join "" $sums | sha256sum }}
+theme=$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/theme" 2>/dev/null || echo gruvbox-material)
+scheme="$HOME/.config/wallust/colorschemes/$theme.json"
+[ -f "$scheme" ] || exit 0
+wallust cs "$scheme" -qs
+{{ end -}}

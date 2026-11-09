@@ -1,0 +1,15 @@
+{{ if eq .chezmoi.os "windows" -}}
+{{- $sums := list -}}
+{{- range concat (glob (joinPath .chezmoi.sourceDir "dot_config/wallust/templates/*")) (glob (joinPath .chezmoi.sourceDir "dot_config/wallust/colorschemes/*.json")) (list (joinPath .chezmoi.sourceDir ".chezmoidata/wallust.yaml")) -}}
+{{-   $sums = append $sums (include . | sha256sum) -}}
+{{- end -}}
+$ErrorActionPreference = 'Stop'
+
+$wallustSha256 = '{{ join "" $sums | sha256sum }}'
+$config = Join-Path $HOME '.config/wallust'
+$state = Join-Path $HOME '.local/state/theme'
+$theme = if (Test-Path -LiteralPath $state) { (Get-Content -LiteralPath $state -TotalCount 1).Trim() } else { 'gruvbox-material' }
+$scheme = Join-Path $config "colorschemes/$theme.json"
+if (-not (Test-Path -LiteralPath $scheme)) { exit 0 }
+wallust cs $scheme -s -q -d $config
+{{ end -}}
