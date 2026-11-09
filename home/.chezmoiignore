@@ -25,6 +25,7 @@ AppData/Roaming/nushell/zoxide.nu
 {{- $arch := and (eq .chezmoi.os "linux") (not .wsl) }}
 
 {{- if not $wsl }}
+.gradle
 .local/bin/wallust-sync
 .local/bin/code
 {{- end }}

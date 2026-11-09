@@ -1,0 +1,8 @@
+allprojects {
+    plugins.withId('eclipse') {
+        eclipse.classpath.file.whenMerged { classpath ->
+            def seen = [] as Set
+            classpath.entries.removeAll { it.kind == 'src' && !seen.add(it.path) }
+        }
+    }
+}
