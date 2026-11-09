@@ -41,6 +41,14 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
+		class = ".*nngceckbapebfimnlniiiahkandclblb.*",
+	},
+	float = true,
+	center = true,
+})
+
+hl.window_rule({
+	match = {
 		class = "^(Bitwarden)$",
 	},
 	size = "(monitor_w*0.55) (monitor_h*0.7)",
@@ -121,3 +129,4 @@ hl.window_rule({
 })
 hl.layer_rule({ match = { namespace = "selection" }, no_anim = true, animation = "none" })
 hl.layer_rule({ match = { namespace = "rofi" }, no_anim = true, animation = "none" })
+hl.layer_rule({ match = { namespace = "notifications" }, animation = "slide right" })

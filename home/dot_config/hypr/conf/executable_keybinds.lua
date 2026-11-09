@@ -106,14 +106,15 @@ local function frozenRegion(grimArgs, cmd)
 		)
 	)
 end
+local copyWithEdit = 'wl-copy --type image/png < "$f" && [ "$(notify-send -a Screenshot -i "$f" -A default=Edit "Screenshot copied" "Click to edit")" = default ] && satty -f "$f"'
 hl.bind("Print", screenshotFocused("grim -t ppm -o %s - | satty -f -"))
 hl.bind("SUPER + Print", frozenRegion("-t ppm", 'satty -f "$f"'))
 -- On laptop, cuz I don't have a ptrscr key :)
 hl.bind("SUPER + S", screenshotFocused("grim -t ppm -o %s - | satty -f -"))
 hl.bind("SUPER + SHIFT + S", frozenRegion("-t ppm", 'satty -f "$f"'))
 -- Just Copy screenshot to clipboard
-hl.bind(mainMod .. " + S", screenshotFocused("grim -l 1 -o %s - | wl-copy --type image/png"))
-hl.bind("CTRL + ALT + S", frozenRegion("-l 1", 'wl-copy --type image/png < "$f"'))
+hl.bind(mainMod .. " + S", screenshotFocused('f=$XDG_RUNTIME_DIR/screen-capture; grim -l 1 -o %s "$f" && ' .. copyWithEdit))
+hl.bind("CTRL + ALT + S", frozenRegion("-l 1", copyWithEdit))
 hl.bind(
 	"SUPER + O",
 	frozenRegion("-t png", 'tesseract "$f" stdout --psm 6 -l eng 2>/dev/null | wl-copy && notify-send "Text copied"')
