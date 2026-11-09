@@ -1,0 +1,21 @@
+return {
+	background = "{% if (background | red | int) + (background | green | int) + (background | blue | int) > 384 %}light{% else %}dark{% endif %}",
+	palette = {
+		base00 = "{{background}}",
+		base01 = "{{color0 | blend(background) | blend(background)}}",
+		base02 = "{{color0}}",
+		base03 = "{{color8}}",
+		base04 = "{{color8 | blend(foreground)}}",
+		base05 = "{{foreground}}",
+		base06 = "{{color7}}",
+		base07 = "{{color15}}",
+		base08 = "{{color1}}",
+		base09 = "{{color1 | blend(color3)}}",
+		base0A = "{{color3}}",
+		base0B = "{{color2}}",
+		base0C = "{{color6}}",
+		base0D = "{{color4}}",
+		base0E = "{{color5}}",
+		base0F = "{{color9}}",
+	},
+}

@@ -48,6 +48,7 @@ AppData
 .config/fd
 .config/lf
 .config/tmux
+.config/btop
 {{- end }}
 
 {{- if or $wsl (and $windows (eq .context "work")) }}

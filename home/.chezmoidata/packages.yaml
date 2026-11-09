@@ -47,6 +47,7 @@ packages:
       - mangohud
       - intellij-idea-community-edition
       - wallust
+      - yaru-icon-theme
       - ttf-jetbrains-mono-nerd
       - ttf-jetbrains-mono
       - ttf-nerd-fonts-symbols

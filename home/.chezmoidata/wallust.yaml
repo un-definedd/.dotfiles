@@ -14,6 +14,9 @@ wallust:
   - name: waybar
     template: css
     linux: .config/waybar/colors.css
+  - name: waybar-calendar
+    template: waybar-calendar.jsonc
+    linux: .config/waybar/calendar.jsonc
   - name: swaync
     template: css
     linux: .config/swaync/colors.css
@@ -50,6 +53,15 @@ wallust:
   - name: tmux
     template: tmux.conf
     linux: .config/tmux/wallust.conf
+    wsl: true
+  - name: btop
+    template: btop.theme
+    linux: .config/btop/themes/wallust.theme
+    wsl: true
+  - name: nvim
+    template: nvim.lua
+    linux: .cache/wallust/nvim.lua
+    windows: .cache/wallust/nvim.lua
     wsl: true
   - name: limine
     template: limine.conf
