@@ -81,7 +81,7 @@ widgets:
       blur: true
       round_corners: true
       round_corners_type: "small"
-      border_color: "#7c6f64"
+      border_color: "$env:YASB_POPUP_BORDER"
       alignment: "left"
       offset_left: 4
       offset_top: 0
@@ -164,7 +164,7 @@ widgets:
         blur: true
         round_corners: true
         round_corners_type: "small"
-        border_color: "#7c6f64"
+        border_color: "$env:YASB_POPUP_BORDER"
         alignment: "center"
         offset_top: 0
       callbacks:
@@ -195,7 +195,7 @@ widgets:
         show_holidays: true
         round_corners: true
         round_corners_type: "small"
-        border_color: "#7c6f64"
+        border_color: "$env:YASB_POPUP_BORDER"
         alignment: "center"
         offset_top: 0
         show_week_numbers: true
@@ -237,7 +237,7 @@ widgets:
         blur: true
         round_corners: true
         round_corners_type: "small"
-        border_color: "#7c6f64"
+        border_color: "$env:YASB_POPUP_BORDER"
         alignment: "center"
         direction: "down"
         offset_top: 0
@@ -308,7 +308,7 @@ widgets:
         blur: true
         round_corners: true
         round_corners_type: "small"
-        border_color: "#7c6f64"
+        border_color: "$env:YASB_POPUP_BORDER"
         alignment: "center"
         direction: "down"
         brightness_icon: "\ue706"
@@ -332,7 +332,7 @@ widgets:
         show_holidays: true
         round_corners: true
         round_corners_type: "small"
-        border_color: "#7c6f64"
+        border_color: "$env:YASB_POPUP_BORDER"
         alignment: "center"
         offset_top: 0
         show_week_numbers: true

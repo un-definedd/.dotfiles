@@ -20,8 +20,12 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 New-Item -ItemType Directory -Force -Path (Split-Path $state) | Out-Null
 Set-Content -LiteralPath $state -Value $Theme
 
-if (Get-Command yasbc -ErrorAction SilentlyContinue) {
-    yasbc reload | Out-Null
+if ((Get-Command yasbc -ErrorAction SilentlyContinue) -and (Get-Process yasb -ErrorAction SilentlyContinue)) {
+    yasbc stop | Out-Null
+    for ($i = 0; $i -lt 50 -and (Get-Process yasb -ErrorAction SilentlyContinue); $i++) {
+        Start-Sleep -Milliseconds 100
+    }
+    yasbc start --silent | Out-Null
 }
 
 & (Join-Path $PSScriptRoot 'set_wall.ps1')

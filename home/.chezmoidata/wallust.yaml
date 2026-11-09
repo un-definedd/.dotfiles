@@ -30,6 +30,15 @@ wallust:
   - name: yasb
     template: yasb.css
     windows: .config/yasb/wallust.css
+  - name: yasb-env
+    template: yasb.env
+    windows: .config/yasb/.env
+  - name: komorebi
+    template: komorebi.json
+    windows: .config/komorebi/komorebi.json
+  - name: komorebi-bar
+    template: komorebi.bar.json
+    windows: .config/komorebi/komorebi.bar.json
   - name: delta
     template: delta.gitconfig
     linux: .config/delta/wallust.gitconfig

@@ -16,8 +16,25 @@
   "border_implementation": "Komorebi",
   "unmanaged_window_operation_behaviour": "Op",
   "theme": {
-    "palette": "Base16",
-    "name": "GruvboxDarkMedium"
+    "palette": "Custom",
+    "colours": {
+      "base_00": "{{background}}",
+      "base_01": "{{color0 | blend(background) | blend(background)}}",
+      "base_02": "{{color0}}",
+      "base_03": "{{color8}}",
+      "base_04": "{{color8 | blend(foreground)}}",
+      "base_05": "{{foreground}}",
+      "base_06": "{{color7}}",
+      "base_07": "{{color15}}",
+      "base_08": "{{color1}}",
+      "base_09": "{{color1 | blend(color3)}}",
+      "base_0a": "{{color3}}",
+      "base_0b": "{{color2}}",
+      "base_0c": "{{color6}}",
+      "base_0d": "{{cursor}}",
+      "base_0e": "{{color5}}",
+      "base_0f": "{{color9}}"
+    }
   },
   "stackbar": {
     "height": 20,

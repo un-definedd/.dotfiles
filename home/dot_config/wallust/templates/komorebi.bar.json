@@ -1,12 +1,29 @@
 {
-  "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.35/schema.bar.json",
+  "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.bar.json",
   "monitor": 0,
   "font_family": "JetBrains Mono",
   "height": 30,
   "theme": {
-    "palette": "Base16",
-    "name": "GruvboxMaterialDarkMedium",
-    "accent": "Base0D"
+    "palette": "Custom",
+    "accent": "Base0D",
+    "colours": {
+      "base_00": "{{background}}",
+      "base_01": "{{color0 | blend(background) | blend(background)}}",
+      "base_02": "{{color0}}",
+      "base_03": "{{color8}}",
+      "base_04": "{{color8 | blend(foreground)}}",
+      "base_05": "{{foreground}}",
+      "base_06": "{{color7}}",
+      "base_07": "{{color15}}",
+      "base_08": "{{color1}}",
+      "base_09": "{{color1 | blend(color3)}}",
+      "base_0a": "{{color3}}",
+      "base_0b": "{{color2}}",
+      "base_0c": "{{color6}}",
+      "base_0d": "{{cursor}}",
+      "base_0e": "{{color5}}",
+      "base_0f": "{{color9}}"
+    }
   },
   "transparency_alpha": 255,
   "grouping": {
@@ -58,8 +75,8 @@
     {
       "Network": {
         "enable": false,
-        "show_total_data_transmitted": true,
-        "show_network_activity": true
+        "show_total_activity": true,
+        "show_activity": true
       }
     },
     {
