@@ -2,8 +2,8 @@
 
 if [ -z "$1" ]; then
 	echo "Enter a time"
-else
-	echo "$1 minutes" | lolcat
-	timer "$1"m
-	spd-say "Time over"
+	exit 1
 fi
+echo "$1 minutes"
+sleep "$1m"
+notify-send -u critical "Pomodoro" "Time over"

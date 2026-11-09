@@ -30,11 +30,11 @@ case "$(basename "$file" | tr '[:upper:]' '[:lower:]')" in
 	gs -q -o "$thumbnail" -sDEVICE=pngalpha -dLastPage=1 "$file" && image "$thumbnail"
 	;;
 *.ttf | *.otf | *.woff)
-	fontpreview -i "$file" -o "$thumbnail" && image "$thumbnail"
+	magick -size 800x500 xc:white -font "$file" -pointsize 48 -fill black -annotate +30+80 "ABCDEFGHIJKLM\nNOPQRSTUVWXYZ\nabcdefghijklm\nnopqrstuvwxyz\n1234567890" "$thumbnail" && image "$thumbnail"
 	;;
 *.jpg | *.jpeg | *.png | *.bmp | *.gif | *.webp | *.svg)
 	image "$file"
 	;;
-*) pistol "$file" ;;
+*) bat --color=always --style=plain --paging=never --line-range=:200 -- "$file" ;;
 esac
 {{- end }}
