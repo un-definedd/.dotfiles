@@ -27,14 +27,17 @@ $env.config.hooks.pre_prompt = $env.config.hooks.pre_prompt | append {
       let p = $env.WALLUST_PROMPT
       let dir = if ($env.PWD | str starts-with $nu.home-dir) { $env.PWD | str replace $nu.home-dir "~" } else { $env.PWD }
       let sep = $"(ansi reset)(ansi $p.separator)/(ansi reset)(ansi $p.path)"
-      let wsl = if ($env.WSL_DISTRO_NAME? | is-not-empty) { "[WSL] " } else { "" }
+      let wsl = if ($env.WSL_DISTRO_NAME? | is-not-empty) { $"(ansi ($p.wsl? | default $p.indicator))[WSL](ansi reset) " } else { "" }
       $"($wsl)(ansi $p.path)($dir | str replace --all "/" $sep)(ansi reset)"
     }
   }
 }
 
 alias et = exit
-alias ll = ls -l
+alias nls = ls
+alias ls = eza --icons --group-directories-first
+alias ll = eza -l --icons --git --group-directories-first
+alias la = eza -la --icons --git --group-directories-first
 alias lg = lazygit
 alias cat = bat
 alias v = nvim

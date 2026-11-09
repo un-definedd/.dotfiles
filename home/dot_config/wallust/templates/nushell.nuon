@@ -3,6 +3,7 @@
     path: {fg: "{{cursor}}", attr: b}
     separator: {fg: "{{color8}}"}
     indicator: {fg: "{{color6}}", attr: b}
+    wsl: {fg: "{{color5}}", attr: b}
   }
   color_config: {
     header: {fg: "{{cursor}}", attr: b}

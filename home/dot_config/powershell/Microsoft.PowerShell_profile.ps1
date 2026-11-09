@@ -113,13 +113,16 @@ Set-Alias -Name mkd -Value New-Dir
 
 ${function:admin} = { Start-Process wezterm-gui -Verb runAs }
 ${function:betterCat} = { bat -p $args }
-${function:ll} = { eza -l --icons $args }
+${function:ezaLs} = { eza --icons --group-directories-first $args }
+${function:ll} = { eza -l --icons --git --group-directories-first $args }
+${function:la} = { eza -la --icons --git --group-directories-first $args }
 ${function:open} = { explorer $args }
 ${function:touch} = { New-Item $args }
 ${function:Set-ParentLocation} = { Set-Location .. }
 ${function:gs} = { git status }
 
 Set-Alias -Name cat -Value betterCat -Force
+Set-Alias -Name ls -Value ezaLs -Force -Option AllScope
 Set-Alias -Name copy -Value clip -Force -Option AllScope
 Set-Alias -Name lg -Value lazygit
 Set-Alias -Name g -Value git
