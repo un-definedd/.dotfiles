@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-pick=$(cliphist list | rofi -dmenu -i -no-show-icons -p "󰅍" -display-columns 2 -kb-delete-entry "" -kb-custom-1 "shift+Delete" \
+pick=$(cliphist list | rofi -dmenu -sync -i -no-show-icons -p "󰅍" -display-columns 2 -kb-delete-entry "" -kb-custom-1 "shift+Delete" \
 	-theme "$HOME/.config/rofi/config/menu.rasi")
 case $? in
 0) cliphist decode <<<"$pick" | wl-copy ;;

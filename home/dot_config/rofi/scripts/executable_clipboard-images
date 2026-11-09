@@ -15,5 +15,5 @@ done
 pick=$(while read -r id; do
 	[ -f "$thumbs/$id.png" ] || cliphist decode "$id" | magick - -thumbnail '320x320>' "$thumbs/$id.png"
 	printf '%s\0icon\x1f%s\n' "$id" "$thumbs/$id.png"
-done <<<"$ids" | rofi -dmenu -show-icons -theme "$HOME/.config/rofi/config/clipboard-images.rasi") || exit 0
+done <<<"$ids" | rofi -dmenu -sync -show-icons -theme "$HOME/.config/rofi/config/clipboard-images.rasi") || exit 0
 cliphist decode "$pick" | wl-copy

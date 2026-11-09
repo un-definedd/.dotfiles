@@ -2,6 +2,7 @@
 
 theme=$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/theme" 2>/dev/null)
 dir="$HOME/.local/share/wallpapers/${theme:-none}"
+thumbs="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-thumbs/${theme:-none}"
 current=$(awww query | sed -n '1s/.*image: //p')
 random="󰒝 random"
 
@@ -9,10 +10,19 @@ wall="$1"
 if [ "$wall" = --pick ]; then
 	walls=$(fd -t f . "$dir" 2>/dev/null | sort)
 	row=$(grep -nxF "$current" <<<"$walls" | cut -d: -f1)
+	mkdir -p "$thumbs"
+	while read -r f; do
+		[ -n "$f" ] || continue
+		thumb="$thumbs/${f##*/}.jpg"
+		if [ ! -f "$thumb" ] || [ "$f" -nt "$thumb" ]; then
+			magick -define jpeg:size=512x512 "$f" -thumbnail '256x256>' "$thumb" &
+		fi
+	done <<<"$walls"
+	wait
 	wall=$({
 		echo "$random"
 		while read -r f; do
-			[ -n "$f" ] && printf '%s\0icon\x1f%s\n' "$(basename "$f")" "$f"
+			[ -n "$f" ] && printf '%s\0icon\x1f%s\n' "${f##*/}" "$thumbs/${f##*/}.jpg"
 		done <<<"$walls"
 	} | rofi -dmenu -i -p "󰸉" -selected-row "${row:-0}" -theme "$HOME/.config/rofi/config/wall-picker.rasi")
 	[ -n "$wall" ] || exit 0
