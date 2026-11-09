@@ -10,6 +10,9 @@
       "custom/separator",
       "battery",
       "custom/separator",
+      "network#wlan",
+      "network#active",
+      "bluetooth",
       "tray"
     ]
   },

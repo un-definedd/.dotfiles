@@ -98,6 +98,8 @@ packages:
       - gtk-layer-shell
       - network-manager-applet
       - blueman
+      - impala
+      - bluetui
       - kdeconnect
       - tailscale
       - syncthing

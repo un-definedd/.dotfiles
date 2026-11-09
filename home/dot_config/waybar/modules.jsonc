@@ -116,6 +116,41 @@
     "on-click": "$HOME/.config/waybar/scripts/brightness popup laptop",
     "tooltip": false
   },
+  "network#wlan": {
+    "interface": "wl*",
+    "interval": 5,
+    "format-wifi": "{icon}",
+    "format-linked": "󰤮",
+    "format-disconnected": "󰤮",
+    "format-disabled": "󰤭",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "tooltip-format-wifi": "{essid} {signalStrength}% {ipaddr}",
+    "tooltip-format-disconnected": "Wi-Fi disconnected",
+    "tooltip-format-disabled": "Wi-Fi off",
+    "on-click": "wezterm start --class impala -- impala"
+  },
+  "network#active": {
+    "interval": 5,
+    "format-wifi": "{essid}",
+    "format-ethernet": "󰈀 {ifname}",
+    "format-linked": "",
+    "format-disconnected": "",
+    "format-disabled": "",
+    "tooltip-format-wifi": "{essid} {signalStrength}% {ipaddr}",
+    "tooltip-format-ethernet": "{ifname} {ipaddr}",
+    "on-click": "wezterm start --class impala -- impala"
+  },
+  "bluetooth": {
+    "format": "󰂯",
+    "format-on": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱 {num_connections}",
+    "tooltip-format": "{controller_alias}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "wezterm --config-file ~/.config/wezterm/tui.lua start --always-new-process --class bluetui -- bluetui"
+  },
   "tray": {
     "icon-size": 16,
     "spacing": 10

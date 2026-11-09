@@ -17,6 +17,9 @@ wallust:
   - name: mako
     template: mako
     linux: .config/mako/colors
+  - name: impala
+    template: impala.toml
+    linux: .config/impala/config.toml
   - name: rofi
     template: rofi.rasi
     linux: .config/rofi/wallust.rasi

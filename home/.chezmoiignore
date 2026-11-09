@@ -92,6 +92,7 @@ AppData/Roaming/flameshot
 .config/satty
 .config/hypr
 .config/mako
+.config/wezterm/tui.lua
 .config/voxtype
 .config/waybar
 .config/hyprdynamicmonitors

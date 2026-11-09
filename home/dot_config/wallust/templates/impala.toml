@@ -1,0 +1,8 @@
+[theme]
+background = "{{color0}}"
+border = "{{cursor}}"
+text_color = "{{foreground}}"
+hidden_color = "{{color8}}"
+info_color = "{{color2}}"
+warning_color = "{{color3}}"
+error_color = "{{color1}}"

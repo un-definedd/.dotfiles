@@ -6,20 +6,6 @@ hl.window_rule({
 	workspace = "10",
 })
 
-hl.window_rule({
-	match = {
-		class = "nm-connection-editor",
-	},
-	float = true,
-})
-
-hl.window_rule({
-	match = {
-		class = "blueman-manager",
-	},
-	workspace = "10",
-})
-
 -- Apps that need to float
 hl.window_rule({
 	match = {
@@ -39,7 +25,7 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
-		class = "^(wiremix)$",
+		class = "^(wiremix|impala|bluetui)$",
 	},
 	float = true,
 	size = "(monitor_w*0.5) (monitor_h*0.55)",
