@@ -5,6 +5,7 @@ dir="$HOME/.local/share/wallpapers/${theme:-none}"
 thumbs="${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-thumbs/${theme:-none}"
 current=$(awww query | sed -n '1s/.*image: //p')
 random="󰒝 random"
+saved="${XDG_STATE_HOME:-$HOME/.local/state}/wallpapers/${theme:-none}"
 
 wall="$1"
 if [ "$wall" = --pick ]; then
@@ -29,6 +30,11 @@ if [ "$wall" = --pick ]; then
 	[ "$wall" = "$random" ] || wall="$dir/$wall"
 fi
 
+if [ -z "$wall" ] && [ -f "$saved" ]; then
+	wall=$(<"$saved")
+	[ -f "$wall" ] || wall=
+fi
+
 if [ -z "$wall" ] || [ "$wall" = "$random" ]; then
 	wall=$(fd -t f . "$dir" 2>/dev/null | grep -vxF "$current" | shuf -n 1)
 fi
@@ -45,4 +51,7 @@ if [ ! -f "$wall" ]; then
 fi
 
 awww img "$wall" --transition-type=fade --transition-fps=144 --transition-duration=2
-ln -sf "$(realpath "$wall")" "$HOME/.cache/wallpaper"
+wall=$(realpath "$wall")
+ln -sf "$wall" "$HOME/.cache/wallpaper"
+mkdir -p "${saved%/*}"
+printf '%s\n' "$wall" >"$saved"

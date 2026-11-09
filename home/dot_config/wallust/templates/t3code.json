@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "Wallust",
+  "appearance": "{% if (background | red | int) + (background | green | int) + (background | blue | int) > 384 %}light{% else %}dark{% endif %}",
+  "canvas": "{{background}}",
+  "accent": "{{cursor}}",
+  "colors": {
+    "chrome": "{{background}}",
+    "toolbar": "{{background}}",
+    "toolbarForeground": "{{foreground}}",
+    "toolbarBorder": "{{color8 | blend(background)}}",
+
+    "text": "{{foreground}}",
+    "border": "{{color8 | blend(background)}}",
+    "focus": "{{cursor}}",
+
+    "sidebar": "{{background | darken(0.04)}}",
+    "sidebarForeground": "{{foreground}}",
+    "sidebarBorder": "{{color8 | blend(background)}}",
+    "sidebarRowHover": "{{color0 | blend(background)}}",
+    "sidebarRowActive": "{{cursor | blend(background) | blend(background) | blend(background)}}",
+    "sidebarRowSelected": "{{color0}}",
+
+    "error": "{{ "#F85149" | blend(foreground) | blend("#F85149") }}",
+    "warning": "{{ "#D29922" | blend(foreground) | blend("#D29922") }}",
+
+    "codeBackground": "{{background | darken(0.04)}}",
+    "codeForeground": "{{foreground}}",
+
+    "terminalBackground": "{{background}}",
+    "terminalForeground": "{{foreground}}",
+    "terminalCursor": "{{cursor}}",
+    "terminalSelection": "{{color0}}",
+    "terminalScrollbar": "{{color8 | blend(background)}}",
+    "terminalScrollbarHover": "{{color8}}"
+  }
+}

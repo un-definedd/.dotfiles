@@ -85,3 +85,6 @@ wallust:
   - name: limine
     template: limine.conf
     linux: .config/limine/theme.conf
+  - name: t3code
+    template: t3code.json
+    linux: .t3/userdata/themes/wallust.json
