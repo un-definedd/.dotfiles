@@ -1,6 +1,7 @@
 foregroundCol = "{{foreground}}"
 backgroundCol = "{{background}}"
-dimCol = "{{color8}}"
+activeBorderCol = "{{cursor | blend(background)}}"
+borderCol = "{{foreground | blend(background) | blend(background)}}"
 color0 = "{{color0}}"
 color1 = "{{color1}}"
 color2 = "{{color2}}"

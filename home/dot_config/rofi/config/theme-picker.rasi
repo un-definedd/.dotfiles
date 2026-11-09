@@ -14,7 +14,7 @@ window {
     width: 840px;
     padding: 0;
     border: 1px solid;
-    border-color: @dim;
+    border-color: @border-soft;
     border-radius: 10px;
     background-color: @background;
 }
@@ -32,7 +32,7 @@ inputbar {
     border-radius: 8px;
     background-color: @alternate-normal-background;
     border: 1px solid;
-    border-color: @dim;
+    border-color: @border-soft;
     children: [ prompt, entry ];
 }
 
@@ -63,7 +63,7 @@ listview {
 scrollbar {
     width: 3px;
     handle-width: 3px;
-    handle-color: @dim;
+    handle-color: @border-soft;
     border-radius: 3px;
     background-color: transparent;
 }
@@ -87,8 +87,8 @@ element normal.active, element alternate.active {
 }
 
 element selected.normal {
-    background-color: @accent;
-    text-color: @background;
+    background-color: @selected-tint;
+    text-color: @foreground;
 }
 
 element selected.active {

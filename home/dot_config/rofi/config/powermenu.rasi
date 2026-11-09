@@ -11,7 +11,7 @@ configuration {
     font: "JetBrainsMono Nerd Font 14";
     text-color: @foreground;
     background-color: transparent;
-    border-color: @dim;
+    border-color: @border-soft;
 }
 
 window {

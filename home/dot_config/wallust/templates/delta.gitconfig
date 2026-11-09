@@ -12,4 +12,4 @@
     line-numbers-plus-style = "{{color8}}"
     file-style = "{{cursor}}" bold
     file-decoration-style = "{{cursor}}" ul
-    hunk-header-decoration-style = "{{color8}}" box
+    hunk-header-decoration-style = "{{foreground | blend(background) | blend(background)}}" box

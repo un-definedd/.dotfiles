@@ -6,6 +6,8 @@
     overlay: {{background}}B3;
     surface-alpha: {{background}}4D;
     selected: @accent;
+    border-soft: {{foreground | blend(background) | blend(background)}};
+    selected-tint: {{cursor | blend(background) | blend(background) | blend(cursor | blend(background) | blend(background) | blend(background))}};
 
     normal-background: @background;
     normal-foreground: @foreground;
@@ -29,7 +31,7 @@
     selected-urgent-foreground: @background;
 
     background-color: @background;
-    border-color: @dim;
+    border-color: @border-soft;
     spacing: 2;
 }
 

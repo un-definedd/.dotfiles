@@ -8,7 +8,7 @@
   color_config: {
     header: {fg: "{{cursor}}", attr: b}
     row_index: {fg: "{{color8}}", attr: b}
-    separator: "{{color8}}"
+    separator: "{{foreground | blend(background) | blend(background)}}"
     hints: "{{color8}}"
     empty: "{{color8}}"
     bool: "{{color8}}"

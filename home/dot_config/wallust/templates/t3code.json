@@ -8,15 +8,15 @@
     "chrome": "{{background}}",
     "toolbar": "{{background}}",
     "toolbarForeground": "{{foreground}}",
-    "toolbarBorder": "{{color8 | blend(background)}}",
+    "toolbarBorder": "{{foreground | blend(background) | blend(background)}}",
 
     "text": "{{foreground}}",
-    "border": "{{color8 | blend(background)}}",
+    "border": "{{foreground | blend(background) | blend(background)}}",
     "focus": "{{cursor}}",
 
     "sidebar": "{{background | darken(0.04)}}",
     "sidebarForeground": "{{foreground}}",
-    "sidebarBorder": "{{color8 | blend(background)}}",
+    "sidebarBorder": "{{foreground | blend(background) | blend(background)}}",
     "sidebarRowHover": "{{color0 | blend(background)}}",
     "sidebarRowActive": "{{cursor | blend(background) | blend(background) | blend(background)}}",
     "sidebarRowSelected": "{{color0}}",
@@ -31,7 +31,7 @@
     "terminalForeground": "{{foreground}}",
     "terminalCursor": "{{cursor}}",
     "terminalSelection": "{{color0}}",
-    "terminalScrollbar": "{{color8 | blend(background)}}",
+    "terminalScrollbar": "{{foreground | blend(background) | blend(background)}}",
     "terminalScrollbarHover": "{{color8}}"
   }
 }
