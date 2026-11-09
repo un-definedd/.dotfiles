@@ -2,7 +2,7 @@
 # Reloaded each time the palette opens; a hotkey change needs a restart.
 
 # Was the AutoHotkey palette's key in komorebi.ahk.
-hotkey = "alt+shift+p"
+hotkey = "alt+p"
 
 # "windows": every open window, then the apps below that aren't running.
 # "pinned": only the apps below. `win-picker toggle pinned` (or `windows`)
