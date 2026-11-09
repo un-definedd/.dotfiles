@@ -96,6 +96,7 @@ AppData/Roaming/flameshot
 .config/mako
 .config/wezterm/tui.lua
 .config/voxtype
+.config/wireplumber
 .config/waybar
 .config/hyprdynamicmonitors
 .config/xdg-desktop-portal
