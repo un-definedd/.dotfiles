@@ -95,6 +95,9 @@ def o [target: string = "."] {
   }
 }
 
-source ($nu.default-config-dir | path join zoxide.nu)
+def --env z [directory?: path] { if $directory == null { cd } else { cd $directory } }
+const zoxide_file = $nu.default-config-dir | path join zoxide.nu
+const zoxide_source = if ($zoxide_file | path exists) { $zoxide_file } else { null }
+source $zoxide_source
 
 alias cd = z
