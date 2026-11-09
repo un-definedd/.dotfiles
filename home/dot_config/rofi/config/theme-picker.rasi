@@ -11,7 +11,7 @@ configuration {
 }
 
 window {
-    width: 1120px;
+    width: 840px;
     padding: 0;
     border: 1px solid;
     border-color: @dim;
@@ -50,11 +50,11 @@ entry {
 
 listview {
     lines: 2;
-    columns: 4;
+    columns: 2;
     flow: horizontal;
     fixed-height: true;
     scrollbar: true;
-    spacing: 10px;
+    spacing: 18px;
     border: 0;
     padding: 0;
     background-color: transparent;
@@ -70,8 +70,8 @@ scrollbar {
 
 element {
     orientation: vertical;
-    padding: 8px;
-    spacing: 6px;
+    padding: 12px;
+    spacing: 10px;
     border-radius: 8px;
     background-color: transparent;
 }
@@ -97,7 +97,7 @@ element selected.active {
 }
 
 element-icon {
-    size: 240px;
+    size: 360px;
     background-color: transparent;
 }
 
