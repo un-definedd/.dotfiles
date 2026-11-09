@@ -80,6 +80,8 @@ hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("~/.config/scripts/toggle_laptop_di
 hl.bind("xf86audiomicmute", hl.dsp.exec_cmd("pamixer --default-source -t"))
 hl.bind("SUPER + M", hl.dsp.exec_cmd("pamixer --default-source -t"))
 hl.bind("SUPER + A", hl.dsp.exec_cmd("wezterm start --class wiremix -- wiremix -v input"))
+hl.bind("SUPER + B", hl.dsp.exec_cmd("wezterm --config-file ~/.config/wezterm/tui.lua start --always-new-process --class bluetui -- bluetui"))
+hl.bind("SUPER + N", hl.dsp.exec_cmd("wezterm start --class impala -- impala"))
 
 -- Toggle touchpad
 local touchpad = "elan1205:00-04f3:30e9-touchpad"
