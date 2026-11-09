@@ -1,8 +1,14 @@
-allprojects {
-    plugins.withId('eclipse') {
-        eclipse.classpath.file.whenMerged { classpath ->
-            def seen = [] as Set
-            classpath.entries.removeAll { it.kind == 'src' && !seen.add(it.path) }
+if (gradle.startParameter.taskNames.isEmpty()) {
+    gradle.projectsEvaluated {
+        gradle.rootProject.allprojects { p ->
+            def sourceSets = p.extensions.findByName('sourceSets')
+            def main = sourceSets?.findByName('main')
+            if (main == null) return
+            def mainDirs = main.java.srcDirs + main.resources.srcDirs
+            sourceSets.findAll { it != main }.each { s ->
+                s.java.srcDirs = s.java.srcDirs - mainDirs
+                s.resources.srcDirs = s.resources.srcDirs - mainDirs
+            }
         }
     }
 }
