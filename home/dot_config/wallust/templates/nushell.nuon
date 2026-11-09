@@ -9,7 +9,7 @@
     header: {fg: "{{cursor}}", attr: b}
     row_index: {fg: "{{color8}}", attr: b}
     separator: "{{foreground | blend(background) | blend(background)}}"
-    hints: "{{color8}}"
+    hints: "{{foreground | blend(background)}}"
     empty: "{{color8}}"
     bool: "{{color8}}"
     datetime: "{{color6}}"
