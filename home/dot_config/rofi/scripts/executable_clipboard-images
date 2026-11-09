@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+thumbs="${XDG_CACHE_HOME:-$HOME/.cache}/cliphist/thumbs"
+mkdir -p "$thumbs"
+ids=$(cliphist list | awk -F'\t' '$2 ~ /^\[\[ binary data .* (png|jpe?g|webp|bmp) /{print $1}')
+if [ -z "$ids" ]; then
+	notify-send "Clipboard" "No images in history"
+	exit 0
+fi
+for f in "$thumbs"/*.png; do
+	[ -e "$f" ] || continue
+	id=${f##*/}
+	grep -qx "${id%.png}" <<<"$ids" || rm -f "$f"
+done
+pick=$(while read -r id; do
+	[ -f "$thumbs/$id.png" ] || cliphist decode "$id" | magick - -thumbnail '320x320>' "$thumbs/$id.png"
+	printf '%s\0icon\x1f%s\n' "$id" "$thumbs/$id.png"
+done <<<"$ids" | rofi -dmenu -show-icons -theme "$HOME/.config/rofi/config/clipboard-images.rasi") || exit 0
+cliphist decode "$pick" | wl-copy

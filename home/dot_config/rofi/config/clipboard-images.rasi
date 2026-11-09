@@ -1,0 +1,29 @@
+@import "~/.config/rofi/config/menu.rasi"
+
+window {
+    width: 75%;
+}
+
+mainbox {
+    children: [ message, listview ];
+}
+
+listview {
+    columns: 4;
+    lines: 2;
+    fixed-columns: true;
+    spacing: 10px;
+    flow: horizontal;
+}
+
+element {
+    orientation: vertical;
+    padding: 8px;
+    children: [ element-icon ];
+}
+
+element-icon {
+    size: 300px;
+    margin: 0;
+    horizontal-align: 0.5;
+}

@@ -1,134 +1,63 @@
-/*****----- Configuration -----*****/
-configuration {
-    show-icons:                 false;
-}
-
 @import "~/.config/rofi/wallust.rasi"
 
-/*
-USE_BUTTONS=YES
-*/
+configuration {
+    show-icons: false;
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
 
-/*****----- Main Window -----*****/
+* {
+    font: "JetBrainsMono Nerd Font 14";
+    text-color: @foreground;
+    background-color: transparent;
+    border-color: @dim;
+}
+
 window {
-    /* properties for window widget */
-    transparency:                "real";
-    location:                    east;
-    anchor:                      east;
-    fullscreen:                  false;
-    width:                       95px;
-    x-offset:                    -20px;
-    y-offset:                    0px;
-
-    /* properties for all widgets */
-    enabled:                     true;
-    margin:                      0px;
-    padding:                     0px;
-    border:                      0px solid;
-    border-radius:               0px;
-    border-color:                @selected;
-    cursor:                      "default";
-    background-color:            transparent;
+    fullscreen: true;
+    padding: 0;
+    border: 0;
+    background-color: @overlay;
 }
 
-/*****----- Main Box -----*****/
 mainbox {
-    enabled:                     true;
-    spacing:                     15px;
-    margin:                      0px;
-    padding:                     0px;
-    border:                      0px solid;
-    border-radius:               0px;
-    background-color:            transparent;
-    children:                    [ "listview" ];
+    padding: 40% 25%;
+    children: [ listview ];
 }
 
-/*****----- Inputbar -----*****/
-inputbar {
-    enabled:                     true;
-    spacing:                     15px;
-    margin:                      0px;
-    padding:                     0px;
-    border:                      0px;
-    border-radius:               0px;
-    background-color:            transparent;
-    children:                    [ "textbox-prompt-colon", "prompt"];
-}
-
-dummy {
-    background-color:            transparent;
-}
-
-textbox-prompt-colon {
-    enabled:                     true;
-    expand:                      false;
-    str:                         "";
-    padding:                     12px 16px;
-    border-radius:               0px;
-}
-prompt {
-    enabled:                     true;
-    padding:                     12px;
-    border-radius:               0px;
-}
-
-/*****----- Message -----*****/
-message {
-    enabled:                     true;
-    margin:                      0px;
-    padding:                     15px;
-    border:                      0px solid;
-    border-radius:               100%;
-}
-textbox {
-    vertical-align:              0.5;
-    horizontal-align:            0.5;
-    blink:                       true;
-    markup:                      true;
-}
-error-message {
-    padding:                     12px;
-    border:                      0px solid;
-    border-radius:               0px;
-}
-
-/*****----- Listview -----*****/
 listview {
-    enabled:                     true;
-    columns:                     1;
-    lines:                       5;
-    cycle:                       true;
-    dynamic:                     true;
-    scrollbar:                   false;
-    layout:                      vertical;
-    reverse:                     false;
-    fixed-height:                false;
-    fixed-columns:               true;
-
-    spacing:                     15px;
-    margin:                      0px;
-    padding:                     0px;
-    border:                      0px solid;
-    border-radius:               0px;
-    background-color:            transparent;
-    cursor:                      "default";
+    columns: 4;
+    lines: 1;
+    fixed-height: true;
+    fixed-columns: true;
+    spacing: 20px;
+    scrollbar: false;
+    border: 0;
+    padding: 0;
+    cycle: true;
 }
 
-/*****----- Elements -----*****/
 element {
-    enabled:                     true;
-    spacing:                     0px;
-    margin:                      0px;
-    padding:                     25px;
-    border:                      0px solid;
-    border-radius:               100%;
-    cursor:                      pointer;
+    orientation: vertical;
+    padding: 36px 0;
+    border: 1px solid;
+    border-radius: 20px;
+    background-color: @surface-alpha;
+    cursor: pointer;
 }
+
+element selected.normal {
+    border: 3px solid;
+    border-color: @accent;
+    text-color: @accent;
+    background-color: @overlay;
+}
+
 element-text {
-    font:                        "JetBrains Mono Nerd Font 20";
-    background-color:            transparent;
-    text-color:                  inherit;
-    cursor:                      inherit;
-    vertical-align:              0.5;
-    horizontal-align:            0.5;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    text-color: inherit;
+    background-color: transparent;
+    cursor: inherit;
 }

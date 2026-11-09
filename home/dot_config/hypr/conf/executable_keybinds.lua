@@ -34,12 +34,14 @@ hl.bind("SUPER + C", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/set_theme
 
 -- Launchers
 local rofiScriptDir = "~/.config/rofi/scripts/"
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("vicinae toggle"))
-hl.bind("SUPER + E", hl.dsp.exec_cmd("wlogout --buttons-per-row 4 -c 20 --margin 400 -p layer-shell"))
-hl.bind("SUPER + V", hl.dsp.exec_cmd("vicinae cmd launch clipboard:history"))
-hl.bind(mainMod .. " + U", hl.dsp.exec_cmd("vicinae cmd launch clipboard:history"))
-hl.bind("SUPER + R", hl.dsp.exec_cmd(rofiScriptDir .. "/hyprland_profiles"))
-hl.bind("SUPER + Period", hl.dsp.exec_cmd("vicinae cmd launch core:search-emojis"))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("rofi -show drun -theme ~/.config/rofi/config/menu.rasi"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd(rofiScriptDir .. "powermenu"))
+hl.bind("SUPER + V", hl.dsp.exec_cmd(rofiScriptDir .. "clipboard"))
+hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(rofiScriptDir .. "clipboard"))
+hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd(rofiScriptDir .. "clipboard-images"))
+hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd(rofiScriptDir .. "clipboard-images"))
+hl.bind("SUPER + K", hl.dsp.exec_cmd("rofi -show calc -modi calc:" .. os.getenv("HOME") .. "/.config/rofi/scripts/calc -no-show-icons -theme ~/.config/rofi/config/menu.rasi"))
+hl.bind("SUPER + R", hl.dsp.exec_cmd(rofiScriptDir .. "hyprland_profiles"))
 
 -- Dictation
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("voxtype record toggle"))

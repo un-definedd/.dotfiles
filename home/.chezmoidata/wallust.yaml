@@ -8,9 +8,6 @@ wallust:
   - name: cava
     template: cava
     linux: .config/cava/config
-  - name: wlogout
-    template: css
-    linux: .config/wlogout/colors.css
   - name: waybar
     template: css
     linux: .config/waybar/colors.css

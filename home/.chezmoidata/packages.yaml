@@ -62,9 +62,9 @@ packages:
       - hyprdynamicmonitors-bin
       - waybar
       - mako
-      - wlogout
       - rofi
-      - vicinae-bin
+      - cliphist
+      - libqalculate
       - satty
       - wev
       - wayland-protocols

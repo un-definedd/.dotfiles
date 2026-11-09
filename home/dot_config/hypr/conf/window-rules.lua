@@ -134,4 +134,4 @@ hl.window_rule({
 	no_focus = true,
 })
 hl.layer_rule({ match = { namespace = "selection" }, no_anim = true, animation = "none" })
-hl.layer_rule({ match = { namespace = "vicinae" }, no_anim = true, animation = "none" })
+hl.layer_rule({ match = { namespace = "rofi" }, no_anim = true, animation = "none" })

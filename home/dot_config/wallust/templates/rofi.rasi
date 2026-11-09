@@ -3,6 +3,8 @@
     foreground: {{foreground}};
     accent: {{cursor}};
     dim: {{color8}};
+    overlay: {{background}}B3;
+    surface-alpha: {{background}}4D;
     selected: @accent;
 
     normal-background: @background;

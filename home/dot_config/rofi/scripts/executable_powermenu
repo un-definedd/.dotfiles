@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+rows=(
+	"<span size='300%'>⏻</span>
+Shutdown"
+	"<span size='300%'>󰜉</span>
+Reboot"
+	"<span size='300%'>󰍃</span>
+Logout"
+	"<span size='300%'>󰤄</span>
+Suspend"
+)
+choice=$(IFS="|"; printf '%s' "${rows[*]}" | rofi -dmenu -sep "|" -markup-rows -format i -eh 5 -selected-row 0 \
+	-theme "$HOME/.config/rofi/config/powermenu.rasi")
+
+case $choice in
+0) systemctl poweroff ;;
+1) systemctl reboot ;;
+2) hyprctl dispatch 'hl.dsp.exit()' ;;
+3) systemctl suspend ;;
+esac
