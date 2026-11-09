@@ -43,6 +43,7 @@ AppData
 {{- end }}
 
 {{- if not (eq .chezmoi.os "linux") }}
+.t3
 .config/zed
 .local/bin/gw
 .config/nushell

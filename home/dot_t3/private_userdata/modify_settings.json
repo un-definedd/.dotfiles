@@ -1,0 +1,12 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $current := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $current = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- if eq (get $current "defaultTheme") "wallust" -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{-   $_ := set $current "defaultTheme" "wallust" -}}
+{{-   $_ := set $current "defaultThemeSetAt" (dateInZone "2006-01-02T15:04:05.000Z" now "UTC") -}}
+{{ $current | toPrettyJson "  " }}
+{{ end -}}

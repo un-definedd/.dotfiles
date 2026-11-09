@@ -20,6 +20,10 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 New-Item -ItemType Directory -Force -Path (Split-Path $state) | Out-Null
 Set-Content -LiteralPath $state -Value $Theme
 
+if (Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss' -ErrorAction SilentlyContinue) {
+    Start-Process wsl.exe -ArgumentList '--exec', 'sh', '-c', '$HOME/.local/bin/wallust-sync' -WindowStyle Hidden
+}
+
 if ((Get-Command yasbc -ErrorAction SilentlyContinue) -and (Get-Process yasb -ErrorAction SilentlyContinue)) {
     yasbc stop | Out-Null
     for ($i = 0; $i -lt 50 -and (Get-Process yasb -ErrorAction SilentlyContinue); $i++) {
