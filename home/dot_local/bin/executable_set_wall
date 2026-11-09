@@ -38,5 +38,11 @@ if [ -z "$wall" ]; then
 	exit 1
 fi
 
+[ -f "$wall" ] || [ ! -f "$dir/$wall" ] || wall="$dir/$wall"
+if [ ! -f "$wall" ]; then
+	echo "Wallpaper not found: $wall" >&2
+	exit 1
+fi
+
 awww img "$wall" --transition-type=fade --transition-fps=144 --transition-duration=2
 ln -sf "$(realpath "$wall")" "$HOME/.cache/wallpaper"

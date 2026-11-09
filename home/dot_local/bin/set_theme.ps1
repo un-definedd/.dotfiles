@@ -1,4 +1,4 @@
-param([string]$Theme)
+param([string]$Theme, [string]$Wallpaper)
 $ErrorActionPreference = 'Stop'
 
 $config = Join-Path $HOME '.config/wallust'
@@ -28,4 +28,4 @@ if ((Get-Command yasbc -ErrorAction SilentlyContinue) -and (Get-Process yasb -Er
     yasbc start --silent | Out-Null
 }
 
-& (Join-Path $PSScriptRoot 'set_wall.ps1')
+& (Join-Path $PSScriptRoot 'set_wall.ps1') $Wallpaper

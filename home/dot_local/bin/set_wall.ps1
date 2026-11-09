@@ -1,26 +1,18 @@
-param([string]$Path, [switch]$Pick)
+param([string]$Path)
 $ErrorActionPreference = 'Stop'
 
 $theme = Get-Content (Join-Path $HOME '.local/state/theme') -ErrorAction SilentlyContinue
 $dir = Join-Path $HOME ".local/share/wallpapers/$theme"
-$walls = @()
-if ($theme -and (Test-Path -LiteralPath $dir)) {
-    $walls = @(Get-ChildItem -LiteralPath $dir -File | Sort-Object Name)
-}
-$random = 'random'
-
-if ($Pick -or $Path -eq '--pick') {
-    $Path = @($random) + @($walls | ForEach-Object Name) | fzf --height 40% --reverse --prompt 'wallpaper> '
-    if (-not $Path) { exit 0 }
-    $Path = if ($Path -eq $random) { '' } else { Join-Path $dir $Path }
-}
-
 if (-not $Path) {
-    $Path = $walls | Get-Random | ForEach-Object FullName
+    if ($theme -and (Test-Path -LiteralPath $dir)) {
+        $Path = Get-ChildItem -LiteralPath $dir -File | Get-Random | ForEach-Object FullName
+    }
     if (-not $Path) {
         [Console]::Error.WriteLine("No wallpapers for theme '$theme' in $dir")
         exit 1
     }
+} elseif (-not (Test-Path -LiteralPath $Path -PathType Leaf) -and (Test-Path -LiteralPath (Join-Path $dir $Path) -PathType Leaf)) {
+    $Path = Join-Path $dir $Path
 }
 if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
     [Console]::Error.WriteLine("Wallpaper not found: $Path")
