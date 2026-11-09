@@ -1,7 +1,7 @@
 @import "~/.config/rofi/wallust.rasi"
 
 configuration {
-    show-icons: false;
+    show-icons: true;
 }
 
 * {
@@ -11,7 +11,7 @@ configuration {
 }
 
 window {
-    width: 420px;
+    width: 1120px;
     padding: 0;
     border: 1px solid;
     border-color: @dim;
@@ -49,11 +49,12 @@ entry {
 }
 
 listview {
-    lines: 10;
-    columns: 1;
+    lines: 2;
+    columns: 4;
+    flow: horizontal;
     fixed-height: true;
     scrollbar: true;
-    spacing: 2px;
+    spacing: 10px;
     border: 0;
     padding: 0;
     background-color: transparent;
@@ -68,8 +69,10 @@ scrollbar {
 }
 
 element {
-    padding: 8px 12px;
-    border-radius: 6px;
+    orientation: vertical;
+    padding: 8px;
+    spacing: 6px;
+    border-radius: 8px;
     background-color: transparent;
 }
 
@@ -93,8 +96,14 @@ element selected.active {
     text-color: @background;
 }
 
+element-icon {
+    size: 240px;
+    background-color: transparent;
+}
+
 element-text {
     background-color: transparent;
     text-color: inherit;
     vertical-align: 0.5;
+    horizontal-align: 0.5;
 }
