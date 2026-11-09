@@ -188,6 +188,13 @@
         }
       }
     },
+{{- if $java17 }}
+    "gradle-language-server": {
+      "settings": {
+        "java_home": {{ $java17 | quote }}
+      }
+    },
+{{- end }}
     "json-language-server": {
       "settings": {
         "json": {
