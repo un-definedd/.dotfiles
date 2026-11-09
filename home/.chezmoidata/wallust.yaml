@@ -89,3 +89,4 @@ wallust:
     template: t3code.json
     linux: .t3/userdata/themes/wallust.json
     windows: .t3/userdata/themes/wallust.json
+    wsl: true

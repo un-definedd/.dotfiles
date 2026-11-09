@@ -11,7 +11,8 @@ fi
 
 copy() {
 	mkdir -p "$(dirname "$2")"
-	cp --remove-destination "$src/$1" "$2"
+	cp "$src/$1" "$2.$$"
+	mv -f "$2.$$" "$2"
 }
 
 {{- range $out := .wallust }}
