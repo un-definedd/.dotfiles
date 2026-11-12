@@ -28,6 +28,7 @@ AppData/Roaming/nushell/zoxide.nu
 .gradle
 .local/bin/wallust-sync
 .local/bin/code
+.local/bin/idea
 {{- end }}
 
 {{- if not $windows }}

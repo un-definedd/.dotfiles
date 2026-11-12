@@ -1,0 +1,6 @@
+{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+#!/bin/sh
+set -eu
+target=$(wslpath -w "$(realpath "${1:-.}")")
+cd /mnt/c
+exec cmd.exe /c start "" "C:\\Users\\{{ $private.work.windows_user }}\\scoop\\apps\\idea\\current\\IDE\\bin\\idea64.exe" "$target"
