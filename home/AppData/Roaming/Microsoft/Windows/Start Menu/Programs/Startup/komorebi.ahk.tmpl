@@ -103,8 +103,27 @@ RunHidden(cmd) {
 !+m:: Komorebic("cycle-monitor next")
 {{- if eq .context "work" }}
 
-!s:: Run("flameshot screen -c")
+; flameshot-cli is the console wrapper the docs say to use for commands on
+; Windows. Its screen command aborts without -n, so alt+s passes the monitor
+; of the focused window.
+!s:: RunHidden(Format("flameshot-cli screen -n {} -c", FocusedMonitor()))
 ^!s:: Run("flameshot gui -c -s")
+
+; FocusedMonitor is the 0-based number of the monitor holding the center of
+; the focused window, 0 without one. It assumes flameshot (Qt) numbers the
+; monitors in the same order as AutoHotkey.
+FocusedMonitor() {
+    try WinGetPos(&x, &y, &w, &h, "A")
+    catch
+        return 0
+    cx := x + w // 2, cy := y + h // 2
+    Loop MonitorGetCount() {
+        MonitorGet(A_Index, &left, &top, &right, &bottom)
+        if (cx >= left && cx < right && cy >= top && cy < bottom)
+            return A_Index - 1
+    }
+    return 0
+}
 
 *CapsLock:: {
     global capsDown
