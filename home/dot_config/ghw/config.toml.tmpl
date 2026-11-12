@@ -6,7 +6,13 @@
 {{- range $key, $v := dict "github.orgs" $orgs "wsl.default_distro.name" $distro "ghw.root" $root "jira.project" $jira }}
 {{-   if not $v }}{{ fail (printf "private.yaml.age: set work.%s" $key) }}{{ end }}
 {{- end -}}
-orgs = {{ $orgs | toJson }}
+{{- $orgNames := list -}}
+{{- range $org := $orgs }}
+{{-   $name := dig "name" "" $org }}
+{{-   if not $name }}{{ fail "private.yaml.age: each of work.github.orgs needs a name" }}{{ end }}
+{{-   $orgNames = append $orgNames $name }}
+{{- end -}}
+orgs = {{ $orgNames | toJson }}
 default_distro = {{ $distro | quote }}
 default_ide = 'idea'
 clone_protocol = 'ssh'

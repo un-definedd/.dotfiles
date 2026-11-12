@@ -22,9 +22,42 @@ name = "Edge"
 exe = "msedge.exe"
 
 # Link sources: type the prefix and a space to search them instead of the
-# windows.
+# windows. Sources added to config.toml by hand are kept (see
+# modify_config.toml), unless they use one of these prefixes.
+
+[[source]]
+prefix = "b"
+name = "bookmarks"
+type = "bookmarks"
 {{- if eq .context "work" }}
 {{-   $private := include "private.yaml.age" | decrypt | fromYaml }}
+
+{{- /* A source per GitHub org, with the prefix it has in private.yaml.age
+         (work.github.orgs: a list of name and prefix), and gh for all of
+         them together. */}}
+{{-   $orgs := dig "work" "github" "orgs" list $private }}
+{{-   $orgNames := list }}
+{{-   range $org := $orgs }}
+{{-     if not (and (dig "name" "" $org) (dig "prefix" "" $org)) }}{{ fail "private.yaml.age: each of work.github.orgs needs a name and a prefix" }}{{ end }}
+
+[[source]]
+prefix = {{ $org.prefix | quote }}
+name = {{ $org.name | quote }}
+type = "github"
+owners = [{{ $org.name | quote }}]
+{{-     $orgNames = append $orgNames $org.name }}
+{{-   end }}
+{{-   if gt (len $orgNames) 1 }}
+
+# Every org's repos in one list, with the org as each row's badge. It reuses
+# the per-org caches, so it fetches nothing extra.
+[[source]]
+prefix = "gh"
+name = "GitHub"
+type = "github"
+owners = {{ $orgNames | toJson }}
+{{-   end }}
+
 {{-   $fly := dig "work" "fly" dict $private }}
 {{-   $distro := dig "work" "wsl" "default_distro" "name" "" $private }}
 {{-   if and $distro (hasKey $fly "target") (hasKey $fly "url") }}
