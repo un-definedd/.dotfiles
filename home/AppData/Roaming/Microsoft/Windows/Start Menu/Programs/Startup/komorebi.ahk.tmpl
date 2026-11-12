@@ -104,9 +104,9 @@ RunHidden(cmd) {
 {{- if eq .context "work" }}
 
 ; flameshot-cli is the console wrapper the docs say to use for commands on
-; Windows. Its screen command aborts without -n, so alt+s passes the monitor
-; of the focused window.
-!s:: RunHidden(Format('"{}" screen -n {} -c', FlameshotCli(), FocusedMonitor()))
+; Windows. alt+s keeps the editor open on the selection for annotating;
+; ctrl+alt+s copies the selection as soon as it is made.
+!s:: RunHidden(Format('"{}" gui', FlameshotCli()))
 ^!s:: RunHidden(Format('"{}" gui -c -s', FlameshotCli()))
 
 ; FlameshotCli is the full path of flameshot-cli.exe, since scoop shims only
@@ -116,22 +116,6 @@ FlameshotCli() {
     if scoop = ""
         scoop := EnvGet("USERPROFILE") "\scoop"
     return scoop "\apps\flameshot\current\bin\flameshot-cli.exe"
-}
-
-; FocusedMonitor is the 0-based number of the monitor holding the center of
-; the focused window, 0 without one. It assumes flameshot (Qt) numbers the
-; monitors in the same order as AutoHotkey.
-FocusedMonitor() {
-    try WinGetPos(&x, &y, &w, &h, "A")
-    catch
-        return 0
-    cx := x + w // 2, cy := y + h // 2
-    Loop MonitorGetCount() {
-        MonitorGet(A_Index, &left, &top, &right, &bottom)
-        if (cx >= left && cx < right && cy >= top && cy < bottom)
-            return A_Index - 1
-    }
-    return 0
 }
 
 *CapsLock:: {
