@@ -82,10 +82,10 @@ row.badge = {{ "{{if .paused}}paused{{end}}" | quote }}
 
 {{- /* Jira work items assigned to me, from acli in the default WSL distro
        (private.yaml.age: work.jira.url and work.jira.project): j for those
-       not Accepted yet, ja for all of them. The badge is the key without
+       in an active sprint and not Accepted yet, ja for all of them. The badge is the key without
        the project's prefix: 1234 for TEAM-1234. */}}
 {{-     $searches := list
-          (dict "prefix" "j" "name" "Jira" "jql" "assignee = currentUser() AND status != Accepted ORDER BY updated DESC")
+          (dict "prefix" "j" "name" "Jira" "jql" "assignee = currentUser() AND status != Accepted AND sprint in openSprints() ORDER BY updated DESC")
           (dict "prefix" "ja" "name" "Jira (all)" "jql" "assignee = currentUser() ORDER BY updated DESC") }}
 {{-     range $searches }}
 
@@ -93,6 +93,7 @@ row.badge = {{ "{{if .paused}}paused{{end}}" | quote }}
 prefix = {{ .prefix | quote }}
 name = {{ .name | quote }}
 type = "command"
+icon = "icons/jira.png" # the Jira mark in white on GitHub's gray, like the others
 command = ["wsl", "-d", {{ $distro | quote }}, "--", "bash", "-lc", {{ printf "acli jira workitem search --jql %s --fields key,summary,status --paginate --json" (squote .jql) | quote }}]
 row.name = {{ "{{.fields.summary}}" | quote }}
 row.url = {{ printf "%s/browse/{{.key}}" (trimSuffix "/" $jira.url) | quote }}
