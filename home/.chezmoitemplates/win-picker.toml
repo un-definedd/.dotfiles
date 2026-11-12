@@ -66,8 +66,8 @@ owners = {{ $orgNames | toJson }}
 # work.fly.target and work.fly.url). The row.* settings are win-picker's own
 # Go templates, escaped so chezmoi leaves them alone.
 [[source]]
-prefix = "fly"
-name = "Pipelines"
+prefix = "ci"
+name = "Concourse"
 type = "command"
 command = ["wsl", "-d", {{ $distro | quote }}, "--", "bash", "-lc", {{ printf "fly -t %s pipelines --json" $fly.target | quote }}]
 row.name = {{ "{{.name}}" | quote }}
