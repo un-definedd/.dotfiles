@@ -79,19 +79,25 @@ row.badge = {{ "{{if .paused}}paused{{end}}" | quote }}
 
 {{-   $jira := dig "work" "jira" dict $private }}
 {{-   if and $distro (hasKey $jira "url") (hasKey $jira "project") }}
-{{-     $jql := "assignee = currentUser() AND status != Accepted ORDER BY updated DESC" }}
 
-# Jira work items assigned to me that aren't Accepted, from acli in the
-# default WSL distro (private.yaml.age: work.jira.url and work.jira.project).
-# The badge is the key without the project's prefix: 1234 for TEAM-1234.
+{{- /* Jira work items assigned to me, from acli in the default WSL distro
+       (private.yaml.age: work.jira.url and work.jira.project): j for those
+       not Accepted yet, ja for all of them. The badge is the key without
+       the project's prefix: 1234 for TEAM-1234. */}}
+{{-     $searches := list
+          (dict "prefix" "j" "name" "Jira" "jql" "assignee = currentUser() AND status != Accepted ORDER BY updated DESC")
+          (dict "prefix" "ja" "name" "Jira (all)" "jql" "assignee = currentUser() ORDER BY updated DESC") }}
+{{-     range $searches }}
+
 [[source]]
-prefix = "j"
-name = "Jira"
+prefix = {{ .prefix | quote }}
+name = {{ .name | quote }}
 type = "command"
-command = ["wsl", "-d", {{ $distro | quote }}, "--", "bash", "-lc", {{ printf "acli jira workitem search --jql %s --fields key,summary,status --limit 200 --json" (squote $jql) | quote }}]
+command = ["wsl", "-d", {{ $distro | quote }}, "--", "bash", "-lc", {{ printf "acli jira workitem search --jql %s --fields key,summary,status --paginate --json" (squote .jql) | quote }}]
 row.name = {{ "{{.fields.summary}}" | quote }}
 row.url = {{ printf "%s/browse/{{.key}}" (trimSuffix "/" $jira.url) | quote }}
 row.title = {{ "{{.key}} · {{.fields.status.name}}" | quote }}
 row.badge = {{ printf "{{.key | trimPrefix %q}}" (printf "%s-" $jira.project) | quote }}
+{{-     end }}
 {{-   end }}
 {{- end }}
