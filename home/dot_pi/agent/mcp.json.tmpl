@@ -1,9 +1,6 @@
 {{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
 {
   "mcpServers": {
-    "context-mode": {
-      "command": "context-mode"
-    },
 {{- if eq .context "personal" }}
     "forgejo": {
       "command": "forgejo-mcp",
@@ -17,6 +14,7 @@
 {{- end }}
 {{- if eq .context "work" }}
     "work-jira-cloud": {
+      "enabled": false,
       "url": {{ printf "%s/jira-cloud/mcp" $private.work.common_mcp_gateway | toJson }},
       "transport": "http"
     },
@@ -38,6 +36,7 @@
       "transport": "http"
     },
     "work-catalyst-beta": {
+      "enabled": false,
       "url": {{ printf "%s/catalyst-beta/mcp" $private.work.common_mcp_gateway | toJson }},
       "transport": "http"
     },
