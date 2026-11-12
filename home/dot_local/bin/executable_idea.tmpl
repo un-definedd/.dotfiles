@@ -3,4 +3,4 @@
 set -eu
 target=$(wslpath -w "$(realpath "${1:-.}")")
 cd /mnt/c
-exec cmd.exe /c start "" "C:\\Users\\{{ $private.work.windows_user }}\\scoop\\apps\\idea\\current\\IDE\\bin\\idea64.exe" "$target"
+exec /mnt/c/Windows/System32/cmd.exe /c start "" "C:\\Users\\{{ $private.work.windows.user }}\\scoop\\apps\\idea\\current\\IDE\\bin\\idea64.exe" "$target"
