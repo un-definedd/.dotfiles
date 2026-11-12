@@ -76,4 +76,22 @@ row.url = {{ printf "%s/teams/{{.team_name}}/pipelines/{{.name}}" (trimSuffix "/
 row.title = {{ "{{.team_name}}" | quote }}
 row.badge = {{ "{{if .paused}}paused{{end}}" | quote }}
 {{-   end }}
+
+{{-   $jira := dig "work" "jira" dict $private }}
+{{-   if and $distro (hasKey $jira "url") (hasKey $jira "project") }}
+{{-     $jql := "assignee = currentUser() AND status != Accepted ORDER BY updated DESC" }}
+
+# Jira work items assigned to me that aren't Accepted, from acli in the
+# default WSL distro (private.yaml.age: work.jira.url and work.jira.project).
+# The badge is the key without the project's prefix: 1234 for TEAM-1234.
+[[source]]
+prefix = "j"
+name = "Jira"
+type = "command"
+command = ["wsl", "-d", {{ $distro | quote }}, "--", "bash", "-lc", {{ printf "acli jira workitem search --jql %s --fields key,summary,status --limit 200 --json" (squote $jql) | quote }}]
+row.name = {{ "{{.fields.summary}}" | quote }}
+row.url = {{ printf "%s/browse/{{.key}}" (trimSuffix "/" $jira.url) | quote }}
+row.title = {{ "{{.key}} · {{.fields.status.name}}" | quote }}
+row.badge = {{ printf "{{.key | trimPrefix %q}}" (printf "%s-" $jira.project) | quote }}
+{{-   end }}
 {{- end }}
