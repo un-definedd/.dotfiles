@@ -69,6 +69,7 @@ owners = {{ $orgNames | toJson }}
 prefix = "ci"
 name = "Concourse"
 type = "command"
+icon = "icons/concourse.png" # the Concourse logo in white on GitHub's gray, like the GitHub mark
 command = ["wsl", "-d", {{ $distro | quote }}, "--", "bash", "-lc", {{ printf "fly -t %s pipelines --json" $fly.target | quote }}]
 row.name = {{ "{{.name}}" | quote }}
 row.url = {{ printf "%s/teams/{{.team_name}}/pipelines/{{.name}}" (trimSuffix "/" $fly.url) | quote }}
