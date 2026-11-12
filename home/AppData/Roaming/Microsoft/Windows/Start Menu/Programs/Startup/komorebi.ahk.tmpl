@@ -106,8 +106,17 @@ RunHidden(cmd) {
 ; flameshot-cli is the console wrapper the docs say to use for commands on
 ; Windows. Its screen command aborts without -n, so alt+s passes the monitor
 ; of the focused window.
-!s:: RunHidden(Format("flameshot-cli screen -n {} -c", FocusedMonitor()))
-^!s:: Run("flameshot gui -c -s")
+!s:: RunHidden(Format('"{}" screen -n {} -c', FlameshotCli(), FocusedMonitor()))
+^!s:: RunHidden(Format('"{}" gui -c -s', FlameshotCli()))
+
+; FlameshotCli is the full path of flameshot-cli.exe, since scoop shims only
+; flameshot.exe and leaves the wrapper off PATH.
+FlameshotCli() {
+    scoop := EnvGet("SCOOP")
+    if scoop = ""
+        scoop := EnvGet("USERPROFILE") "\scoop"
+    return scoop "\apps\flameshot\current\bin\flameshot-cli.exe"
+}
 
 ; FocusedMonitor is the 0-based number of the monitor holding the center of
 ; the focused window, 0 without one. It assumes flameshot (Qt) numbers the
