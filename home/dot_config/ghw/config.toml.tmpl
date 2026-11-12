@@ -1,10 +1,13 @@
 {{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
-{{- $ghw := dig "work" "ghw" dict $private -}}
-{{- range list "orgs" "distro" "root" "jira_project" }}
-{{-   if not (hasKey $ghw .) }}{{ fail (printf "private.yaml.age: set work.ghw.%s" .) }}{{ end }}
+{{- $orgs := dig "work" "github" "orgs" nil $private -}}
+{{- $distro := dig "work" "wsl" "default_distro" "name" "" $private -}}
+{{- $root := dig "work" "ghw" "root" "" $private -}}
+{{- $jira := dig "work" "jira" "project" "" $private -}}
+{{- range $key, $v := dict "github.orgs" $orgs "wsl.default_distro.name" $distro "ghw.root" $root "jira.project" $jira }}
+{{-   if not $v }}{{ fail (printf "private.yaml.age: set work.%s" $key) }}{{ end }}
 {{- end -}}
-orgs = {{ $ghw.orgs | toJson }}
-default_distro = {{ $ghw.distro | quote }}
+orgs = {{ $orgs | toJson }}
+default_distro = {{ $distro | quote }}
 default_ide = 'idea'
 clone_protocol = 'ssh'
 parallel = 4
@@ -12,13 +15,13 @@ partial_clone = false
 copy_untracked = []
 
 [distros]
-[distros.{{ $ghw.distro | quote }}]
-root = {{ $ghw.root | quote }}
+[distros.{{ $distro | quote }}]
+root = {{ $root | quote }}
 
 [branch]
 types = ['feat', 'fix', 'chore', 'refactor']
 template = '{type}/{jira}-{desc}'
-jira_project = {{ $ghw.jira_project | quote }}
+jira_project = {{ $jira | quote }}
 desc_max_len = 50
 
 [ide]

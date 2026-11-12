@@ -1,5 +1,5 @@
 {{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
-{{- $dir := dig "work" "screenshots_dir" (joinPath .chezmoi.homeDir "Pictures" "Screenshots") $private -}}
+{{- $dir := dig "work" "windows" "screenshots_dir" (joinPath .chezmoi.homeDir "Pictures" "Screenshots") $private -}}
 [General]
 savePath={{ $dir | replace "\\" "/" }}
 savePathFixed=true

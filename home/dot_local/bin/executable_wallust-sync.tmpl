@@ -2,7 +2,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-src="/mnt/c/Users/{{ $private.work.windows_user }}/.cache/wallust-wsl"
+src="/mnt/c/Users/{{ $private.work.windows.user }}/.cache/wallust-wsl"
 
 if [ ! -d "$src" ]; then
 	echo "No colours in $src. Run set_wall on Windows first." >&2

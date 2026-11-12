@@ -7,7 +7,7 @@
       "lifecycle": "lazy",
       "args": ["--transport", "stdio", "--url", "https://codeberg.org"],
       "env": {
-        "FORGEJO_ACCESS_TOKEN": {{ $private.personal.forgejo_token | toJson }},
+        "FORGEJO_ACCESS_TOKEN": {{ $private.personal.forgejo.token | toJson }},
         "FORGEJO_USER_AGENT": "forgejo-mcp/1.0.0"
       }
     },
@@ -15,29 +15,29 @@
 {{- if eq .context "work" }}
     "work-jira-cloud": {
       "enabled": false,
-      "url": {{ printf "%s/jira-cloud/mcp" $private.work.common_mcp_gateway | toJson }},
+      "url": {{ printf "%s/jira-cloud/mcp" $private.work.mcp.common | toJson }},
       "transport": "http"
     },
     "work-confluence": {
-      "url": {{ printf "%s/confluence-etwiki/mcp" $private.work.common_mcp_gateway | toJson }},
+      "url": {{ printf "%s/confluence-etwiki/mcp" $private.work.mcp.common | toJson }},
       "transport": "http"
     },
     "work-github": {
       "enabled": false,
-      "url": {{ printf "%s/github/mcp" $private.work.common_mcp_gateway | toJson }},
+      "url": {{ printf "%s/github/mcp" $private.work.mcp.common | toJson }},
       "transport": "http"
     },
     "work-grafana": {
-      "url": {{ printf "%s/grafana/mcp" $private.work.obsv_mcp_gateway | toJson }},
+      "url": {{ printf "%s/grafana/mcp" $private.work.mcp.obsv | toJson }},
       "transport": "http"
     },
     "work-kibana-logs": {
-      "url": {{ printf "%s/logging/mcp" $private.work.obsv_mcp_gateway | toJson }},
+      "url": {{ printf "%s/logging/mcp" $private.work.mcp.obsv | toJson }},
       "transport": "http"
     },
     "work-catalyst-beta": {
       "enabled": false,
-      "url": {{ printf "%s/catalyst-beta/mcp" $private.work.common_mcp_gateway | toJson }},
+      "url": {{ printf "%s/catalyst-beta/mcp" $private.work.mcp.common | toJson }},
       "transport": "http"
     },
 {{- end }}
