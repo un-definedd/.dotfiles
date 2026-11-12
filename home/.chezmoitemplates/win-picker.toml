@@ -20,3 +20,26 @@ theme_file = "wallust.toml"
 [[app]]
 name = "Edge"
 exe = "msedge.exe"
+
+# Link sources: type the prefix and a space to search them instead of the
+# windows.
+{{- if eq .context "work" }}
+{{-   $private := include "private.yaml.age" | decrypt | fromYaml }}
+{{-   $fly := dig "work" "fly" dict $private }}
+{{-   $distro := dig "work" "wsl" "default_distro" "name" "" $private }}
+{{-   if and $distro (hasKey $fly "target") (hasKey $fly "url") }}
+
+# Concourse pipelines of the fly target in the default WSL distro (private.yaml.age:
+# work.fly.target and work.fly.url). The row.* settings are win-picker's own
+# Go templates, escaped so chezmoi leaves them alone.
+[[source]]
+prefix = "fly"
+name = "Pipelines"
+type = "command"
+command = ["wsl", "-d", {{ $distro | quote }}, "--", "bash", "-lc", {{ printf "fly -t %s pipelines --json" $fly.target | quote }}]
+row.name = {{ "{{.name}}" | quote }}
+row.url = {{ printf "%s/teams/{{.team_name}}/pipelines/{{.name}}" (trimSuffix "/" $fly.url) | quote }}
+row.title = {{ "{{.team_name}}" | quote }}
+row.badge = {{ "{{if .paused}}paused{{end}}" | quote }}
+{{-   end }}
+{{- end }}
