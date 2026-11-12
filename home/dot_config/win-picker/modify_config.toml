@@ -3,6 +3,18 @@
 {{- if .chezmoi.stdin | trim -}}
 {{-   $current = fromToml .chezmoi.stdin -}}
 {{- end -}}
-{{- with $current.gui }}{{ $_ := unset . "theme" }}{{ end -}}
+{{- with dig "gui" nil $current }}{{ $_ := unset . "theme" }}{{ end -}}
 {{- $managed := includeTemplate "win-picker.toml" . | fromToml -}}
-{{ mergeOverwrite $current $managed | toToml }}
+{{- /* mergeOverwrite replaces lists whole, so the sources are merged by
+       prefix: the managed ones, then those added to config.toml by hand
+       with other prefixes. A managed source whose prefix changes or goes
+       away stays behind as if added by hand; delete it from config.toml. */ -}}
+{{- $prefixes := dict -}}
+{{- range dig "source" list $managed }}{{ $_ := set $prefixes (dig "prefix" "" .) true }}{{ end -}}
+{{- $sources := dig "source" list $managed -}}
+{{- range dig "source" list $current }}
+{{-   if not (hasKey $prefixes (dig "prefix" "" .)) }}{{ $sources = append $sources . }}{{ end }}
+{{- end -}}
+{{- $merged := mergeOverwrite $current $managed -}}
+{{- if $sources }}{{ $_ := set $merged "source" $sources }}{{ end -}}
+{{ $merged | toToml }}
