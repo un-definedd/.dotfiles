@@ -1,0 +1,21 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $current := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $current = fromJsonc .chezmoi.stdin -}}
+{{- end -}}
+{{- $settings := includeTemplate "zed-settings.json" . | trim -}}
+{{- $managed := fromJson $settings -}}
+{{- $extra := list -}}
+{{- range $key, $value := $current -}}
+{{-   if not (hasKey $managed $key) -}}
+{{-     $extra = append $extra (printf "  %s: %s" (toJson $key) ($value | toPrettyJson "  " | trim | indent 2 | trimPrefix "  ")) -}}
+{{-   end -}}
+{{- end -}}
+{{- if $extra -}}
+{{ $settings | trimSuffix "}" | trimSuffix "\n" }},
+
+{{ join ",\n" $extra }}
+}
+{{ else -}}
+{{ $settings }}
+{{ end -}}
