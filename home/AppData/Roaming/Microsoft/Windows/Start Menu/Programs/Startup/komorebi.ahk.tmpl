@@ -33,6 +33,11 @@ RunHidden(cmd) {
 !e:: Run("explorer.exe")
 !Enter:: Run("wezterm-gui start --always-new-process")
 
+; Theme and wallpaper pickers: win-picker's th and wp sources (like
+; super+c and super+w on hyprland; alt+w is taken by edge).
+!+c:: RunHidden(Format('"{}\bin\win-picker.exe" toggle th', EnvGet("USERPROFILE")))
+!+w:: RunHidden(Format('"{}\bin\win-picker.exe" toggle wp', EnvGet("USERPROFILE")))
+
 ; Focus windows
 !h:: Komorebic("focus left")
 !j:: Komorebic("focus down")

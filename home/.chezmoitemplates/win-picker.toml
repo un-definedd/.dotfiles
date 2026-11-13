@@ -29,6 +29,43 @@ exe = "msedge.exe"
 prefix = "b"
 name = "bookmarks"
 type = "bookmarks"
+
+# Theme and wallpaper pickers (alt+shift+c and alt+shift+w in komorebi.ahk):
+# set_theme.ps1 and set_wall.ps1 list their choices with -List, and refresh
+# these sources whenever they set something. Moving the cursor over a theme
+# previews it in the palette; row.theme maps its colors the way
+# wallust/templates/gui-theme.toml does. The row.* settings are
+# win-picker's own Go templates, escaped so chezmoi leaves them alone.
+[[source]]
+prefix = "th"
+name = "Theme"
+type = "command"
+layout = "banners"
+command = ["pwsh", "-NoProfile", "-File", '%USERPROFILE%\.local\bin\set_theme.ps1', "-List"]
+row.name = {{ "{{.name}}" | quote }}
+row.icon = {{ "{{.wallpaper}}" | quote }}
+row.badge = {{ "{{if .current}}current{{end}}" | quote }}
+row.current = {{ "{{if .current}}yes{{end}}" | quote }}
+row.run = ["pwsh", "-NoProfile", "-File", '%USERPROFILE%\.local\bin\set_theme.ps1', {{ "{{.name}}" | quote }}]
+row.theme = {{ `bg = "{{.special.background}}"
+fg = "{{.special.foreground}}"
+dim = "{{.colors.color8}}"
+accent = "{{.special.cursor}}"
+ok = "{{.colors.color2}}"
+err = "{{.colors.color1}}"
+hues = ["{{.colors.color6}}", "{{.colors.color3}}", "{{.colors.color4}}", "{{.colors.color2}}"]` | quote }}
+
+[[source]]
+prefix = "wp"
+name = "Wallpaper"
+type = "command"
+layout = "grid"
+command = ["pwsh", "-NoProfile", "-File", '%USERPROFILE%\.local\bin\set_wall.ps1', "-List"]
+row.name = {{ "{{.name}}" | quote }}
+row.icon = {{ "{{.path}}" | quote }}
+row.badge = {{ "{{if .current}}current{{end}}" | quote }}
+row.current = {{ "{{if .current}}yes{{end}}" | quote }}
+row.run = ["pwsh", "-NoProfile", "-File", '%USERPROFILE%\.local\bin\set_wall.ps1', {{ "{{.path}}" | quote }}]
 {{- if eq .context "work" }}
 {{-   $private := include "private.yaml.age" | decrypt | fromYaml }}
 
