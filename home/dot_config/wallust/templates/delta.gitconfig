@@ -1,15 +1,15 @@
 [delta]
-    {% if (background | red | int) + (background | green | int) + (background | blue | int) > 384 %}light{% else %}dark{% endif %} = true
+    dark = true
     syntax-theme = base16
-    plus-style = "{{foreground}}" "{{ "#2EA043" | blend(background) | blend(background) }}"
-    plus-emph-style = "{{foreground}}" "{{ "#2EA043" | blend(background) | blend("#2EA043" | blend(background) | blend(background)) }}" bold
-    minus-style = "{{foreground}}" "{{ "#F85149" | blend(background) | blend(background) }}"
-    minus-emph-style = "{{foreground}}" "{{ "#F85149" | blend(background) | blend("#F85149" | blend(background) | blend(background)) }}" bold
+    minus-style = "#FF7B72"
+    minus-emph-style = "#FF7B72" bold ul
+    plus-style = "#3FB950"
+    plus-emph-style = "#3FB950" bold ul
+    line-numbers-minus-style = "#FF7B72"
+    line-numbers-plus-style = "#3FB950"
     line-numbers-left-style = "{{color8}}"
     line-numbers-right-style = "{{color8}}"
     line-numbers-zero-style = "{{color8}}"
-    line-numbers-minus-style = "{{color8}}"
-    line-numbers-plus-style = "{{color8}}"
     file-style = "{{cursor}}" bold
     file-decoration-style = "{{cursor}}" ul
     hunk-header-decoration-style = "{{foreground | blend(background) | blend(background)}}" box

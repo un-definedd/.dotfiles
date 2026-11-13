@@ -4,7 +4,7 @@ gui:
       - "{{cursor}}"
       - bold
     inactiveBorderColor:
-      - "{{foreground | blend(background) | blend(background)}}"
+      - "{{foreground | blend(background)}}"
     searchingActiveBorderColor:
       - "{{color6}}"
       - bold
