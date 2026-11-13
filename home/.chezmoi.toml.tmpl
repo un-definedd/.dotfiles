@@ -9,6 +9,9 @@
 sourceDir = {{ joinPath .chezmoi.homeDir ".dotfiles" | quote }}
 encryption = "age"
 
+[diff]
+    pager = "delta"
+
 [age]
     identity = {{ joinPath .chezmoi.homeDir ".config" "chezmoi" "key.txt" | quote }}
     recipient = "age12a3q0pmspcgwllxdmungrxuzx0wzepmyhc38qc6pddqkr0pgte6qhp7j5k"
