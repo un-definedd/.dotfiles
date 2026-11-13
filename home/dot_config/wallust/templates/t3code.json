@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Wallust",
-  "appearance": "{% if (background | red | int) + (background | green | int) + (background | blue | int) > 384 %}light{% else %}dark{% endif %}",
+  "appearance": "dark",
   "canvas": "{{background}}",
   "accent": "{{cursor}}",
   "colors": {

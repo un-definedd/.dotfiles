@@ -1,5 +1,5 @@
 return {
-	background = "{% if (background | red | int) + (background | green | int) + (background | blue | int) > 384 %}light{% else %}dark{% endif %}",
+	background = "dark",
 	border = "{{foreground | blend(background) | blend(background)}}",
 	colors = {
 		accent = "{{cursor}}",

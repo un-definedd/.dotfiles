@@ -1,6 +1,6 @@
 return {
 	foreground = "{{foreground}}",
-	background = "{% if (background | red | int) + (background | green | int) + (background | blue | int) > 384 %}{{background}}{% else %}#000000{% endif %}",
+	background = "#000000",
 	selection = "{{color0}}",
 	surface = "{{color0}}",
 	accent = "{{cursor}}",

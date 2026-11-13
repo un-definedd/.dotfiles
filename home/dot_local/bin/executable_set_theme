@@ -69,11 +69,9 @@ mkdir -p "$(dirname "$state")"
 printf '%s\n' "$theme" >"$state"
 
 read -r bg accent icons < <(jq -r '"\(.special.background) \(.special.cursor) \(.icons // "Yaru")"' "$schemes/$theme.json")
-mode=Dark
-((16#${bg:1:2} + 16#${bg:3:2} + 16#${bg:5:2} > 384)) && mode=Light
-[ "$mode" = Dark ] && icons+=-dark
-[ -d "/usr/share/icons/$icons" ] || icons="Papirus-$mode"
-"$HOME/.local/bin/set_gtk" "$mode" "$accent" "$bg" "$icons"
+icons+=-dark
+[ -d "/usr/share/icons/$icons" ] || icons=Papirus-Dark
+"$HOME/.local/bin/set_gtk" "$accent" "$bg" "$icons"
 
 pkill -USR2 cava
 pkill -USR2 -x btop
