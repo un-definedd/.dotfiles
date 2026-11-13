@@ -10,6 +10,7 @@ $env.config.table.header_on_separator = false
 $env.config.datetime_format.normal = "%d/%m/%y %I:%M:%S %p"
 $env.config.datetime_format.table = "%d/%m/%y %I:%M:%S %p"
 $env.config.table.mode = 'default'
+$env.config.status_line.signature = false
 
 $env.config.hooks.pre_prompt = $env.config.hooks.pre_prompt | append {
   code: {||
