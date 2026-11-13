@@ -10,7 +10,7 @@ enabled = false
 mode = "toggle"
 
 [parakeet]
-model = "parakeet-tdt-0.6b-v3"
+model = "parakeet-tdt-0.6b-v3-Q8_0.gguf"
 
 [output]
 mode = "type"
@@ -24,6 +24,9 @@ command = 't=$(cat); printf %s "$t" | wl-copy >/dev/null 2>&1; printf %s "$t"'
 [output.notification]
 on_transcription = false
 on_no_speech = false
+
+[tray]
+enabled = false
 
 [osd]
 enabled = false
