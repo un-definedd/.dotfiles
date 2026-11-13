@@ -22,3 +22,15 @@
 .config/swaync
 .config/wlogout
 .config/yasb/.env
+.config/wallust/colorschemes/gruvbox.json
+.config/wallust/colorschemes/lupine.json
+.config/wallust/colorschemes/rose-pine.json
+.config/wallust/colorschemes/kanagawa-wave.json
+.config/wallust/colorschemes/solitude.json
+.config/wallust/colorschemes/vantablack.json
+.local/share/wallpapers/gruvbox
+.local/share/wallpapers/lupine
+.local/share/wallpapers/rose-pine
+.local/share/wallpapers/kanagawa-wave
+.local/share/wallpapers/solitude
+.local/share/wallpapers/vantablack
