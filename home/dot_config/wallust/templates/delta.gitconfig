@@ -1,6 +1,8 @@
 [delta]
     dark = true
     syntax-theme = base16
+    zero-style = "{{color8}}"
+    keep-plus-minus-markers = true
     minus-style = "#FF7B72"
     minus-emph-style = "#FF7B72" bold ul
     plus-style = "#3FB950"
