@@ -43,14 +43,6 @@ if (Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss' -ErrorA
     Start-Process wsl.exe -ArgumentList '--exec', 'sh', '-c', '$HOME/.local/bin/wallust-sync' -WindowStyle Hidden
 }
 
-if ((Get-Command yasbc -ErrorAction SilentlyContinue) -and (Get-Process yasb -ErrorAction SilentlyContinue)) {
-    yasbc stop | Out-Null
-    for ($i = 0; $i -lt 50 -and (Get-Process yasb -ErrorAction SilentlyContinue); $i++) {
-        Start-Sleep -Milliseconds 100
-    }
-    yasbc start --silent | Out-Null
-}
-
 & (Join-Path $PSScriptRoot 'set_wall.ps1') $Wallpaper
 $wallExit = $LASTEXITCODE
 

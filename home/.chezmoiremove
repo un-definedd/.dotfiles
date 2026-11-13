@@ -21,3 +21,4 @@
 .local/bin/tmux
 .config/swaync
 .config/wlogout
+.config/yasb/.env

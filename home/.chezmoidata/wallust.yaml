@@ -33,9 +33,6 @@ wallust:
   - name: yasb
     template: yasb.css
     windows: .config/yasb/wallust.css
-  - name: yasb-env
-    template: yasb.env
-    windows: .config/yasb/.env
   - name: komorebi
     template: komorebi.json
     windows: .config/komorebi/komorebi.json
