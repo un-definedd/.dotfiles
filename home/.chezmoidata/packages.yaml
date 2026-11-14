@@ -60,7 +60,6 @@ packages:
       - cliphist
       - libqalculate
       - satty
-      - wev
       - wayland-protocols
       - vulkan-intel
       - wl-clipboard
@@ -85,8 +84,6 @@ packages:
       - brillo
       - ddcutil
       - python-gobject
-      - network-manager-applet
-      - blueman
       - impala
       - bluetui
       - kdeconnect
