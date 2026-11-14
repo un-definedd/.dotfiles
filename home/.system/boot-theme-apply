@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+user=$1
+home=$(getent passwd "$user" | cut -d: -f6)
+stage="$home/.cache/boot-theme"
+conf=/boot/limine.conf
+theme=/usr/share/sddm/themes/wallust
+max=$((64 * 1024 * 1024))
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+staged() {
+	runuser -u "$user" -- head -c "$max" "$stage/$1"
+}
+
+apply() {
+	staged palette >"$tmp/palette"
+	staged bg.png >"$tmp/bg.png"
+
+	if [ "$(stat -c %s "$tmp/bg.png")" -ge "$max" ] ||
+		[ "$(head -c 8 "$tmp/bg.png" | od -An -tx1 | tr -d ' \n')" != 89504e470d0a1a0a ]; then
+		echo "Staged bg.png is not a PNG under 64 MiB." >&2
+		return 1
+	fi
+
+	local -A c=()
+	local k v
+	while IFS='=' read -r k v; do
+		if [[ ! "$k" =~ ^[a-z0-9]{1,16}$ || ! "$v" =~ ^[0-9A-Fa-f]{6}$ ]]; then
+			echo "Staged palette has an invalid line." >&2
+			return 1
+		fi
+		c[$k]=$v
+	done <"$tmp/palette"
+	for k in background foreground cursor color{0..15}; do
+		if [ -z "${c[$k]:-}" ]; then
+			echo "Staged palette has no $k." >&2
+			return 1
+		fi
+	done
+
+	if [ -f "$conf" ]; then
+		cat >"$tmp/limine-theme" <<-EOF
+			term_palette: ${c[color0]};${c[color1]};${c[color2]};${c[color3]};${c[color4]};${c[color5]};${c[color6]};${c[color7]}
+			term_palette_bright: ${c[color8]};${c[color9]};${c[color10]};${c[color11]};${c[color12]};${c[color13]};${c[color14]};${c[color15]}
+			term_background: 80${c[background]}
+			term_foreground: ${c[foreground]}
+			interface_branding_color: ${c[color4]}
+			interface_help_color: ${c[color6]}
+			wallpaper: boot():/limine-bg.png
+			wallpaper_style: stretched
+		EOF
+
+		awk -v theme="$tmp/limine-theme" '
+			BEGIN {
+				while ((getline line < theme) > 0) {
+					split(line, kv, ":")
+					owned[kv[1]] = 1
+					block = block line "\n"
+				}
+			}
+			/^timeout:/ { has_timeout = 1 }
+			!entries && /^\// {
+				if (!has_timeout) print "timeout: 1"
+				printf "%s\n", block
+				entries = 1
+			}
+			entries { print; next }
+			{ split($0, kv, ":"); if (!(kv[1] in owned) && $0 != "") print }
+		' "$conf" >"$tmp/limine.conf"
+
+		if ! grep -q '^/' "$tmp/limine.conf" || ! grep -q 'protocol:' "$tmp/limine.conf"; then
+			echo "Generated limine.conf has no boot entries, leaving $conf alone." >&2
+			return 1
+		fi
+
+		if ! cmp -s "$tmp/bg.png" /boot/limine-bg.png; then
+			cp "$tmp/bg.png" /boot/limine-bg.png.new
+			mv -f /boot/limine-bg.png.new /boot/limine-bg.png
+		fi
+		if ! cmp -s "$tmp/limine.conf" "$conf"; then
+			cp "$conf" "$conf.bak"
+			cp "$tmp/limine.conf" "$conf.new"
+			mv -f "$conf.new" "$conf"
+		fi
+	fi
+
+	if [ -d "$theme" ]; then
+		cat >"$tmp/theme.conf" <<-EOF
+			[General]
+			background=bg.png
+			backgroundColor=#${c[background]}
+			foreground=#${c[foreground]}
+			accent=#${c[cursor]}
+			surface=#${c[color0]}
+			muted=#${c[color8]}
+			error=#${c[color1]}
+		EOF
+		install -m644 "$tmp/bg.png" "$theme/bg.png"
+		install -m644 "$tmp/theme.conf" "$theme/theme.conf"
+	fi
+}
+
+while stamp=$(staged stamp 2>/dev/null); do
+	apply
+	[ "$(staged stamp 2>/dev/null)" != "$stamp" ] || break
+done

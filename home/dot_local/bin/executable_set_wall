@@ -55,3 +55,4 @@ wall=$(realpath "$wall")
 ln -sf "$wall" "$HOME/.cache/wallpaper"
 mkdir -p "${saved%/*}"
 printf '%s\n' "$wall" >"$saved"
+setsid -f systemd-cat -t boot-theme nice -n 19 "$HOME/.local/bin/boot-theme" "$wall"

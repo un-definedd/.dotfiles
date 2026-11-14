@@ -76,8 +76,6 @@ packages:
       - limine
       - sddm
       - qt6-svg
-      - qt6-5compat
-      - qt6-multimedia-ffmpeg
       - gnome-keyring
       - libsecret
       - playerctl

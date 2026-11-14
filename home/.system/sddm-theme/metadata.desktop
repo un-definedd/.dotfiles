@@ -1,0 +1,7 @@
+[SddmGreeterTheme]
+Name=wallust
+Description=Current wallpaper and wallust palette, laid out like hyprlock
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

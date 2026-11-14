@@ -1,0 +1,40 @@
+{{ if and (eq .chezmoi.os "linux") (not .wsl) -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+apply_sha256={{ include ".system/boot-theme-apply" | sha256sum }}
+qml_sha256={{ include ".system/sddm-theme/Main.qml" | sha256sum }}
+metadata_sha256={{ include ".system/sddm-theme/metadata.desktop" | sha256sum }}
+src={{ joinPath .chezmoi.sourceDir ".system" | squote }}
+theme=/usr/share/sddm/themes/wallust
+
+sudo install -Dm755 "$src/boot-theme-apply" /usr/local/bin/boot-theme-apply
+sudo install -Dm644 -t "$theme" "$src/sddm-theme/Main.qml" "$src/sddm-theme/metadata.desktop"
+printf '[Theme]\nCurrent=wallust\n' | sudo tee /etc/sddm.conf >/dev/null
+sudo rm -f /etc/sddm.conf.d/virtualkbd.conf
+
+sudo install -Dm644 /dev/stdin /etc/systemd/system/boot-theme.service <<'UNIT'
+[Unit]
+Description=Apply the staged wallpaper and palette to Limine and SDDM
+RequiresMountsFor=/boot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/boot-theme-apply {{ .chezmoi.username }}
+UNIT
+
+sudo install -Dm644 /dev/stdin /etc/systemd/system/boot-theme.path <<'UNIT'
+[Unit]
+Description=Watch for a staged wallpaper and palette for Limine and SDDM
+
+[Path]
+PathChanged={{ .chezmoi.homeDir }}/.cache/boot-theme/stamp
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now boot-theme.path
+"$HOME/.local/bin/boot-theme" || true
+{{ end -}}
