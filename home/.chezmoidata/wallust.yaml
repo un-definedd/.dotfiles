@@ -75,9 +75,9 @@ wallust:
     linux: .cache/wallust/nvim.lua
     windows: .cache/wallust/nvim.lua
     wsl: true
-  - name: boot-theme
-    template: boot-theme
-    linux: .config/boot-theme/palette
+  - name: sddm
+    template: sddm.conf
+    linux: /usr/share/sddm/themes/wallust/theme.conf
   - name: t3code
     template: t3code.json
     linux: .t3/userdata/themes/wallust.json

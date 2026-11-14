@@ -7,7 +7,7 @@ palette = "dark"
 {{- range $out := .wallust }}
 {{-   $target := index $out $os }}
 {{-   if and $target (eq (index $out "context" | default $.context) $.context) }}
-{{ $out.name }} = { template = {{ $out.template | squote }}, target = {{ printf "~/%s" $target | squote }} }
+{{ $out.name }} = { template = {{ $out.template | squote }}, target = {{ ternary $target (printf "~/%s" $target) (hasPrefix "/" $target) | squote }} }
 {{-   end }}
 {{- end }}
 {{- if eq $os "windows" }}

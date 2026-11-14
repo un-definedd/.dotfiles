@@ -5,7 +5,9 @@ private.yaml.age
 {{- range $out := .wallust }}
 {{-   range $os := list "linux" "windows" }}
 {{-     with index $out $os }}
+{{-       if not (hasPrefix "/" .) }}
 {{ . }}
+{{-       end }}
 {{-     end }}
 {{-   end }}
 {{- end }}
@@ -88,7 +90,6 @@ AppData/Roaming/flameshot
 .local/bin/set_wall
 .local/bin/set_theme
 .local/bin/set_gtk
-.local/bin/boot-theme
 .local/bin/voxtype-mic
 .config/rofi
 .config/scripts

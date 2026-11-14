@@ -1,0 +1,15 @@
+{{ if and (eq .chezmoi.os "linux") (not .wsl) -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+qml_sha256={{ include ".system/sddm-theme/Main.qml" | sha256sum }}
+metadata_sha256={{ include ".system/sddm-theme/metadata.desktop" | sha256sum }}
+src={{ joinPath .chezmoi.sourceDir ".system" "sddm-theme" | squote }}
+theme=/usr/share/sddm/themes/wallust
+
+sudo install -Dm644 -t "$theme" "$src/Main.qml" "$src/metadata.desktop"
+sudo touch "$theme/theme.conf" "$theme/bg.jpg"
+sudo chown "$USER" "$theme/theme.conf" "$theme/bg.jpg"
+printf '[Theme]\nCurrent=wallust\n' | sudo tee /etc/sddm.conf >/dev/null
+"$HOME/.local/bin/set_wall" || true
+{{ end -}}
