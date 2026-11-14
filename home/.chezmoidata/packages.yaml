@@ -161,7 +161,6 @@ packages:
       - main/make
       - main/mingw
       - main/pwsh
-      - extras/psfzf
       - main/pi-coding-agent
       - extras/idea
       - extras/vscode
@@ -193,5 +192,3 @@ packages:
       - nonportable/pgadmin4-np
       - extras/slack
       - extras/cloudfoundry-cli
-    powershell_modules:
-      - Microsoft.WinGet.CommandNotFound

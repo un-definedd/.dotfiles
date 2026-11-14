@@ -1,63 +1,5 @@
 [console]::InputEncoding = [console]::OutputEncoding = New-Object System.Text.UTF8Encoding
 
-Set-PSReadLineOption -PredictionSource History
-Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
-Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
-Set-PSReadLineOption -EditMode Vi
-Set-PSReadlineKeyHandler -Key Tab -Function MenuComplete
-Set-PSReadLineOption -BellStyle None
-Set-PSReadLineOption -PredictionViewStyle ListView
-Set-PSReadlineOption -HistoryNoDuplicates
-Set-PSReadLineOption -HistorySearchCursorMovesToEnd
-Set-PSReadLineOption -ShowToolTips
-Set-PSReadLineOption -Colors @{ InlinePrediction = "`e[3;2;6m" }
-
-Set-PSReadLineKeyHandler -Key Ctrl+V `
-  -BriefDescription PasteAsHereString `
-  -LongDescription "Paste the clipboard text as a here string" `
-  -ScriptBlock {
-  param($key, $arg)
-
-  Add-Type -Assembly PresentationCore
-  if ([System.Windows.Clipboard]::ContainsText()) {
-    $text = ([System.Windows.Clipboard]::GetText() -replace "\p{Zs}*`r?`n", "`n").TrimEnd()
-    [Microsoft.PowerShell.PSConsoleReadLine]::Insert("@'`n$text`n'@")
-  }
-  else {
-    [Microsoft.PowerShell.PSConsoleReadLine]::Ding()
-  }
-}
-
-$fzfOpts = Join-Path $HOME '.config/fzf/wallust'
-if (Test-Path $fzfOpts) { $env:FZF_DEFAULT_OPTS_FILE = $fzfOpts }
-$lazygitDir = Join-Path $env:LOCALAPPDATA 'lazygit'
-if (Test-Path (Join-Path $lazygitDir 'wallust.yml')) {
-  $env:LG_CONFIG_FILE = (Join-Path $lazygitDir 'config.yml') + ',' + (Join-Path $lazygitDir 'wallust.yml')
-}
-
-Import-Module PSFzf
-Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+f' -PSReadlineChordReverseHistory 'Ctrl+r'
-Set-PsFzfOption -EnableFd:$true
-Set-PsFzfOption -TabExpansion
-Set-Alias -Name fcd -Value Invoke-FuzzySetLocation
-Set-Alias -Name fe -Value Invoke-FuzzyEdit
-Set-Alias -Name fh -Value Invoke-FuzzyHistory
-Set-Alias -Name fkill -Value Invoke-FuzzyKillProcess
-
-Invoke-Expression (zoxide init powershell | Out-String)
-Set-Alias -Name cd -Value z -Force -Option AllScope
-
-Register-ArgumentCompleter -Native -CommandName winget -ScriptBlock {
-  param($wordToComplete, $commandAst, $cursorPosition)
-  [Console]::InputEncoding = [Console]::OutputEncoding = $OutputEncoding = [System.Text.Utf8Encoding]::new()
-  $Local:word = $wordToComplete.Replace('"', '""')
-  $Local:ast = $commandAst.ToString().Replace('"', '""')
-  winget complete --word="$Local:word" --commandline "$Local:ast" --position $cursorPosition | ForEach-Object {
-    [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
-  }
-}
-Import-Module -Name Microsoft.WinGet.CommandNotFound
-
 function which ($command) {
   Get-Command -Name $command -ErrorAction SilentlyContinue |
   Select-Object -ExpandProperty Path -ErrorAction SilentlyContinue
@@ -75,58 +17,15 @@ function pgrep($name) {
   Get-Process $name
 }
 
-function find-file($name) {
-  Get-ChildItem -Recurse -Filter "*${name}*" -ErrorAction SilentlyContinue | ForEach-Object {
-    Write-Output "${_}"
-  }
-}
-
-function add_to_path {
-  param (
-    [string]$addPath,
-    [ValidateSet('Process', 'User', 'Machine')]
-    [string]$Scope = 'Process'
-  )
-  if (Test-Path $addPath) {
-    $arrPath = @([System.Environment]::GetEnvironmentVariable('PATH', $Scope) -split ';' | Where-Object { $_ -and $_.TrimEnd('\') -ne $addPath.TrimEnd('\') })
-    $value = ($arrPath + $addPath) -join ';'
-    [System.Environment]::SetEnvironmentVariable('PATH', $value, $Scope)
-  }
-  else {
-    Throw "'$addPath' is not a valid path."
-  }
-}
-
-function Set-Environment([String] $variable, [String] $value) {
-  Set-ItemProperty "HKCU:\Environment" $variable $value
-  Set-Item -Force -Path "env:$variable" -Value $value
-}
-
-function New-Dir([String] $path) {
-  New-Item $path -ItemType Directory -ErrorAction SilentlyContinue
-  Set-Location $path
-}
-
-Set-Alias grep rg
-Set-Alias -Name ff -Value find-file
-Set-Alias -Name mkd -Value New-Dir
-
 ${function:admin} = { Start-Process wezterm-gui -Verb runAs }
 ${function:betterCat} = { bat -p $args }
 ${function:ezaLs} = { eza --icons --group-directories-first $args }
 ${function:ll} = { eza -l --icons --git --group-directories-first $args }
 ${function:la} = { eza -la --icons --git --group-directories-first $args }
-${function:open} = { explorer $args }
 ${function:touch} = { New-Item $args }
-${function:Set-ParentLocation} = { Set-Location .. }
-${function:gs} = { git status }
 
+Set-Alias grep rg
 Set-Alias -Name cat -Value betterCat -Force
 Set-Alias -Name ls -Value ezaLs -Force -Option AllScope
-Set-Alias -Name copy -Value clip -Force -Option AllScope
-Set-Alias -Name lg -Value lazygit
-Set-Alias -Name g -Value git
-Set-Alias -Name v -Value nvim
 Set-Alias -Name su -Value admin
 Set-Alias -Name sudo -Value admin
-Set-Alias ".." Set-ParentLocation
