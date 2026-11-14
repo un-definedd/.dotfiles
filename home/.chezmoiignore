@@ -52,7 +52,6 @@ AppData
 .config/mise
 .config/fd
 .config/lf
-.config/tmux
 .config/btop
 {{- end }}
 

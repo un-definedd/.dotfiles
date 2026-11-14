@@ -66,10 +66,6 @@ wallust:
     linux: .config/fzf/wallust
     windows: .config/fzf/wallust
     wsl: true
-  - name: tmux
-    template: tmux.conf
-    linux: .config/tmux/wallust.conf
-    wsl: true
   - name: btop
     template: btop.theme
     linux: .config/btop/themes/wallust.theme

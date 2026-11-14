@@ -77,7 +77,6 @@ pkill -USR2 cava
 pkill -USR2 -x btop
 pkill -USR2 -x waybar
 makoctl reload 2>/dev/null
-tmux source-file -q ~/.config/tmux/wallust.conf 2>/dev/null
 
 shift
 exec "$HOME/.local/bin/set_wall" "$@"
