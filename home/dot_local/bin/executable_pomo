@@ -1,9 +1,47 @@
 #!/usr/bin/env bash
 
-if [ -z "$1" ]; then
-	echo "Enter a time"
+usage() {
+	cat <<'EOF'
+Usage: pomo <duration>...
+
+Waits for the duration, then sends a notification.
+
+A duration is a number with a unit: s, m, h or d. A bare number is minutes.
+Units can be joined, and several durations add up.
+
+  pomo 25        25 minutes
+  pomo 90s       90 seconds
+  pomo 2h        2 hours
+  pomo 1.5h      1 hour 30 minutes
+  pomo 1h30m     1 hour 30 minutes
+  pomo 1h 30m    1 hour 30 minutes
+EOF
+}
+
+case ${1:-} in
+"")
+	usage >&2
 	exit 1
-fi
-echo "$1 minutes"
-sleep "$1m"
-notify-send -u critical "Pomodoro" "Time over"
+	;;
+-h | --help)
+	usage
+	exit 0
+	;;
+esac
+
+parts=()
+for arg in "$@"; do
+	if [[ ! $arg =~ ^([0-9]+(\.[0-9]+)?[smhd]?)+$ ]]; then
+		echo "pomo: invalid duration '$arg'" >&2
+		usage >&2
+		exit 1
+	fi
+	while [[ $arg =~ ^([0-9]+(\.[0-9]+)?)([smhd]?)(.*)$ ]]; do
+		parts+=("${BASH_REMATCH[1]}${BASH_REMATCH[3]:-m}")
+		arg=${BASH_REMATCH[4]}
+	done
+done
+
+echo "Timer set for ${parts[*]}"
+sleep "${parts[@]}"
+notify-send -u critical "Pomodoro" "${parts[*]} is over"
