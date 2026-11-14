@@ -1,52 +1,39 @@
 {{- $laptop := index .MonitorsByTag "laptop" }}
-{{- $external := index .MonitorsByTag "external" }}
-{{- if eq .laptop_display "off" -}}
-hl.monitor({
-	output = "desc:{{ $laptop.Description }}",
-	disabled = true,
-})
+{{- $external := index .MonitorsByTag "external" -}}
+local off = io.open(os.getenv("HOME") .. "/.local/state/laptop-display-off")
+if off then
+	off:close()
+end
+
+if off then
+	hl.monitor({
+		output = "desc:{{ $laptop.Description }}",
+		disabled = true,
+	})
+else
+	hl.monitor({
+		output = "desc:{{ $laptop.Description }}",
+		mode = "{{ if isOnAC }}{{ .laptop_mode_ac }}{{ else }}{{ .laptop_mode_bat }}{{ end }}",
+		position = "0x0",
+		scale = "1",
+	})
+	hl.workspace_rule({ workspace = "10", monitor = "desc:{{ $laptop.Description }}", default = true })
+end
 
 hl.monitor({
 	output = "desc:{{ $external.Description }}",
 	mode = "{{ .external_mode }}",
-	position = "0x0",
+	position = off and "0x0" or "1920x-180",
 	scale = "1",
 	cm = "srgb",
 	supports_hdr = -1,
 	supports_wide_color = -1,
 })
 
-for i = 1, 10 do
+for i = 1, off and 10 or 9 do
 	hl.workspace_rule({
 		workspace = tostring(i),
 		monitor = "desc:{{ $external.Description }}",
 		default = (i == 1),
 	})
 end
-{{- else -}}
-hl.monitor({
-	output = "desc:{{ $laptop.Description }}",
-	mode = "{{ if isOnAC }}{{ .laptop_mode_ac }}{{ else }}{{ .laptop_mode_bat }}{{ end }}",
-	position = "0x0",
-	scale = "1",
-})
-
-hl.monitor({
-	output = "desc:{{ $external.Description }}",
-	mode = "{{ .external_mode }}",
-	position = "1920x-180",
-	scale = "1",
-	cm = "srgb",
-	supports_hdr = -1,
-	supports_wide_color = -1,
-})
-
-hl.workspace_rule({ workspace = "10", monitor = "desc:{{ $laptop.Description }}", default = true })
-for i = 1, 9 do
-	hl.workspace_rule({
-		workspace = tostring(i),
-		monitor = "desc:{{ $external.Description }}",
-		default = (i == 1),
-	})
-end
-{{- end }}

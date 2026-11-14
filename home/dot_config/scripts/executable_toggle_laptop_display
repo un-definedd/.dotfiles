@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 
-config="$HOME/.config/hyprdynamicmonitors/config.toml"
+flag="${XDG_STATE_HOME:-$HOME/.local/state}/laptop-display-off"
 
-if grep -q '^laptop_display = "off"' "$config"; then
+if [ -e "$flag" ]; then
+	rm -f "$flag"
 	state=on
 else
+	touch "$flag"
 	state=off
 fi
 
-sed -i "s/^laptop_display = \".*\"/laptop_display = \"$state\"/" "$config"
-pkill -HUP -x hyprdynamicmonitors
+hyprctl reload
 notify-send -u low "Laptop display $state"
