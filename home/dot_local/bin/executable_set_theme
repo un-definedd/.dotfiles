@@ -3,60 +3,23 @@
 schemes="$HOME/.config/wallust/colorschemes"
 state="${XDG_STATE_HOME:-$HOME/.local/state}/theme"
 
-walls="$HOME/.local/share/wallpapers"
-previews="${XDG_CACHE_HOME:-$HOME/.cache}/theme-previews"
-
-preview() {
-	local wall bg fg ac c8 c1 c2 c3 c4 c5 c6 x y w c seg row mvg src
-	wall=$(fd -t f . "$walls/$1" 2>/dev/null | sort | head -n1)
-	read -r bg fg ac c8 c1 c2 c3 c4 c5 c6 < <(jq -r '[.special.background, .special.foreground, .special.cursor, .colors.color8, .colors.color1, .colors.color2, .colors.color3, .colors.color4, .colors.color5, .colors.color6] | join(" ")' "$schemes/$1.json")
-	src=(-size 360x360 "xc:$bg")
-	[ -n "$wall" ] && src=(-define jpeg:size=720x720 "$wall" -resize '360x360^' -gravity center -extent 360x360 +gravity)
-	mvg="scale 1.2,1.2
-fill ${bg}E6 rectangle 0,0 300,16
-fill $ac roundrectangle 8,4 26,12 3,3
-fill $c8 circle 36,8 39,8 circle 48,8 51,8
-fill $fg roundrectangle 260,5 292,11 3,3
-fill $bg stroke $ac stroke-width 2 roundrectangle 30,44 270,262 8,8
-stroke none"
-	y=64
-	for row in "$c4:40 $fg:70 $c8:60" "_:12 $c5:30 $c2:90 $fg:40" "_:12 $c5:30 $c3:50 $c1:70" "$c8:120" \
-		"$c6:50 $fg:80 $c4:46" "_:12 $c2:60 $fg:70" "$ac:24 $fg:110"; do
-		x=48
-		for seg in $row; do
-			w=${seg#*:} c=${seg%:*}
-			[ "$c" = _ ] || mvg+=$'\n'"fill $c roundrectangle $x,$y $((x + w)),$((y + 6)) 3,3"
-			x=$((x + w + 6))
-		done
-		y=$((y + 16))
-	done
-	x=48
-	for c in "$c1" "$c2" "$c3" "$c4" "$c5" "$c6" "$ac" "$fg"; do
-		mvg+=$'\n'"fill $c roundrectangle $x,222 $((x + 22)),244 4,4"
-		x=$((x + 26))
-	done
-	magick "${src[@]}" -draw "$mvg" "$previews/$1.png"
-}
-
 theme="$1"
 if [ -z "$theme" ]; then
-	list=$(fd -e json . "$schemes" -x basename {} .json | sort)
+	mapfile -t list < <(fd -e json . "$schemes" -x basename {} .json | sort)
 	current=$(cat "$state" 2>/dev/null)
-	row=$(grep -nxF "$current" <<<"$list" | cut -d: -f1)
-	row=$((${row:-1} - 1))
-	mkdir -p "$previews"
-	while read -r t; do
-		png="$previews/$t.png"
-		if [ ! -f "$png" ] || [ "$0" -nt "$png" ] || [ "$schemes/$t.json" -nt "$png" ] || [ "$walls/$t" -nt "$png" ]; then
-			preview "$t" &
-		fi
-	done <<<"$list"
-	wait
-	theme=$(while read -r t; do
-		printf '%s\0icon\x1f%s\n' "$t" "$previews/$t.png"
-	done <<<"$list" | rofi -dmenu -i -p "󰏘" -a "$row" -selected-row "$row" \
+	row=0
+	for i in "${!list[@]}"; do
+		[ "${list[$i]}" = "$current" ] && row=$i
+	done
+	pick=$(for t in "${list[@]}"; do
+		jq -r --arg n "$t" '"\($n + "                   " | .[0:19])<span background=\"\(.special.background)\" size=\"125%\"> "
+			+ ([.special.cursor, .colors.color1, .colors.color2, .colors.color3, .colors.color4, .colors.color5, .colors.color6, .colors.color8, .special.foreground]
+				| map("<span foreground=\"\(.)\">●</span> ") | join(""))
+			+ "</span>"' "$schemes/$t.json"
+	done | rofi -dmenu -i -markup-rows -format i -p "󰏘" -a "$row" -selected-row "$row" \
 		-theme "$HOME/.config/rofi/config/theme-picker.rasi")
-	[ -n "$theme" ] || exit 0
+	[ -n "$pick" ] || exit 0
+	theme=${list[$pick]}
 fi
 
 if [ ! -f "$schemes/$theme.json" ]; then

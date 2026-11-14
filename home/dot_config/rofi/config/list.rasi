@@ -1,0 +1,51 @@
+@import "~/.config/rofi/wallust.rasi"
+
+configuration {
+    show-icons: false;
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+
+* {
+    font: "JetBrainsMono Nerd Font 14";
+    text-color: @foreground;
+    background-color: transparent;
+}
+
+window {
+    width: 300px;
+    padding: 8px;
+    border: 1px solid;
+    border-color: @border-soft;
+    border-radius: 12px;
+    background-color: @background;
+}
+
+mainbox {
+    children: [ listview ];
+}
+
+listview {
+    columns: 1;
+    spacing: 4px;
+    scrollbar: false;
+    border: 0;
+    cycle: true;
+}
+
+element {
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+element selected.normal {
+    background-color: @selected-tint;
+    text-color: @accent;
+}
+
+element-text {
+    text-color: inherit;
+    cursor: inherit;
+}

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
-chosen=$(printf '󱐌\n󱟢\n' | rofi -dmenu -selected-row 0 -theme "$HOME/.config/rofi/config/profiles.rasi")
+choice=$(printf '%s\n' "󱐌   Performance" "󱟢   Battery saver" |
+	rofi -dmenu -i -l 2 -format i -theme "$HOME/.config/rofi/config/list.rasi")
 
-case $chosen in
-󱐌) exec "$HOME/.config/scripts/battery_status_change" ac ;;
-󱟢) exec "$HOME/.config/scripts/battery_status_change" bat ;;
+case $choice in
+0) exec "$HOME/.config/scripts/battery_status_change" ac ;;
+1) exec "$HOME/.config/scripts/battery_status_change" bat ;;
 esac
