@@ -23,9 +23,12 @@ wallust:
   - name: rofi
     template: rofi.rasi
     linux: .config/rofi/wallust.rasi
+  - name: gtk3
+    template: gtk3.css
+    linux: .config/gtk-3.0/gtk.css
   - name: gtk4
     template: gtk4.css
-    linux: .cache/wallust/gtk4.css
+    linux: .config/gtk-4.0/gtk.css
   - name: wezterm
     template: wezterm.lua
     linux: .config/wezterm/wallust.lua
