@@ -1,5 +1,14 @@
 # chezmoi:template:left-delimiter="[[" right-delimiter="]]"
+[[- $windows := eq .chezmoi.os "windows" -]]
+[[- $arch := and (eq .chezmoi.os "linux") (not .wsl) -]]
+[[- if $windows -]]
+set shell nu
+set shellopts '--no-config-file'
+set shellflag '-c'
+set previewer "[[ joinPath .chezmoi.homeDir "AppData/Roaming/lf/lf_previewer.cmd" ]]"
+[[- else -]]
 set previewer ~/.config/lf/lf_previewer
+[[- end ]]
 
 # Basic Settings
 set hidden false
@@ -7,6 +16,33 @@ set ignorecase true
 set icons true
 
 # Custom Functions
+[[- if $windows ]]
+cmd mkdir ${{
+  mkdir (input "Directory Name: ")
+}}
+
+cmd mkfile ${{
+  ^$env.EDITOR (input "File Name: ")
+}}
+
+cmd setwallpaper &{{
+  ^set_wall $env.f
+}}
+
+# Archive bindings
+cmd unarchive ${{
+  ^tar -xvf $env.f
+}}
+
+# Trash bindings
+cmd trash ${{
+  ^trash put ...($env.fx | lines)
+}}
+
+cmd restore_trash &{{
+  ^explorer shell:RecycleBinFolder
+}}
+[[- else ]]
 cmd mkdir ${{
   printf "Directory Name: "
   read ans
@@ -19,7 +55,7 @@ cmd mkfile ${{
   $EDITOR $ans
 }}
 
-[[- if not .wsl ]]
+[[- if $arch ]]
 cmd setwallpaper ${{
   set_wall "$f" &
 }}
@@ -46,11 +82,17 @@ cmd trash ${{
 cmd restore_trash ${{
   trash-restore
 }}
+[[- end ]]
 
 # Bindings
 map d
 map m
 
+[[ if $windows -]]
+cmd open &{{
+  start $env.f
+}}
+[[- else -]]
 cmd open ${{
 [[- if .wsl ]]
   "${EDITOR:-nvim}" "$f"
@@ -58,10 +100,11 @@ cmd open ${{
   xdg-open "$f"
 [[- end ]]
 }}
+[[- end ]]
 map c open
 
 map au unarchive
-[[- if not .wsl ]]
+[[- if $arch ]]
 map ae $wine "$f"
 [[- end ]]
 
@@ -86,5 +129,7 @@ map gD cd ~/Documents
 map gd cd ~/Downloads
 map gs cd ~/Sync/screenshots
 map gw cd ~/Sync/wallpapers
+[[- if not $windows ]]
 map gt cd ~/.local/share/Trash/files
+[[- end ]]
 # vim: ft=sh

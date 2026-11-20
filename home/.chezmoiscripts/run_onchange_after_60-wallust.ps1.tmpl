@@ -1,6 +1,9 @@
 {{ if eq .chezmoi.os "windows" -}}
 {{- $sums := list -}}
-{{- range concat (glob (joinPath .chezmoi.sourceDir "dot_config/wallust/templates/*")) (glob (joinPath .chezmoi.sourceDir "dot_config/wallust/colorschemes/*.json")) (list (joinPath .chezmoi.sourceDir ".chezmoidata/wallust.yaml")) -}}
+{{- range includeTemplate "wallust-templates" . | splitList "\n" -}}
+{{-   $sums = append $sums (include (joinPath $.chezmoi.sourceDir "dot_config/wallust/templates" .) | sha256sum) -}}
+{{- end -}}
+{{- range append (glob (joinPath .chezmoi.sourceDir "dot_config/wallust/colorschemes/*.json")) (joinPath .chezmoi.sourceDir ".chezmoidata/wallust.yaml") -}}
 {{-   $sums = append $sums (include . | sha256sum) -}}
 {{- end -}}
 $ErrorActionPreference = 'Stop'
