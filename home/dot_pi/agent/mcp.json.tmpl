@@ -14,7 +14,7 @@
 {{- end }}
 {{- if eq .context "work" }}
     "work-jira-cloud": {
-      "enabled": false,
+      "enabled": true,
       "url": {{ printf "%s/jira-cloud/mcp" $private.work.mcp.common | toJson }},
       "transport": "http"
     },

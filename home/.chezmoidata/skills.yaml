@@ -1,6 +1,8 @@
 skills:
   - repo: vercel-labs/agent-browser
     skills: [agent-browser]
+  - repo: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator
+    skills: [skill-creator]
   - repo: https://github.com/cursor/plugins/tree/main/pstack
     skills:
       [

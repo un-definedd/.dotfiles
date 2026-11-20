@@ -5,6 +5,5 @@ pi:
     collapseChangelog: true
     packages:
       - npm:pi-web-access
-      - npm:context-mode
   personal: {}
   work: {}
