@@ -9,11 +9,6 @@ hotkey = "alt+p"
 # opens the other list.
 mode = "windows"
 
-# In the windows mode, typing also searches the Start menu's apps, like
-# PowerToys Run; open windows rank above apps that match as well. On by
-# default; set here so it's easy to find and turn off.
-installed_apps = true
-
 include_unmanaged = true
 exclude_exe = ["TextInputHost.exe", "ShellExperienceHost.exe"]
 
