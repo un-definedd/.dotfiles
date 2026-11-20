@@ -19,4 +19,6 @@ configuration {
 	kb-remove-char-backward: "";
 	kb-page-prev: "Page_Up,Control+u";
 	kb-page-next: "Page_Down,Control+d";
+	kb-secondary-copy: "Control+y";
+	kb-cancel: "Escape,Control+c,Control+g,Control+bracketleft,MouseSecondary";
 }
