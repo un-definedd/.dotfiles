@@ -11,9 +11,6 @@ wallust:
   - name: waybar
     template: css
     linux: .config/waybar/colors.css
-  - name: waybar-calendar
-    template: waybar-calendar.jsonc
-    linux: .config/waybar/calendar.jsonc
   - name: mako
     template: mako
     linux: .config/mako/colors

@@ -1,0 +1,115 @@
+@import "./colors.css";
+
+window#calendar-overlay {
+  background: transparent;
+}
+
+#calendar-panel {
+  background: alpha(@background, 0.95);
+  color: @foreground;
+  border: 1px solid alpha(@accent, 0.45);
+  border-radius: 14px;
+  font-family: "JetBrainsMono Nerd Font";
+}
+
+#calendar-inner {
+  padding: 18px 24px 14px 24px;
+}
+
+#calendar-header {
+  margin-bottom: 12px;
+}
+
+#calendar-panel .month-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: @accent;
+}
+
+#calendar-panel button {
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+  outline: none;
+  min-width: 0;
+  min-height: 0;
+}
+
+#calendar-panel .nav-btn {
+  background: alpha(@surface, 0.28);
+  color: @foreground;
+  border: 1px solid alpha(@accent, 0.22);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 9px;
+}
+
+#calendar-panel .nav-icon {
+  min-width: 26px;
+  min-height: 24px;
+  padding: 0;
+  font-size: 14px;
+}
+
+#calendar-panel .nav-btn:hover {
+  background: @accent;
+  color: @background;
+  border-color: @accent;
+}
+
+#calendar-panel .weekday {
+  font-size: 10px;
+  font-weight: bold;
+  color: @color3;
+  padding-bottom: 6px;
+}
+
+#calendar-panel .day-btn {
+  background: transparent;
+  color: @foreground;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#calendar-panel .day-btn:hover {
+  background: alpha(@accent, 0.18);
+}
+
+#calendar-panel .day-btn.out {
+  color: alpha(@muted, 0.34);
+  font-weight: normal;
+}
+
+#calendar-panel .day-btn.selected {
+  border-color: @accent;
+}
+
+#calendar-panel .day-btn.today {
+  background: @color1;
+  color: @background;
+  border-color: @color1;
+  font-weight: bold;
+}
+
+#calendar-panel .day-btn.today:hover {
+  background: @accent;
+  border-color: @accent;
+  color: @background;
+}
+
+#calendar-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid alpha(@accent, 0.18);
+}
+
+#calendar-panel .footer-text {
+  font-size: 11px;
+  color: @color6;
+}

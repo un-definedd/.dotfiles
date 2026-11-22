@@ -6,8 +6,7 @@
   "gtk-layer-shell": true,
   "reload_style_on_change": true,
   "include": [
-    "$HOME/.config/waybar/modules.jsonc",
-    "$HOME/.config/waybar/calendar.jsonc"
+    "$HOME/.config/waybar/modules.jsonc"
   ],
   "modules-left": [
     "ext/workspaces",

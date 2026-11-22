@@ -13,14 +13,14 @@ window#waybar {
 }
 
 tooltip {
-  background: @background;
-  opacity: 0.8;
+  background: alpha(@background, 0.95);
   border-radius: 10px;
-  border: 1px solid @accent;
+  border: 1px solid alpha(@accent, 0.45);
 }
 
 tooltip label {
   color: @foreground;
+  padding: 6px 10px;
 }
 
 #backlight,
