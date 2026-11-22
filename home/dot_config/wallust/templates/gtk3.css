@@ -17,3 +17,17 @@
 @define-color dialog_fg_color {{foreground}};
 @define-color popover_bg_color {{color0 | blend(background)}};
 @define-color popover_fg_color {{foreground}};
+
+/* Chromium flattens adw-gtk3-dark's translucent textview selection over
+   view_bg_color and runs Blink's BlendWithWhite(), crushing dark themes to
+   near-black on dark pages. Scope a solid tinted selection to .chromium. */
+textview.chromium text.chromium selection.chromium,
+textview.chromium text.chromium selection.chromium:focus {
+  background-color: mix(@accent_bg_color, white, 0.5);
+  color: #000000;
+}
+
+textview.chromium text.chromium selection.chromium:backdrop {
+  background-color: mix(@accent_bg_color, #d8d8d8, 0.65);
+  color: #000000;
+}
