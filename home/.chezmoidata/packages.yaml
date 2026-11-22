@@ -17,11 +17,19 @@ packages:
       - nushell
       - tmux
       - mise
+      - chezmoi
       - rust
+      - cargo-binstall
       - ripgrep
       - fzf
       - chafa
       - btop
+      - tig
+      - massren
+      - mmv
+      - yt-dlp
+      - android-tools
+      - mongodb-tools-bin
       - kanata-bin
       - wezterm
       - cava
