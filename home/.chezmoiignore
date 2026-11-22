@@ -95,6 +95,7 @@ AppData/Roaming/flameshot
 .local/bin/set_wall
 .local/bin/set_theme
 .local/bin/voxtype-mic
+.local/bin/net-bt-notify
 .local/bin/power-mode-watch
 .config/rofi
 .config/scripts

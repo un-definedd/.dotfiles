@@ -10,6 +10,7 @@ hl.on("hyprland.start", function()
 	local bin = (os.getenv("HOME") or "") .. "/.local/bin/"
 	hl.exec_cmd("mako")
 	hl.exec_cmd("batsignal -w 30 -c 20 -d 10 -m 60")
+	hl.exec_cmd(bin .. "net-bt-notify")
 	hl.exec_cmd(bin .. "power-mode-watch")
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
 	hl.exec_cmd("hyprdynamicmonitors run --enable-lid-events")
