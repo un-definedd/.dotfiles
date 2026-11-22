@@ -43,7 +43,9 @@ Rectangle {
         id: wallpaper
         anchors.fill: parent
         source: config.background || ""
+        sourceSize: Qt.size(root.width, root.height)
         fillMode: Image.PreserveAspectCrop
+        layer.enabled: true
         visible: false
     }
 
@@ -51,6 +53,7 @@ Rectangle {
         anchors.fill: parent
         source: wallpaper
         visible: wallpaper.status === Image.Ready
+        autoPaddingEnabled: false
         blurEnabled: true
         blurMax: 32
         blur: 0.6
