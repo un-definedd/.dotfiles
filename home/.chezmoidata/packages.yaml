@@ -26,6 +26,7 @@ packages:
       - wezterm
       - cava
       - visual-studio-code-bin
+      - zed
       - brave-bin
       - nautilus
       - sushi
@@ -39,7 +40,7 @@ packages:
       - wine
       - obs-studio
       - mangohud
-      - intellij-idea-community-edition
+      - intellij-idea-oss
       - wallust
       - yaru-icon-theme
       - adw-gtk-theme
@@ -48,7 +49,9 @@ packages:
       - ttf-jetbrains-mono
       - ttf-nerd-fonts-symbols
       - noto-fonts-emoji
+      - noto-fonts-cjk
       - hyprland
+      - xdg-desktop-portal-hyprland
       - hyprpicker
       - hypridle
       - hyprlock
@@ -61,7 +64,15 @@ packages:
       - libqalculate
       - satty
       - wayland-protocols
+      - qt5-wayland
+      - qt6-wayland
       - vulkan-intel
+      - lib32-vulkan-intel
+      - intel-media-driver
+      - nvidia-open-dkms
+      - nvidia-prime
+      - nvidia-laptop-power-cfg
+      - libva-nvidia-driver
       - wl-clipboard
       - wtype
       - voxtype-bin
@@ -74,9 +85,17 @@ packages:
       - imagemagick
       - limine
       - sddm
+      - weston
       - qt6-svg
       - gnome-keyring
       - libsecret
+      - pipewire
+      - pipewire-alsa
+      - pipewire-pulse
+      - pipewire-jack
+      - gst-plugin-pipewire
+      - wireplumber
+      - sof-firmware
       - playerctl
       - pamixer
       - pavucontrol
@@ -84,11 +103,18 @@ packages:
       - brillo
       - ddcutil
       - python-gobject
+      - iwd
       - impala
+      - bluez
+      - bluez-utils
       - bluetui
       - kdeconnect
       - tailscale
       - syncthing
+      - asusctl
+      - rog-control-center
+      - power-profiles-daemon
+      - batsignal
       - tuf-fan-boost-notification-git
       - awww
     personal:
