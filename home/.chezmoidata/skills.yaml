@@ -51,3 +51,17 @@ skills:
     skills: [asd-ste100]
   - repo: tedivm/opencode-config
     skills: [gh-cli, parsing-json]
+  - repo: alibaba/open-code-review
+    skills: [open-code-review]
+  - repo: google/elephant-goldfish-model
+    skills:
+      [
+        egm-bootstrap,
+        egm-brainstorm,
+        egm-draft,
+        egm-drift-report,
+        egm-lite,
+        egm-resolve,
+        egm-review-loop,
+        egm-review,
+      ]
