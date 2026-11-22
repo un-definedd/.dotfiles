@@ -26,10 +26,28 @@ fastfetch = "latest"
 "go:git.b4mad.industries/agentic-forges/forgejo-mcp/v3" = "latest"
 {{- end }}
 
+{{- if eq .chezmoi.os "linux" }}
+lazydocker = "latest"
+{{- end }}
+
+{{- if and (eq .chezmoi.os "linux") (not .wsl) }}
+zig = "latest"
+gofumpt = "latest"
+stylua = "latest"
+sqlc = "latest"
+pnpm = "latest"
+codex = "latest"
+claude = "latest"
+antigravity-cli = "latest"
+"aqua:anomalyco/opencode" = "latest"
+mkcert = "latest"
+rclone = "latest"
+"github:ameshkov/dnslookup" = "latest"
+{{- end }}
+
 {{- if .wsl }}
 ripgrep = "latest"
 fzf = "latest"
-lazydocker = "latest"
 {{- if eq .context "work" }}
 java = ["temurin-11", "temurin-17"]
 cf = "latest"
