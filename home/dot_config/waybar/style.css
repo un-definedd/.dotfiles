@@ -61,16 +61,12 @@ tooltip label {
   opacity: 0.2;
 }
 
-#network.wlan {
-  margin-right: 4px;
-}
-
 #network.active {
   margin-left: 0;
 }
 
 #network.active.ethernet {
-  margin-left: 16px;
+  margin-left: 10px;
 }
 
 #tray {
