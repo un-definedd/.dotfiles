@@ -6,6 +6,7 @@
   ],
   "window_hiding_behaviour": "Cloak",
   "cross_monitor_move_behaviour": "Insert",
+  "alt_focus_hack": false,
   "mouse_follows_focus": false,
   "default_workspace_padding": 5,
   "default_container_padding": 5,
