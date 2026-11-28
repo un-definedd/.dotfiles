@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Wallust for DBeaver
+Bundle-SymbolicName: io.github.wallust.dbeaver.theme;singleton:=true
+Bundle-Version: 1.0.0
+Bundle-Vendor: wallust
+Require-Bundle: org.eclipse.e4.ui.css.swt.theme
+Eclipse-BundleShape: dir
+Automatic-Module-Name: io.github.wallust.dbeaver.theme

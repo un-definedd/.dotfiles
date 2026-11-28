@@ -69,6 +69,7 @@ AppData
 {{- if not (and $windows (eq .context "work")) }}
 AppData/Roaming/flameshot
 .config/ghw
+.local/share/dbeaver-wallust
 {{- end }}
 
 {{- if $wsl }}

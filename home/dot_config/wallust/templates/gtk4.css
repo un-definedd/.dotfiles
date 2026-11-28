@@ -2,6 +2,15 @@
   --accent-bg-color: {{cursor}};
   --accent-fg-color: {{background}};
   --accent-color: {{cursor}};
+  --destructive-bg-color: {{color1}};
+  --destructive-fg-color: {{background}};
+  --destructive-color: {{color1}};
+  --success-bg-color: {{color2}};
+  --success-fg-color: {{background}};
+  --success-color: {{color2}};
+  --warning-bg-color: {{color3}};
+  --warning-fg-color: {{background}};
+  --warning-color: {{color3}};
   --window-bg-color: {{background}};
   --window-fg-color: {{foreground}};
   --view-bg-color: {{background}};

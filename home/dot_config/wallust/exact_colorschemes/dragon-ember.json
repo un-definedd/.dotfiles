@@ -1,0 +1,26 @@
+{
+  "special": {
+    "background": "#171515",
+    "foreground": "#CFC9BE",
+    "cursor": "#C98C5E"
+  },
+  "colors": {
+    "color0": "#32302E",
+    "color1": "#CC706A",
+    "color2": "#94A672",
+    "color3": "#CCAF76",
+    "color4": "#85A7AD",
+    "color5": "#B58C9D",
+    "color6": "#8CA99A",
+    "color7": "#CFC9BE",
+    "color8": "#98938A",
+    "color9": "#DF8882",
+    "color10": "#ABBC8B",
+    "color11": "#DEC592",
+    "color12": "#9DBCC2",
+    "color13": "#C9A4B3",
+    "color14": "#A3BFB0",
+    "color15": "#E0DAD0"
+  },
+  "icons": "Yaru-wartybrown"
+}

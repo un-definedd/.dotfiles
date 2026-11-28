@@ -17,7 +17,7 @@ border-color={{foreground | blend(background) | blend(background)}}
 default-timeout=3000
 
 [urgency=critical]
-border-color=#F85149
+border-color={{color1}}
 border-size=2
 layer=overlay
 default-timeout=0

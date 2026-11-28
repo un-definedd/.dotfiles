@@ -3,7 +3,7 @@
 {{- range includeTemplate "wallust-templates" . | splitList "\n" -}}
 {{-   $sums = append $sums (include (joinPath $.chezmoi.sourceDir "dot_config/wallust/templates" .) | sha256sum) -}}
 {{- end -}}
-{{- range append (glob (joinPath .chezmoi.sourceDir "dot_config/wallust/colorschemes/*.json")) (joinPath .chezmoi.sourceDir ".chezmoidata/wallust.yaml") -}}
+{{- range append (glob (joinPath .chezmoi.sourceDir "dot_config/wallust/exact_colorschemes/*.json")) (joinPath .chezmoi.sourceDir ".chezmoidata/wallust.yaml") -}}
 {{-   $sums = append $sums (include . | sha256sum) -}}
 {{- end -}}
 $ErrorActionPreference = 'Stop'
@@ -11,8 +11,21 @@ $ErrorActionPreference = 'Stop'
 $wallustSha256 = '{{ join "" $sums | sha256sum }}'
 $config = Join-Path $HOME '.config/wallust'
 $state = Join-Path $HOME '.local/state/theme'
-$theme = if (Test-Path -LiteralPath $state) { (Get-Content -LiteralPath $state -TotalCount 1).Trim() } else { 'gruvbox-material' }
+$theme = if (Test-Path -LiteralPath $state) { (Get-Content -LiteralPath $state -TotalCount 1).Trim() } else { 'dragon-ember' }
 $scheme = Join-Path $config "colorschemes/$theme.json"
 if (-not (Test-Path -LiteralPath $scheme)) { exit 0 }
 wallust cs $scheme -s -q -d $config
+
+$scoop = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
+$dbeaverCurrent = Join-Path $scoop 'apps/dbeaver/current'
+$dbeaverPlugin = Join-Path $HOME '.local/share/dbeaver-wallust'
+if ((Test-Path -LiteralPath $dbeaverCurrent) -and (Test-Path -LiteralPath $dbeaverPlugin)) {
+    $dropins = Join-Path $dbeaverCurrent 'dropins'
+    $linkFile = Join-Path $dropins 'wallust.link'
+    $expected = "path=$($dbeaverPlugin -replace '\\', '/')`n"
+    if (-not (Test-Path -LiteralPath $linkFile) -or ([System.IO.File]::ReadAllText($linkFile) -ne $expected)) {
+        New-Item -ItemType Directory -Force -Path $dropins | Out-Null
+        [System.IO.File]::WriteAllText($linkFile, $expected, [System.Text.UTF8Encoding]::new($false))
+    }
+}
 {{ end -}}

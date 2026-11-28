@@ -46,6 +46,12 @@ pkill -USR2 cava
 pkill -USR2 -x btop
 pkill -USR2 -x waybar
 makoctl reload 2>/dev/null
+# Nautilus keeps an idle --gapplication-service daemon after its windows close
+# and only loads gtk-4.0/gtk.css on startup. Quit it only when no window is open
+# so switching themes never closes an active file manager window.
+if pgrep -x nautilus >/dev/null && ! hyprctl clients -j 2>/dev/null | jq -e 'any(.[]; .class == "org.gnome.Nautilus")' >/dev/null; then
+	nautilus -q 2>/dev/null || true
+fi
 
 shift
 exec "$HOME/.local/bin/set_wall" "$@"

@@ -39,6 +39,21 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 New-Item -ItemType Directory -Force -Path (Split-Path $state) | Out-Null
 Set-Content -LiteralPath $state -Value $Theme
 
+# Keep DBeaver's dropins link intact across scoop updates (UTF-8 without BOM
+# so Eclipse's Java properties reader parses the `path=` key cleanly).
+$scoop = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
+$dbeaverCurrent = Join-Path $scoop 'apps/dbeaver/current'
+$dbeaverPlugin = Join-Path $HOME '.local/share/dbeaver-wallust'
+if ((Test-Path -LiteralPath $dbeaverCurrent) -and (Test-Path -LiteralPath $dbeaverPlugin)) {
+    $dropins = Join-Path $dbeaverCurrent 'dropins'
+    $linkFile = Join-Path $dropins 'wallust.link'
+    $expected = "path=$($dbeaverPlugin -replace '\\', '/')`n"
+    if (-not (Test-Path -LiteralPath $linkFile) -or ([System.IO.File]::ReadAllText($linkFile) -ne $expected)) {
+        New-Item -ItemType Directory -Force -Path $dropins | Out-Null
+        [System.IO.File]::WriteAllText($linkFile, $expected, [System.Text.UTF8Encoding]::new($false))
+    }
+}
+
 if (Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss' -ErrorAction SilentlyContinue) {
     Start-Process wsl.exe -ArgumentList '--exec', 'sh', '-c', '$HOME/.local/bin/wallust-sync' -WindowStyle Hidden
 }

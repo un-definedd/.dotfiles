@@ -86,3 +86,7 @@ wallust:
     linux: .t3/userdata/themes/wallust.json
     windows: .t3/userdata/themes/wallust.json
     wsl: true
+  - name: dbeaver
+    template: dbeaver.css
+    windows: .local/share/dbeaver-wallust/eclipse/plugins/io.github.wallust.dbeaver.theme_1.0.0/css/wallust.css
+    context: work
