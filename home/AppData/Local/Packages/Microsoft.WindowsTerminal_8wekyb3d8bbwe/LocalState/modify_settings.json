@@ -1,0 +1,25 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Managed keys come from .chezmoitemplates/windows-terminal.json. Keys and
+       profiles that Windows Terminal adds itself are kept. */ -}}
+{{- $current := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $current = fromJsonc .chezmoi.stdin -}}
+{{- end -}}
+{{- $managed := includeTemplate "windows-terminal.json" . | fromJson -}}
+{{- $list := $managed.profiles.list -}}
+{{- $guids := list -}}
+{{- range $list -}}
+{{-   $guids = append $guids (index . "guid") -}}
+{{- end -}}
+{{- range (dig "profiles" "list" list $current) -}}
+{{-   if not (has (index . "guid") $guids) -}}
+{{-     $list = append $list . -}}
+{{-   end -}}
+{{- end -}}
+{{- $_ := set $managed.profiles "list" $list -}}
+{{- range $key, $value := $current -}}
+{{-   if not (hasKey $managed $key) -}}
+{{-     $_ := set $managed $key $value -}}
+{{-   end -}}
+{{- end -}}
+{{ $managed | toPrettyJson "    " }}

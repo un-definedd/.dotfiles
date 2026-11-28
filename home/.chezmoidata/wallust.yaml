@@ -30,6 +30,9 @@ wallust:
     template: wezterm.lua
     linux: .config/wezterm/wallust.lua
     windows: .config/wezterm/wallust.lua
+  - name: windows-terminal
+    template: windows-terminal.json
+    windows: AppData/Local/Microsoft/Windows Terminal/Fragments/wallust/wallust.json
   - name: yasb
     template: yasb.css
     windows: .config/yasb/wallust.css

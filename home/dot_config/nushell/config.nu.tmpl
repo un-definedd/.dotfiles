@@ -1,5 +1,9 @@
 {{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
 $env.config.shell_integration.osc133 = false
+{{- if eq .chezmoi.os "windows" }}
+# Report the cwd to Windows Terminal so duplicated tabs/panes open in the same directory
+if 'WT_SESSION' in $env { $env.config.shell_integration.osc9_9 = true }
+{{- end }}
 $env.config.show_banner = false
 $env.config.buffer_editor = "nvim"
 $env.config.edit_mode = "vi"
