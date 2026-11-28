@@ -1,13 +1,29 @@
 #Requires AutoHotkey v2.0.2
 #SingleInstance Force
+; Use the keyboard hook for all hotkeys so AutoHotkey masks Alt key-up
+; (A_MenuMaskKey) after Alt+key bindings instead of letting RegisterHotKey
+; release an unmasked Alt into the newly focused window's menu bar.
+#UseHook true
 SetWinDelay(0)
 {{- if eq .context "work" }}
 SetCapsLockState "AlwaysOff"
 capsDown := 0
 {{- end }}
 
+; Call komorebic-no-console.exe directly under Scoop to avoid the Scoop shim
+; and hidden console-host startup on every hotkey; fall back to PATH.
+komorebicBin := FindKomorebic()
+
+FindKomorebic() {
+    scoop := EnvGet("SCOOP")
+    if scoop = ""
+        scoop := EnvGet("USERPROFILE") "\scoop"
+    p := scoop "\apps\komorebi\current\komorebic-no-console.exe"
+    return FileExist(p) ? '"' p '"' : "komorebic.exe"
+}
+
 Komorebic(cmd) {
-    RunWait(Format("komorebic.exe {}", cmd), , "Hide")
+    Run(komorebicBin " " cmd, , "Hide")
 }
 
 RunHidden(cmd) {
