@@ -3,7 +3,7 @@
   "defaultProfile": "{9096ee8a-e384-4125-9604-e7447f0a418c}",
   "disabledProfileSources": ["Windows.Terminal.Azure", "Windows.Terminal.Wsl"],
 
-  "confirmCloseAllTabs": false,
+  "warning.confirmCloseAllTabs": false,
   "copyOnSelect": false,
   "focusFollowMouse": true,
   "showTabsInTitlebar": true,
@@ -14,11 +14,18 @@
   "themes": [
     {
       "name": "wallust",
-      "window": { "applicationTheme": "dark" },
+      "window": {
+        "applicationTheme": "dark",
+        "useMica": false,
+        "frame": null,
+        "unfocusedFrame": null,
+        "experimental.rainbowFrame": false
+      },
       "tab": {
         "background": "terminalBackground",
         "unfocusedBackground": "#00000000",
-        "showCloseButton": "never"
+        "showCloseButton": "never",
+        "iconStyle": "default"
       },
       "tabRow": {
         "background": "terminalBackground",

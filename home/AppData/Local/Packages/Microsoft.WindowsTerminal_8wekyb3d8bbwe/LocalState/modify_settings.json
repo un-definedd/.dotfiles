@@ -22,4 +22,10 @@
 {{-     $_ := set $managed $key $value -}}
 {{-   end -}}
 {{- end -}}
+{{- /* Windows Terminal rewrites the file in its own format. If nothing differs
+       semantically, keep its version so `chezmoi diff` stays quiet. */ -}}
+{{- if and $current (eq ($managed | toJson) ($current | toJson)) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
 {{ $managed | toPrettyJson "    " }}
+{{ end -}}
