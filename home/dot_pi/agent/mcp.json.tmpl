@@ -10,7 +10,7 @@
         "FORGEJO_ACCESS_TOKEN": {{ $private.personal.forgejo.token | toJson }},
         "FORGEJO_USER_AGENT": "forgejo-mcp/1.0.0"
       }
-    },
+    }
 {{- end }}
 {{- if eq .context "work" }}
     "work-jira-cloud": {
@@ -39,10 +39,7 @@
       "enabled": false,
       "url": {{ printf "%s/catalyst-beta/mcp" $private.work.mcp.common | toJson }},
       "transport": "http"
-    },
-{{- end }}
-    "markitdown": {
-      "command": "markitdown-mcp"
     }
+{{- end }}
   }
 }
