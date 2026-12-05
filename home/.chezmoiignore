@@ -32,6 +32,7 @@ AppData/Roaming/nushell/zoxide.nu
 {{- end }}
 
 {{- if not $wsl }}
+.config/nushell/wsl-env.nu
 .gradle
 .local/bin/wallust-sync
 .local/bin/code
