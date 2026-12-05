@@ -52,6 +52,7 @@ AppData
 
 {{- if not (eq .chezmoi.os "linux") }}
 .t3
+.claude/skills
 .config/zed
 .local/bin/gw
 .config/nushell
