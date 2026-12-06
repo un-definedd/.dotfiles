@@ -9,7 +9,11 @@ python = "3.14"
 go = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 fd = "latest"
+{{- if .wsl }}
+bat = "0.26.1"
+{{- else }}
 bat = "latest"
+{{- end }}
 zoxide = "latest"
 eza = "latest"
 "aqua:gokcehan/lf" = "latest"
