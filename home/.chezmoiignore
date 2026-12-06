@@ -51,6 +51,11 @@ AppData
 .local/bin/set_theme.cmd
 {{- end }}
 
+{{- if $windows }}
+# Temporarily let Windows Terminal own its settings file.
+AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json
+{{- end }}
+
 {{- if not (eq .chezmoi.os "linux") }}
 .t3
 .claude/skills
