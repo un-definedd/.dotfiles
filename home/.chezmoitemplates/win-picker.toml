@@ -138,4 +138,31 @@ row.title = {{ "{{.key}} · {{.fields.status.name}}" | quote }}
 row.badge = {{ printf "{{.key | trimPrefix %q}}" (printf "%s-" $jira.project) | quote }}
 {{-     end }}
 {{-   end }}
+
+{{-   $snDomain := dig "work" "servicenow" "domain" "" $private | trimPrefix "https://" | trimPrefix "http://" | trimSuffix "/" }}
+{{-   if $snDomain }}
+
+# ServiceNow lookups (private.yaml.age: work.servicenow.domain). The url
+# templates are win-picker's own Go templates, escaped so chezmoi leaves
+# them alone.
+[[source]]
+prefix = "sn"
+name = "ServiceNow"
+type = "url"
+placeholder = "CHG / INC number or search…"
+
+[[source.target]]
+name = "Change"
+pattern = '^(?i)(CHG)?\d+$'
+url = {{ printf `https://%s/change_request.do?sysparm_query=number=CHG{{.q | upper | trimPrefix "CHG"}}` $snDomain | quote }}
+
+[[source.target]]
+name = "Incident"
+pattern = '^(?i)INC\d+$'
+url = {{ printf `https://%s/incident.do?sysparm_query=number={{.q | upper}}` $snDomain | quote }}
+
+[[source.target]]
+name = "Search"
+url = {{ printf `https://%s/text_search_exact_match.do?sysparm_search={{.q}}` $snDomain | quote }}
+{{-   end }}
 {{- end }}
