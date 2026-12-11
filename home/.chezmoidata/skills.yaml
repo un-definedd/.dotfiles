@@ -65,3 +65,5 @@ skills:
         egm-review-loop,
         egm-review,
       ]
+  - repo: github/awesome-copilot
+    skills: [excalidraw-diagram-generator]

@@ -35,6 +35,15 @@
       "url": {{ printf "%s/logging/mcp" $private.work.mcp.obsv | toJson }},
       "transport": "http"
     },
+{{- if and .wsl (index $private.work "sonarqube_mcp_token") }}
+    "sonarqube-local": {
+      "url": "http://localhost:8080/mcp",
+      "headers": {
+        "Authorization": {{ printf "Bearer %s" (index $private.work "sonarqube_mcp_token") | toJson }}
+      },
+      "description": "Local SonarQube Community MCP"
+    },
+{{- end }}
     "work-catalyst-beta": {
       "enabled": false,
       "url": {{ printf "%s/catalyst-beta/mcp" $private.work.mcp.common | toJson }},
