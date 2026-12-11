@@ -50,6 +50,8 @@ bars:
           "separator",
           "wifi",
           "separator",
+          "copilot_usage",
+          "separator",
           "battery",
         ]
 widgets:
@@ -243,6 +245,22 @@ widgets:
         offset_top: 0
       callbacks:
         on_right: "toggle_mute"
+  copilot_usage:
+    type: "yasb.custom.CustomWidget"
+    options:
+      class_name: "copilot-usage-widget"
+      label: "Copilot {data[quota_snapshots][premium_interactions][percent_remaining]}%"
+      label_alt: "Used {data[quota_snapshots][premium_interactions][credits_used]}/{data[quota_snapshots][premium_interactions][entitlement]}"
+      tooltip: true
+      tooltip_label: "Premium credits: {data[quota_snapshots][premium_interactions][credits_used]} / {data[quota_snapshots][premium_interactions][entitlement]} used\nReset: {data[quota_reset_date]}"
+      exec_options:
+        run_cmd: "gh api copilot_internal/user"
+        run_interval: 300000
+        return_format: "json"
+        hide_empty: true
+      callbacks:
+        on_left: "toggle_label"
+        on_right: "exec_custom"
   battery:
     type: "yasb.battery.BatteryWidget"
     options:
