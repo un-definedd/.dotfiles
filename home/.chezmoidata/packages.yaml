@@ -195,6 +195,7 @@ packages:
       - main/mingw
       - main/pwsh
       - main/pi-coding-agent
+      - main/win32yank
       - extras/idea
       - extras/vscode
       - extras/zed

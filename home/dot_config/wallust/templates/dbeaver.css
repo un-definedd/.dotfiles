@@ -38,7 +38,7 @@ IEclipsePreferences#org-eclipse-ui-workbench:dbeaver-sql-editor {
 IEclipsePreferences#org-eclipse-ui-workbench:dbeaver-data-editor {
     preferences:
         'org.jkiss.dbeaver.sql.resultset.color.header.background={{ color0 | blend(background) | rgb }}'
-        'org.jkiss.dbeaver.sql.resultset.color.header.foreground={{ color8 | blend(foreground) | rgb }}'
+        'org.jkiss.dbeaver.sql.resultset.color.header.foreground={{ foreground | rgb }}'
         'org.jkiss.dbeaver.sql.resultset.color.header.border={{ color0 | rgb }}'
         'org.jkiss.dbeaver.sql.resultset.color.header.selected.background={{ color0 | rgb }}'
         'org.jkiss.dbeaver.sql.resultset.color.cell.odd.background={{ background | darken(0.16) | rgb }}'
@@ -47,7 +47,9 @@ IEclipsePreferences#org-eclipse-ui-workbench:dbeaver-data-editor {
         'org.jkiss.dbeaver.sql.resultset.color.selection.background={{ cursor | blend(background) | blend(background) | rgb }}'
         'org.jkiss.dbeaver.sql.resultset.color.selection.foreground={{ foreground | rgb }}'
         'org.jkiss.dbeaver.sql.resultset.color.preview.background={{ background | darken(0.16) | rgb }}'
-        'org.jkiss.dbeaver.sql.resultset.color.null.foreground={{ color8 | blend(color0) | rgb }}'
+        /* color8 is the contrast-checked muted foreground; blending it toward
+         * color0 darkens NULL markers below accessible contrast on the base. */
+        'org.jkiss.dbeaver.sql.resultset.color.null.foreground={{ color8 | rgb }}'
         /* Le type d'une colonne est deja dit par l'icone de son en-tete : le
          * repeter sur chaque cellule le repete une fois par ligne, sur des
          * milliers de lignes, et fait concurrence aux couleurs d'ETAT juste
@@ -193,7 +195,7 @@ ColorDefinition#org-eclipse-ui-editors-stickyLinesSeparatorColor { color: {{ col
 ColorDefinition#org-eclipse-search-ui-match-highlight { color: {{ color3 | blend(background) | blend(background) }}; }
 
 /* Infobulles, survol, en-tetes de formulaire, liens. */
-ColorDefinition#org-eclipse-ui-workbench-HOVER_BACKGROUND { color: {{ color0 | blend(background) }}; }
+ColorDefinition#org-eclipse-ui-workbench-HOVER_BACKGROUND { color: {{ cursor | blend(background) | blend(background) }}; }
 ColorDefinition#org-eclipse-ui-workbench-HOVER_FOREGROUND { color: {{ foreground }}; }
 ColorDefinition#org-eclipse-ui-workbench-INFORMATION_BACKGROUND { color: {{ color0 | blend(background) }}; }
 ColorDefinition#org-eclipse-ui-workbench-INFORMATION_FOREGROUND { color: {{ foreground }}; }
@@ -307,30 +309,29 @@ Composite > *, Composite > * > * {
     color: {{ foreground }};
 }
 
-/* Poser un fond sur un NSButton fait basculer SWT en dessin a plat : rectangle
- * arrondi, remplissage uni, pas de biseau. C'est precisement le rendu qu'on
- * veut ici -- un bouton Catppuccin est plat. Le biseau natif ne l'etait qu'a
- * defaut de fond, et sur base il se confondait avec le panneau.
- * Doit rester APRES `Composite > *`, qui a la meme specificite. */
-/* Un fond en degrade (deux arrets identiques) ne passe pas par
- * Button.setBackgroundColor : il part vers GradientBackgroundListener. Du coup
- * `this.background` reste null cote SWT, et drawBezelWithFrame_inView ne
- * dessine pas sa rampe de +20%/-10%. C'est le seul moyen d'obtenir un aplat. */
+/* Use a solid SWT background, not a CSS gradient. Native Windows buttons
+ * ignore the gradient listener and fall back to the light system button face.
+ * Keep this after `Composite > *`, which has the same selector specificity. */
 Button {
-    background-color: {{ color0 | blend(background) }} {{ color0 | blend(background) }} 100%;
+    background-color: {{ color0 | blend(background) }};
     color: {{ foreground }};
+    swt-background-mode: force;
 }
 /* Cases a cocher et boutons radio sont aussi des Button pour SWT : leur poser
  * un fond casse le glyphe natif. Eclipse fait la meme exception. */
-Button[style~='SWT.CHECK'], Button[style~='SWT.RADIO'],
+Button[style~='SWT.CHECK'], Button[style~='SWT.RADIO'] {
+    background-color: inherit;
+    color: {{ foreground }};
+}
 Button[style~='SWT.ARROW'], Button[style~='SWT.TOGGLE'] {
     background-color: unset;
-    color: unset;
+    color: {{ foreground }};
 }
 
 Combo, List, Text, Spinner, CCombo {
     background-color: {{ background | darken(0.16) }};
     color: {{ foreground }};
+    swt-background-mode: force;
 }
 
 /* macOS derive la couleur du texte des ToolItem desactives depuis le fond, en
@@ -384,7 +385,11 @@ Text[style~='SWT.SEARCH'], Text[style~='SWT.SEARCH'] + Label {
     color: {{ foreground }};
 }
 
-Shell Tree, Shell Table, Shell List, Table, Tree {
+Shell Tree, Tree {
+    background-color: {{ background }};
+    color: {{ foreground }};
+}
+Shell Table, Shell List, Table {
     background-color: {{ background }};
     color: {{ foreground }};
 }
@@ -394,7 +399,7 @@ Shell Tree, Shell Table, Shell List, Table, Tree {
 Table, Tree, .MPart Table, .MPart Tree,
 Composite > Table, Composite > Tree, .View Table, .View Tree {
     swt-header-background-color: {{ background | darken(0.16) }};
-    swt-header-color: {{ color8 | blend(foreground) }};
+    swt-header-color: {{ foreground }};
     /* Les separateurs de colonnes restaient visibles sur une table a colonne
      * vide, ou ils flottent apres le dernier en-tete sans rien delimiter. */
     swt-lines-visible: false;
@@ -466,7 +471,11 @@ CTabItem.busy { color: {{ color8 }}; }
     background-color: {{ background }};
     color: {{ foreground }};
 }
-.MPart Table, .MPart Tree, .MPart ViewForm, .MPart Browser {
+.MPart Table, .MPart ViewForm, .MPart Browser {
+    background-color: {{ background }};
+    color: {{ foreground }};
+}
+.MPart Tree {
     background-color: {{ background }};
     color: {{ foreground }};
 }
@@ -489,11 +498,12 @@ CTabItem.busy { color: {{ color8 }}; }
     color: {{ foreground }};
 }
 .MPart Section > Label { background-color: {{ background }}; color: {{ color8 | blend(foreground) }}; }
-.MPart CCombo, .MPart Spinner, .MPart DatePicker, .MPart DatePicker > Text,
+.MPart Combo, .MPart CCombo, .MPart Spinner, .MPart DatePicker, .MPart DatePicker > Text,
 .MPart ScheduleDatePicker, .MPart ScheduleDatePicker > Text,
 .MPart Text[style~='SWT.READ_ONLY'], .MPart SashForm > Text[style~='SWT.BORDER'] {
     background-color: {{ background | darken(0.16) }};
     color: {{ foreground }};
+    swt-background-mode: force;
 }
 PageSiteComposite > PropertyTable { background-color: {{ background | darken(0.16) }}; color: {{ foreground }}; }
 #org-eclipse-e4-ui-compatibility-editor LayoutCanvas {
@@ -501,15 +511,21 @@ PageSiteComposite > PropertyTable { background-color: {{ background | darken(0.1
     color: {{ foreground }};
 }
 
-Button.disabled { color: {{ color8 | blend(color0) }}; }
+Button.disabled {
+    background-color: {{ color0 | blend(background) }};
+    color: {{ color8 }};
+}
 
 /* Nos propres regles .MPart (0,1,1) battent `Button` (0,0,1) : sans ce rappel
  * les boutons des vues repartent sur le fond du panneau et disparaissent. */
-.MPart Button { background-color: {{ color0 | blend(background) }} {{ color0 | blend(background) }} 100%; color: {{ foreground }}; }
-.MPart Button.disabled { color: {{ color8 | blend(color0) }}; }
+.MPart Button { background-color: {{ color0 | blend(background) }}; color: {{ foreground }}; }
+.MPart Button.disabled {
+    background-color: {{ color0 | blend(background) }};
+    color: {{ color8 }};
+}
 .MPart Button[style~='SWT.CHECK'], .MPart Button[style~='SWT.RADIO'] {
-    background-color: unset;
-    color: unset;
+    background-color: inherit;
+    color: {{ foreground }};
 }
 
 /* Le message d'erreur d'une vue ("Could not create the view: ...") et la zone de
@@ -595,3 +611,10 @@ HeapStatus { background-color: {{ background | darken(0.16) }}; color: {{ color8
 TabbedPropertyTitle { background-color: {{ background | darken(0.16) }}; }
 TabbedPropertyTitle > CLabel { color: {{ color8 | blend(foreground) }}; }
 .ModifiedDragFeedback { background-color: {{ cursor }}; }
+
+/* Keep tree views on the base surface; the native expand glyph is not
+ * independently themeable from SWT CSS on Windows. */
+.MPart Tree, .MPart Section Tree, .View Tree, .View Composite Tree {
+    background-color: {{ background }};
+    color: {{ foreground }};
+}
