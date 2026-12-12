@@ -1,4 +1,11 @@
 {{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+{{- if ne .chezmoi.os "windows" -}}
+# >>> lig pre >>>
+const lig_pre_file = $nu.default-config-dir | path join lig-pre.nu
+const lig_pre_source = if ($lig_pre_file | path exists) { $lig_pre_file } else { null }
+source $lig_pre_source
+# <<< lig pre <<<
+{{- end }}
 $env.config.shell_integration.osc133 = false
 {{- if eq .chezmoi.os "windows" }}
 # Report the cwd to Windows Terminal so duplicated tabs/panes open in the same directory
@@ -71,27 +78,6 @@ def cwd [--windows (-w)] {
   if $windows { ^wslpath -w $env.PWD | str trim | copy } else { $env.PWD | copy }
 }
 
-def fzf-history [] {
-  let pick = history
-    | get command
-    | reverse
-    | uniq
-    | str join (char nul)
-    | ^fzf --read0 --scheme=history --height=40% --query (commandline)
-    | complete
-  if $pick.exit_code == 0 {
-    commandline edit --replace ($pick.stdout | str trim --right)
-  }
-}
-
-$env.config.keybindings = $env.config.keybindings | append {
-  name: fzf_history
-  modifier: control
-  keycode: char_r
-  mode: [vi_insert vi_normal]
-  event: { send: executehostcommand cmd: "fzf-history" }
-}
-
 def o [target: string = "."] {
   if ($env.WSL_DISTRO_NAME? | is-empty) {
     start $target
@@ -139,3 +125,11 @@ const zoxide_source = if ($zoxide_file | path exists) { $zoxide_file } else { nu
 source $zoxide_source
 
 alias cd = z
+{{- if ne .chezmoi.os "windows" }}
+
+# >>> lig post >>>
+const lig_post_file = $nu.default-config-dir | path join lig-post.nu
+const lig_post_source = if ($lig_post_file | path exists) { $lig_post_file } else { null }
+source $lig_post_source
+# <<< lig post <<<
+{{- end }}

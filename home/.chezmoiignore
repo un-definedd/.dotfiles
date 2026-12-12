@@ -16,6 +16,8 @@ private.yaml.age
 AppData/Roaming/nushell/history.txt
 AppData/Local/lazygit/state.yml
 .config/nushell/zoxide.nu
+.config/nushell/lig-pre.nu
+.config/nushell/lig-post.nu
 AppData/Roaming/nushell/zoxide.nu
 .pi/agent/*
 !.pi/agent/settings.json

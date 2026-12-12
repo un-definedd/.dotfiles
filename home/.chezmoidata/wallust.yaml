@@ -73,6 +73,10 @@ wallust:
     template: btop.theme
     linux: .config/btop/themes/wallust.theme
     wsl: true
+  - name: lig
+    template: lig.toml
+    linux: .config/lig/config.toml
+    wsl: true
   - name: nvim
     template: nvim.lua
     linux: .cache/wallust/nvim.lua

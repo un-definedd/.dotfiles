@@ -12,6 +12,13 @@ if [ ! -s /etc/apt/keyrings/fury-nushell.gpg ]; then
 fi
 echo "deb [signed-by=/etc/apt/keyrings/fury-nushell.gpg] https://apt.fury.io/nushell/ /" | sudo tee /etc/apt/sources.list.d/fury-nushell.list
 
+if [ ! -s /etc/apt/keyrings/lig.gpg ]; then
+    sudo install -d /etc/apt/keyrings
+    curl -fsSL https://kevengoncalves.github.io/lig/apt/lig.gpg | sudo tee /etc/apt/keyrings/lig.gpg >/dev/null
+    sudo chmod 644 /etc/apt/keyrings/lig.gpg
+fi
+echo "deb [signed-by=/etc/apt/keyrings/lig.gpg] https://kevengoncalves.github.io/lig/apt stable main" | sudo tee /etc/apt/sources.list.d/lig.list >/dev/null
+
 sudo env DEBIAN_FRONTEND=noninteractive apt-get update
 sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
 {{- range concat .packages.wsl.common (index .packages.wsl .context) }}

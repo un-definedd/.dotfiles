@@ -1,0 +1,89 @@
+[ui]
+icons = "nerd"
+
+[keys]
+accept = ["tab"]
+next = ["down", "ctrl-n"]
+prev = ["up", "ctrl-p"]
+
+[colors]
+bg = "{{background}}"
+fg = "{{foreground}}"
+selected_bg = "{{color0}}"
+selected_fg = "{{color15}}"
+description_fg = "{{color8}}"
+selected_description_fg = "{{foreground}}"
+match_fg = "{{cursor}}"
+border_fg = "{{foreground | blend(background)}}"
+border_bg = "default"
+scrollbar_fg = "{{color0}}"
+scrollbar_thumb = "{{cursor}}"
+info_fg = "{{color8}}"
+
+[icons]
+# Kinds
+command = { color = "{{color5}}" }
+subcommand = { color = "{{color6}}" }
+option = { color = "{{color3}}" }
+arg = { color = "{{color2}}" }
+folder = { color = "{{color4}}" }
+file = { color = "{{foreground}}" }
+shortcut = { color = "{{cursor}}" }
+loading = { color = "{{color8}}" }
+enter = { color = "{{color2}}" }
+back = { color = "{{color4}}" }
+
+# Shell
+alias = { color = "{{color5}}" }
+function = { color = "{{color5}}" }
+builtin = { color = "{{color5}}" }
+terminal = { color = "{{color5}}" }
+variable = { color = "{{color3}}" }
+history = { color = "{{color8}}" }
+
+# Git
+git-branch = { color = "{{cursor}}" }
+git-tag = { color = "{{color3}}" }
+git-commit = { color = "{{cursor}}" }
+git-remote = { color = "{{color6}}" }
+git-stash = { color = "{{color5}}" }
+git-added = { color = "{{color2}}" }
+git-modified = { color = "{{color3}}" }
+git-deleted = { color = "{{color1}}" }
+
+# Packages, containers, and system
+package = { color = "{{color3}}" }
+npm = { color = "{{color1}}" }
+rust = { color = "{{cursor}}" }
+python = { color = "{{color3}}" }
+docker = { color = "{{color4}}" }
+container = { color = "{{color4}}" }
+process = { color = "{{color2}}" }
+service = { color = "{{color2}}" }
+script = { color = "{{color2}}" }
+host = { color = "{{color4}}" }
+user = { color = "{{color4}}" }
+volume = { color = "{{color4}}" }
+network = { color = "{{color6}}" }
+cloud = { color = "{{color6}}" }
+version = { color = "{{color5}}" }
+
+# Common file types
+"*.rs" = { color = "{{cursor}}" }
+"*.go" = { color = "{{color6}}" }
+"*.py" = { color = "{{color3}}" }
+"*.js" = { color = "{{color3}}" }
+"*.ts" = { color = "{{color4}}" }
+"*.tsx" = { color = "{{color6}}" }
+"*.jsx" = { color = "{{color6}}" }
+"*.java" = { color = "{{color1}}" }
+"*.lua" = { color = "{{color4}}" }
+"*.sh" = { color = "{{color2}}" }
+"*.nu" = { color = "{{color2}}" }
+"*.json" = { color = "{{color3}}" }
+"*.toml" = { color = "{{color8}}" }
+"*.yaml" = { color = "{{color8}}" }
+"*.yml" = { color = "{{color8}}" }
+"*.md" = { color = "{{color6}}" }
+"*.lock" = { color = "{{color8}}" }
+Dockerfile = { color = "{{color4}}" }

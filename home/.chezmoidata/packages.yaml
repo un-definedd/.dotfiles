@@ -15,6 +15,7 @@ packages:
       - ffmpeg
       - ghostscript
       - nushell
+      - lig-bin
       - tmux
       - mise
       - chezmoi
@@ -153,6 +154,7 @@ packages:
       - tldr
       - ffmpeg
       - nushell
+      - lig
       - tmux
       - wl-clipboard
     personal: []
