@@ -44,13 +44,13 @@ bars:
       center: ["date", "separator", "time"]
       right:
         [
+          "copilot_usage",
+          "separator",
           "brightness",
           "separator",
           "volume",
           "separator",
           "wifi",
-          "separator",
-          "copilot_usage",
           "separator",
           "battery",
         ]
@@ -249,18 +249,18 @@ widgets:
     type: "yasb.custom.CustomWidget"
     options:
       class_name: "copilot-usage-widget"
-      label: "Copilot {data[quota_snapshots][premium_interactions][percent_remaining]}%"
-      label_alt: "Used {data[quota_snapshots][premium_interactions][credits_used]}/{data[quota_snapshots][premium_interactions][entitlement]}"
+      label: "<span class=\"copilot-icon\">\uf4b0</span> {data[used]} / {data[entitlement]}"
       tooltip: true
-      tooltip_label: "Premium credits: {data[quota_snapshots][premium_interactions][credits_used]} / {data[quota_snapshots][premium_interactions][entitlement]} used\nReset: {data[quota_reset_date]}"
+      tooltip_label: "{data[used_exact]} / {data[entitlement_exact]}"
       exec_options:
-        run_cmd: "gh api copilot_internal/user"
-        run_interval: 300000
+        run_cmd: 'nu --no-config-file "%USERPROFILE%\.config\yasb\copilot-usage.nu"'
+        run_interval: 100000
         return_format: "json"
         hide_empty: true
       callbacks:
-        on_left: "toggle_label"
-        on_right: "exec_custom"
+        on_left: "exec cmd.exe /c start https://github.com/settings/copilot"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"
   battery:
     type: "yasb.battery.BatteryWidget"
     options:

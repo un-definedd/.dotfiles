@@ -49,8 +49,30 @@
   color: var(--separator);
 }
 
+.tooltip {
+  background-color: var(--popup);
+  border: 1px solid var(--separator);
+  border-radius: 4px;
+  color: var(--fg);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-family: "JetBrainsMono NFP Thin";
+  font-weight: 500;
+  margin-top: 4px;
+}
+
 .copilot-usage-widget .label {
   color: var(--accent);
+}
+
+.copilot-usage-widget .copilot-icon {
+  image: url("copilot.svg");
+  margin-right: 6px;
+  color: transparent;
+  min-width: 14px;
+  max-width: 14px;
+  min-height: 14px;
+  max-height: 14px;
 }
 
 .komorebi-workspaces .ws-btn {
