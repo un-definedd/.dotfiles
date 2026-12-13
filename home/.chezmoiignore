@@ -79,9 +79,6 @@ AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settin
 AppData/Roaming/flameshot
 .config/ghw
 .local/share/dbeaver-wallust
-.local/bin/slack-wallust.mjs
-.local/bin/slack-wallust.ps1
-.local/bin/slack-wallust.cmd
 {{- end }}
 
 {{- if $wsl }}

@@ -45,18 +45,6 @@ if ($bundles_info | path exists) and ($dbeaver_bundle | path exists) {
   }
 }
 
-let slack_exe = $scoop | path join "apps" "slack" "current" "slack.exe"
-let slack_script = $nu.home-dir | path join ".local" "bin" "slack-wallust.mjs"
-let slack_launcher = $nu.home-dir | path join ".local" "bin" "slack-wallust.ps1"
-if ($slack_exe | path exists) and ($slack_script | path exists) {
-  if ($slack_launcher | path exists) and (which pwsh | is-not-empty) {
-    ^pwsh -NoProfile -ExecutionPolicy Bypass -File $slack_launcher -EnsureShortcut | complete | ignore
-  }
-  let runtime = [node bun] | where {|r| which $r | is-not-empty } | get 0?
-  if ($runtime != null) {
-    ^$runtime $slack_script --sync | complete | ignore
-  }
-}
 {{- else }}
 ^wallust cs $scheme -qs
 {{- end }}

@@ -95,6 +95,6 @@ wallust:
     windows: .local/share/dbeaver-wallust/eclipse/plugins/io.github.wallust.dbeaver.theme_1.0.0/css/wallust.css
     context: work
   - name: slack
-    template: slack.css
-    windows: .cache/wallust/slack.css
+    template: slack-theme.txt
+    windows: .cache/wallust/slack-theme.txt
     context: work

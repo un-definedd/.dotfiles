@@ -88,21 +88,6 @@ def main [
     }
   }
 
-  # Keep Scoop's Slack Start Menu shortcut pointing at slack-wallust.ps1 across
-  # scoop updates, and live-push the new CSS to any running Slack CDP session.
-  let slack_exe = $scoop | path join "apps" "slack" "current" "slack.exe"
-  let slack_script = $env.FILE_PWD | path join "slack-wallust.mjs"
-  let slack_launcher = $env.FILE_PWD | path join "slack-wallust.ps1"
-  if ($slack_exe | path exists) and ($slack_script | path exists) {
-    if ($slack_launcher | path exists) and (which pwsh | is-not-empty) {
-      ^pwsh -NoProfile -ExecutionPolicy Bypass -File $slack_launcher -EnsureShortcut | complete | ignore
-    }
-    let runtime = [node bun] | where {|r| which $r | is-not-empty } | get 0?
-    if ($runtime != null) {
-      ^$runtime $slack_script --sync | complete | ignore
-    }
-  }
-
   if (which wsl.exe | is-not-empty) {
     let lxss = ^reg query 'HKCU\Software\Microsoft\Windows\CurrentVersion\Lxss' | complete
     if $lxss.exit_code == 0 and ($lxss.stdout | lines | any {|l| $l | str starts-with 'HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Lxss\' }) {
