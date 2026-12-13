@@ -1,0 +1,63 @@
+{{ if or (eq .chezmoi.os "windows") (and (eq .chezmoi.os "linux") (not .wsl)) -}}
+{{- $sums := list -}}
+{{- range includeTemplate "wallust-templates" . | splitList "\n" -}}
+{{-   $sums = append $sums (include (joinPath $.chezmoi.sourceDir "dot_config/wallust/templates" .) | sha256sum) -}}
+{{- end -}}
+{{- range append (glob (joinPath .chezmoi.sourceDir "dot_config/wallust/exact_colorschemes/*.json")) (joinPath .chezmoi.sourceDir ".chezmoidata/wallust.yaml") -}}
+{{-   $sums = append $sums (include . | sha256sum) -}}
+{{- end -}}
+#!/usr/bin/env nu
+
+# wallust_sha256: {{ join "" $sums | sha256sum }}
+let config = $nu.home-dir | path join ".config" "wallust"
+let state_home = $env.XDG_STATE_HOME? | default ($nu.home-dir | path join ".local" "state")
+let state = $state_home | path join "theme"
+let theme = if ($state | path exists) {
+  open --raw $state | lines | get 0? | default "" | str trim
+} else { "" }
+let theme = if ($theme | is-empty) { "dragon-ember" } else { $theme }
+let scheme = $config | path join "colorschemes" $"($theme).json"
+if not ($scheme | path exists) { exit 0 }
+
+{{- if eq .chezmoi.os "windows" }}
+^wallust cs $scheme -s -q -d $config
+
+let scoop = $env.SCOOP? | default ($nu.home-dir | path join "scoop")
+let dbeaver_bundle = $nu.home-dir | path join ".local" "share" "dbeaver-wallust" "eclipse" "plugins" "io.github.wallust.dbeaver.theme_1.0.0"
+let bundles_info = $scoop | path join "apps" "dbeaver" "current" "configuration" "org.eclipse.equinox.simpleconfigurator" "bundles.info"
+if ($bundles_info | path exists) and ($dbeaver_bundle | path exists) {
+  let uri_path = $dbeaver_bundle
+    | str replace --all '\' '/'
+    | str trim --right --char '/'
+    | str replace --all '%' '%25'
+    | str replace --all ' ' '%20'
+    | str replace --all '#' '%23'
+    | str replace --all '?' '%3F'
+  let entry = $"io.github.wallust.dbeaver.theme,1.0.0,file:/($uri_path)/,4,false"
+  let lines = open --raw $bundles_info | lines
+  if $entry not-in $lines {
+    $lines
+    | where {|l| not ($l | str starts-with "io.github.wallust.dbeaver.theme,") }
+    | append $entry
+    | str join (char nl)
+    | $"($in)(char nl)"
+    | save -f $bundles_info
+  }
+}
+
+let slack_exe = $scoop | path join "apps" "slack" "current" "slack.exe"
+let slack_script = $nu.home-dir | path join ".local" "bin" "slack-wallust.mjs"
+let slack_launcher = $nu.home-dir | path join ".local" "bin" "slack-wallust.ps1"
+if ($slack_exe | path exists) and ($slack_script | path exists) {
+  if ($slack_launcher | path exists) and (which pwsh | is-not-empty) {
+    ^pwsh -NoProfile -ExecutionPolicy Bypass -File $slack_launcher -EnsureShortcut | complete | ignore
+  }
+  let runtime = [node bun] | where {|r| which $r | is-not-empty } | get 0?
+  if ($runtime != null) {
+    ^$runtime $slack_script --sync | complete | ignore
+  }
+}
+{{- else }}
+^wallust cs $scheme -qs
+{{- end }}
+{{ end -}}

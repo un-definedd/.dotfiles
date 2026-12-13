@@ -1,10 +1,12 @@
 /* Wallust for DBeaver
  * Rendered dynamically by wallust from the active set_theme palette.
+ * Attached as a stylesheet extension to org.eclipse.e4.ui.css.theme.e4_dark so
+ * DBeaver's UIStyles.isDarkTheme() and Windows native dark mode stay active.
  * Adapted from dbeaver-catppuccin (MIT License, Copyright (c) 2026 Jeremie Alvin).
  */
 
 /* ================================================================== *
- * PREFERENCES - miroir exact des noeuds utilises par DBeaver
+ * PREFERENCES - Eclipse text editor & legacy DBeaver preference mirrors
  * ================================================================== */
 
 IEclipsePreferences#org-eclipse-ui-workbench:dbeaver-sql-editor {
@@ -47,18 +49,7 @@ IEclipsePreferences#org-eclipse-ui-workbench:dbeaver-data-editor {
         'org.jkiss.dbeaver.sql.resultset.color.selection.background={{ cursor | blend(background) | blend(background) | rgb }}'
         'org.jkiss.dbeaver.sql.resultset.color.selection.foreground={{ foreground | rgb }}'
         'org.jkiss.dbeaver.sql.resultset.color.preview.background={{ background | darken(0.16) | rgb }}'
-        /* color8 is the contrast-checked muted foreground; blending it toward
-         * color0 darkens NULL markers below accessible contrast on the base. */
         'org.jkiss.dbeaver.sql.resultset.color.null.foreground={{ color8 | rgb }}'
-        /* Le type d'une colonne est deja dit par l'icone de son en-tete : le
-         * repeter sur chaque cellule le repete une fois par ligne, sur des
-         * milliers de lignes, et fait concurrence aux couleurs d'ETAT juste
-         * au-dessus -- modifiee, en erreur -- qui, elles, ne sont annoncees
-         * nulle part ailleurs. On rend donc le budget couleur a l'etat, comme
-         * le font DataGrip et PhpStorm. `null` garde sa teinte en retrait :
-         * une absence de valeur ne se distingue pas autrement d'une chaine
-         * vide. Ecart assume avec le port VS Code, qui thematise un editeur de
-         * code, ou aucun en-tete n'annonce le type d'un litteral. */
         'org.jkiss.dbeaver.sql.resultset.color.string.foreground={{ foreground | rgb }}'
         'org.jkiss.dbeaver.sql.resultset.color.numeric.foreground={{ foreground | rgb }}'
         'org.jkiss.dbeaver.sql.resultset.color.datetime.foreground={{ foreground | rgb }}'
@@ -95,9 +86,6 @@ IEclipsePreferences#org-eclipse-ui-workbench:org-eclipse-draw2d {
         'org.eclipse.gef.color.line.foreground={{ color8 | blend(color0) | rgb }}'
 }
 
-/* Couleurs de l'editeur de texte Eclipse : ce ne sont PAS des ColorDefinition,
- * uniquement des preferences. Sans ce bloc, fond, ligne courante, numeros de
- * ligne et selection restent ceux du theme de base. */
 IEclipsePreferences#org-eclipse-ui-editors:org-eclipse-ui-themes {
     preferences:
         'AbstractTextEditor.Color.Background.SystemDefault=false'
@@ -110,7 +98,7 @@ IEclipsePreferences#org-eclipse-ui-editors:org-eclipse-ui-themes {
         'AbstractTextEditor.Color.SelectionForeground={{ foreground | rgb }}'
         'AbstractTextEditor.Color.FindScope={{ color4 | blend(color6) | blend(background) | blend(background) | blend(background) | rgb }}'
         'currentLineColor={{ color0 | blend(background) | rgb }}'
-        'lineNumberColor={{ color8 | blend(color0) | rgb }}'
+        'lineNumberColor={{ color8 | rgb }}'
         'printMarginColor={{ color0 | rgb }}'
         'hyperlinkColor.SystemDefault=false'
         'hyperlinkColor={{ color4 | rgb }}'
@@ -132,20 +120,16 @@ IEclipsePreferences#org-eclipse-ui-editors:org-eclipse-ui-themes {
 }
 
 /* ================================================================== *
- * COLOR DEFINITIONS - ce que DBeaver ne pilote pas par preferences
+ * COLOR DEFINITIONS - Eclipse workbench & DBeaver 26.x ColorRegistry
  * ================================================================== */
 
-/* Le theme Dark d'Eclipse CREE ces deux definitions en CSS (aucun plugin.xml ne
- * les declare) puis les reference dans onze regles : Combo, Text, List, Tree,
- * Table, Form... En posant seulement des hex litteraux, on laissait ces regles
- * resoudre sur les gris d'Eclipse -- ou sur du blanc Aqua pour les controles
- * natifs comme le combo de projet. Les redefinir propage la palette d'un coup. */
 ColorDefinition#org-eclipse-ui-workbench-DARK_BACKGROUND { color: {{ background | darken(0.16) }}; }
 ColorDefinition#org-eclipse-ui-workbench-DARK_FOREGROUND { color: {{ foreground }}; }
 
-/* Onglets. */
+/* Tabs */
 ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_BG_START { color: {{ background }}; }
 ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_BG_END { color: {{ background }}; }
+ColorDefinition#org-eclipse-ui-workbench-ACTIVE_EDITOR_TAB_BG { color: {{ background }}; }
 ColorDefinition#org-eclipse-ui-workbench-ACTIVE_TAB_TEXT_COLOR { color: {{ foreground }}; }
 ColorDefinition#org-eclipse-ui-workbench-ACTIVE_NOFOCUS_TAB_BG_START { color: {{ background | darken(0.16) }}; }
 ColorDefinition#org-eclipse-ui-workbench-ACTIVE_NOFOCUS_TAB_BG_END { color: {{ background | darken(0.16) }}; }
@@ -154,10 +138,6 @@ ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_BG_START { color: {{ backg
 ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_BG_END { color: {{ background | darken(0.16) }}; }
 ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_TEXT_COLOR { color: {{ color8 }}; }
 
-/* Meme cas que DARK_BACKGROUND : ces definitions n'existent dans aucun
- * plugin.xml, le theme Dark d'Eclipse les cree en CSS et le rendu d'onglets les
- * lit. Sans elles, la zone vide des barres d'onglets et les filets restaient au
- * degrade #49484C -> #48484C d'Eclipse. */
 ColorDefinition#org-eclipse-ui-workbench-ACTIVE_UNSELECTED_TABS_COLOR_START { color: {{ background | darken(0.16) }}; }
 ColorDefinition#org-eclipse-ui-workbench-ACTIVE_UNSELECTED_TABS_COLOR_END { color: {{ background | darken(0.16) }}; }
 ColorDefinition#org-eclipse-ui-workbench-INACTIVE_UNSELECTED_TABS_COLOR_START { color: {{ background | darken(0.16) }}; }
@@ -181,11 +161,11 @@ ColorDefinition#org-eclipse-ui-workbench-INACTIVE_TAB_UNSELECTED_TEXT_COLOR { co
 ColorDefinition#org-eclipse-ui-workbench-SECONDARY_BACKGROUND { color: {{ color0 | blend(background) }}; }
 ColorDefinition#org-eclipse-ui-workbench-LINK_COLOR { color: {{ color4 }}; }
 
-/* Editeur de texte. */
+/* Text editor */
 ColorDefinition#org-eclipse-ui-editors-backgroundColor { color: {{ background }}; }
 ColorDefinition#org-eclipse-ui-editors-foregroundColor { color: {{ foreground }}; }
 ColorDefinition#org-eclipse-ui-editors-currentLineColor { color: {{ color0 | blend(background) }}; }
-ColorDefinition#org-eclipse-ui-editors-lineNumberRulerColor { color: {{ color8 | blend(color0) }}; }
+ColorDefinition#org-eclipse-ui-editors-lineNumberRulerColor { color: {{ color8 }}; }
 ColorDefinition#org-eclipse-ui-editors-printMarginColor { color: {{ color0 }}; }
 ColorDefinition#org-eclipse-ui-editors-rangeIndicatorColor { color: {{ color0 }}; }
 ColorDefinition#org-eclipse-ui-editors-findScope { color: {{ color4 | blend(color6) | blend(background) | blend(background) | blend(background) }}; }
@@ -194,7 +174,7 @@ ColorDefinition#org-eclipse-ui-editors-inlineAnnotationColor { color: {{ color8 
 ColorDefinition#org-eclipse-ui-editors-stickyLinesSeparatorColor { color: {{ color0 }}; }
 ColorDefinition#org-eclipse-search-ui-match-highlight { color: {{ color3 | blend(background) | blend(background) }}; }
 
-/* Infobulles, survol, en-tetes de formulaire, liens. */
+/* Tooltips, hover, form headers, links */
 ColorDefinition#org-eclipse-ui-workbench-HOVER_BACKGROUND { color: {{ cursor | blend(background) | blend(background) }}; }
 ColorDefinition#org-eclipse-ui-workbench-HOVER_FOREGROUND { color: {{ foreground }}; }
 ColorDefinition#org-eclipse-ui-workbench-INFORMATION_BACKGROUND { color: {{ color0 | blend(background) }}; }
@@ -210,11 +190,11 @@ ColorDefinition#ACTIVE_HYPERLINK_COLOR { color: {{ color4 | blend(color6) }}; }
 ColorDefinition#ERROR_COLOR { color: {{ color1 }}; }
 ColorDefinition#DECORATIONS_COLOR { color: {{ color8 }}; }
 ColorDefinition#QUALIFIER_COLOR { color: {{ color8 }}; }
-ColorDefinition#COUNTER_COLOR { color: {{ color8 | blend(color0) }}; }
+ColorDefinition#COUNTER_COLOR { color: {{ color8 }}; }
 ColorDefinition#CONTENT_ASSIST_BACKGROUND_COLOR { color: {{ color0 | blend(background) }}; }
 ColorDefinition#CONTENT_ASSIST_FOREGROUND_COLOR { color: {{ foreground }}; }
 
-/* Comparaison et fusion. */
+/* Compare & merge */
 ColorDefinition#ADDITION_COLOR { color: {{ color2 }}; }
 ColorDefinition#DELETION_COLOR { color: {{ color1 }}; }
 ColorDefinition#CONFLICTING_COLOR { color: {{ color1 | blend(color3) }}; }
@@ -225,8 +205,7 @@ ColorDefinition#RESOLVED_COLOR { color: {{ color2 }}; }
 ColorDefinition#org-eclipse-jface-REVISION_NEWEST_COLOR { color: {{ color2 }}; }
 ColorDefinition#org-eclipse-jface-REVISION_OLDEST_COLOR { color: {{ color0 }}; }
 
-/* GEF : widgets des diagrammes. L'ordre de luminance lightest > button >
- * darker > darkest s'inverse entre flavors claires et sombres, build.py gere. */
+/* GEF */
 ColorDefinition#org-eclipse-gef-color-button { color: {{ color0 | blend(background) }}; }
 ColorDefinition#org-eclipse-gef-color-button-lightest { color: {{ color0 | blend(color8) }}; }
 ColorDefinition#org-eclipse-gef-color-button-darker { color: {{ background | darken(0.16) }}; }
@@ -250,7 +229,78 @@ ColorDefinition#org-eclipse-gef-color-title-inactive-gradient { color: {{ color0
 ColorDefinition#org-eclipse-gef-color-tooltip-background { color: {{ color0 | blend(background) }}; }
 ColorDefinition#org-eclipse-gef-color-tooltip-foreground { color: {{ foreground }}; }
 
-/* DBeaver : diagrammes ERD. */
+/* DBeaver SQL Editor (ColorDefinitions override e4-dark-sql-editor.css) */
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-text-background { color: {{ background }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-text-foreground { color: {{ foreground }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-disabled-background { color: {{ background | darken(0.16) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-keyword-foreground { color: {{ color5 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-datatype-foreground { color: {{ color3 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-function-foreground { color: {{ color4 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-string-foreground { color: {{ color2 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-number-foreground { color: {{ color1 | blend(color3) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-comment-foreground { color: {{ color8 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-delimiter-foreground { color: {{ color8 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-parameter-foreground { color: {{ color9 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-sqlVariable-foreground { color: {{ color12 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-command-foreground { color: {{ color13 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-semanticError-foreground { color: {{ color1 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-table-foreground { color: {{ color6 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-table-alias-foreground { color: {{ color14 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-column-foreground { color: {{ color12 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-column-derived-foreground { color: {{ color4 | blend(color6) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-schema-foreground { color: {{ color4 | blend(color6) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-composite-field-foreground { color: {{ color15 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-aiSuggestion-foreground { color: {{ color8 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-editor-color-aiSuggestion-background { color: {{ color5 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-ui-general-color-warning-foreground { color: {{ color3 }}; }
+ColorDefinition#org-jkiss-dbeaver-ui-general-color-error-foreground { color: {{ color1 }}; }
+
+/* DBeaver Data Editor / Result Set (overrides e4-dark-data-editor.css) */
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-header-background { color: {{ color0 | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-header-foreground { color: {{ foreground }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-header-border { color: {{ color0 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-header-selected-background { color: {{ color0 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-odd-background { color: {{ background | darken(0.16) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-lines-normal { color: {{ color0 | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-lines-selected { color: {{ color0 | blend(color8) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-selection-background { color: {{ cursor | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-selection-foreground { color: {{ foreground }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-preview-background { color: {{ background | darken(0.16) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-null-foreground { color: {{ color8 }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-string-foreground { color: {{ foreground }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-numeric-foreground { color: {{ foreground }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-datetime-foreground { color: {{ foreground }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-boolean-foreground { color: {{ foreground }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-binary-foreground { color: {{ foreground }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-new-background { color: {{ color2 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-modified-background { color: {{ color3 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-deleted-background { color: {{ color1 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-error-background { color: {{ color1 | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-matched-background { color: {{ color4 | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-sql-resultset-color-cell-readonly-background { color: {{ color8 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-color-readOnly-foreground { color: {{ color8 }}; }
+
+/* DBeaver Core / Navigator / Hex / XML (overrides e4-dark_dbeaver_prefstyle.css) */
+ColorDefinition#org-jkiss-dbeaver-txn-color-committed-background { color: {{ color2 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-txn-color-transaction-background { color: {{ color3 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-txn-color-reverted-background { color: {{ color1 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-hex-editor-color-caret { color: {{ color15 }}; }
+ColorDefinition#org-jkiss-dbeaver-hex-editor-color-text { color: {{ foreground }}; }
+ColorDefinition#org-jkiss-dbeaver-xml-editor-color-tag { color: {{ color4 }}; }
+ColorDefinition#org-jkiss-dbeaver-xml-editor-color-text { color: {{ foreground }}; }
+ColorDefinition#org-jkiss-dbeaver-xml-editor-color-comment { color: {{ color8 }}; }
+ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-foreground { color: {{ foreground }}; }
+ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-transient-foreground { color: {{ color8 }}; }
+ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-new-background { color: {{ color2 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-modified-background { color: {{ color3 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-ui-navigator-node-statistics-background { color: {{ color4 | blend(background) | blend(background) | blend(background) }}; }
+
+/* DBeaver General UI banner/card backgrounds (overrides e4-dark-dbeaver-widgets.css) */
+ColorDefinition#org-jkiss-dbeaver-ui-general-color-blue-background { color: {{ color4 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-ui-general-color-yellow-background { color: {{ color3 | blend(background) | blend(background) | blend(background) }}; }
+ColorDefinition#org-jkiss-dbeaver-ui-general-color-green-background { color: {{ color2 | blend(background) | blend(background) | blend(background) }}; }
+
+/* DBeaver ERD */
 ColorDefinition#org-jkiss-dbeaver-erd-diagram-background { color: {{ background }}; }
 ColorDefinition#org-jkiss-dbeaver-erd-diagram-lines-foreground { color: {{ color0 | blend(color8) }}; }
 ColorDefinition#org-jkiss-dbeaver-erd-diagram-entity-regular-background { color: {{ color0 | blend(background) }}; }
@@ -280,12 +330,12 @@ ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-borders-color-5 { color: {
 ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-borders-color-6 { color: {{ color13 }}; }
 ColorDefinition#org-jkiss-dbeaver-ui-presentation-erd-borders-color-7 { color: {{ color3 }}; }
 
-/* DBeaver : divers non pilotes par ses feuilles. */
+/* DBeaver misc & AI chat */
 ColorDefinition#org-jkiss-dbeaver-ui-general-accent { color: {{ cursor }}; }
 ColorDefinition#org-jkiss-dbeaver-ui-sqlPresentation-aiChat-color-prompt-background { color: {{ color5 | blend(background) | blend(background) | blend(background) }}; }
 ColorDefinition#org-jkiss-dbeaver-ui-sqlPresentation-aiChat-color-prompt-border { color: {{ color0 }}; }
 
-/* DBeaver : graphiques. */
+/* DBeaver charts */
 ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-1 { color: {{ color4 }}; }
 ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-2 { color: {{ color1 | blend(color3) }}; }
 ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-3 { color: {{ color2 }}; }
@@ -298,27 +348,25 @@ ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-9 { color: {{ color13 }}; 
 ColorDefinition#org-jkiss-dbeaver-ui-data-chart-color-10 { color: {{ color12 }}; }
 
 /* ================================================================== *
- * WIDGETS - ce qu'aucune definition ne couvre
+ * WIDGETS
  * ================================================================== */
 
 Shell, Composite, ScrolledComposite, ExpandableComposite, Canvas, TabFolder,
 CLabel, Label, CoolBar, Sash, Group, Link, FilteredTree, Splitter, ViewForm,
 ScrolledPageContent, ProgressMonitorPart, WrappedPageBook, MessageLine,
+TabbedFolderList,
 Composite > *, Composite > * > * {
     background-color: {{ background }};
     color: {{ foreground }};
 }
 
-/* Use a solid SWT background, not a CSS gradient. Native Windows buttons
- * ignore the gradient listener and fall back to the light system button face.
- * Keep this after `Composite > *`, which has the same selector specificity. */
+/* Solid SWT background (never a CSS gradient) so native Windows buttons do not
+ * fall back to the light system button face. */
 Button {
     background-color: {{ color0 | blend(background) }};
     color: {{ foreground }};
     swt-background-mode: force;
 }
-/* Cases a cocher et boutons radio sont aussi des Button pour SWT : leur poser
- * un fond casse le glyphe natif. Eclipse fait la meme exception. */
 Button[style~='SWT.CHECK'], Button[style~='SWT.RADIO'] {
     background-color: inherit;
     color: {{ foreground }};
@@ -328,61 +376,51 @@ Button[style~='SWT.ARROW'], Button[style~='SWT.TOGGLE'] {
     color: {{ foreground }};
 }
 
-Combo, List, Text, Spinner, CCombo {
+Combo, List, Text, Spinner, CCombo, DateTime,
+CSmartCombo, CSmartCombo > StyledText, CSmartCombo > Label {
     background-color: {{ background | darken(0.16) }};
     color: {{ foreground }};
     swt-background-mode: force;
 }
 
-/* macOS derive la couleur du texte des ToolItem desactives depuis le fond, en
- * supposant une apparence claire. Sur base le glyphe tombe PLUS SOMBRE que son
- * fond -- mesure : #1c1d2c sur #24273a, soit 1.13:1, illisible. Le theme Dark de
- * DBeaver s'en sort avec un chrome a #48484c (1.98:1). surface1 en est
- * l'equivalent Catppuccin en luminance. Depuis que l'id du theme bascule
- * l'apparence en DarkAqua (cf. src/build.py), macOS derive le glyphe vers le
- * clair : #77798a sur surface1, mesure a 1.93:1 -- la parite avec Dark.
- * ponytail: `ToolItem { color }` reste ignore par SWT/macOS, le CSS ne peut
- * pas monter plus haut. Pour s'en passer : Preferences -> User Interface
- * -> Toolbars, qui masque les libelles. */
 ToolBar, CoolBar, .MToolBar, .MToolControl, #org-eclipse-ui-main-toolbar,
 .MTrimBar, .MTrimBar Composite, .MTrimBar Canvas, .MTrimBar ToolBar {
-    background-color: {{ color0 }};
+    background-color: {{ color0 | blend(background) }};
     color: {{ foreground }};
 }
 
-/* Les gris #2F2F2F et #494949 d'Eclipse survivaient dans la barre d'etat et la
- * barre de la grille : les selecteurs par niveau ne descendaient pas assez bas.
- * Le descendant universel est borne au trim, il ne deborde pas sur le contenu. */
 .MTrimBar *, StatusLine, StatusLine *,
+#org-eclipse-ui-StatusLine, #org-eclipse-ui-StatusLine CLabel,
 .MTrimBar CLabel, .MTrimBar Label, .MTrimBar Text, .MTrimBar Combo {
-    background-color: {{ color0 }};
+    background-color: {{ color0 | blend(background) }};
     color: {{ foreground }};
 }
 
-/* Les controles natifs macOS (combo du selecteur de projet, barre de titre,
- * libelles de ToolItem) ne se colorent pas par le CSS : ils suivent l'apparence
- * NSApplication. C'est l'id du theme qui la commande, cf. src/build.py. */
-
-/* CSS Spy sur le selecteur de projet : notre couleur EST appliquee
- * (`SWT background: rgb(73,77,100)`), mais un Combo SWT.READ_ONLY est un
- * NSPopUpButton qui dessine son propre bezel et ignore ce fond. `force` fait
- * peindre les enfants par SWT au lieu de laisser Cocoa decider. */
 .MTrimBar, .MTrimBar Composite {
     swt-background-mode: force;
 }
 
-/* Le champ de filtre n'est pas un Text[SWT.SEARCH] chez DBeaver : il herite du
- * fond de son conteneur, d'ou un texte d'invite quasi invisible. */
 FilteredTree, FilteredTree Composite, FilteredTree Text,
 CustomFilteredTree Text, .MPart Text[style~='SWT.SEARCH'] {
     background-color: {{ color0 | blend(background) }};
     color: {{ foreground }};
 }
 
-Text[style~='SWT.READ_ONLY'] { background-color: {{ background | darken(0.16) }}; color: {{ color8 | blend(foreground) }}; }
+Text[style~='SWT.READ_ONLY'],
+Text.readOnlyConnectionUrl {
+    background-color: {{ background | darken(0.16) }};
+    color: {{ color8 | blend(foreground) }};
+}
 Text[style~='SWT.SEARCH'], Text[style~='SWT.SEARCH'] + Label {
     background-color: {{ color0 | blend(background) }};
     color: {{ foreground }};
+}
+
+Label.dbeaverFormHint,
+.dbeaverFormHint Label,
+.dbeaverFormHint CLabel,
+.dbeaverFormHint StyledText {
+    color: {{ color8 }};
 }
 
 Shell Tree, Tree {
@@ -394,24 +432,21 @@ Shell Table, Shell List, Table {
     color: {{ foreground }};
 }
 
-/* Sans cible plus specifique, l'en-tete de colonnes retombe au noir pur (#000008),
- * hors palette et en rupture avec le reste du panneau. */
 Table, Tree, .MPart Table, .MPart Tree,
+.MPartStack.active Table, .MPartStack.active Tree,
 Composite > Table, Composite > Tree, .View Table, .View Tree {
     swt-header-background-color: {{ background | darken(0.16) }};
     swt-header-color: {{ foreground }};
-    /* Les separateurs de colonnes restaient visibles sur une table a colonne
-     * vide, ou ils flottent apres le dernier en-tete sans rien delimiter. */
     swt-lines-visible: false;
 }
 
 Hyperlink, ImageHyperlink { color: {{ color4 }}; }
-ProgressIndicator { color: {{ cursor }}; }
-.MPartSashContainer { background-color: {{ background | darken(0.30) }}; }
+ProgressIndicator { background-color: {{ color0 | blend(background) }}; color: {{ cursor }}; }
+ProgressBar { background-color: {{ color0 | blend(background) }}; color: {{ cursor }}; }
+Twistie { color: {{ foreground }}; }
+.MPartSashContainer { background-color: {{ background | darken(0.30) }}; color: {{ foreground }}; }
 ViewerPane, DrillDownComposite { background-color: {{ background | darken(0.16) }}; color: {{ foreground }}; }
 
-/* Sans ces deux regles, la zone de l'editeur non couverte par le texte (panneau
- * de resultats vide, marges) reste au blanc SWT par defaut. */
 #org-eclipse-e4-ui-compatibility-editor Composite,
 #org-eclipse-e4-ui-compatibility-editor Composite > *,
 #org-eclipse-e4-ui-compatibility-editor Canvas,
@@ -441,49 +476,61 @@ CTabFolder {
     swt-outer-keyline-color: {{ background | darken(0.16) }};
     swt-inner-keyline-color: {{ background | darken(0.16) }};
     swt-tab-outline: {{ background | darken(0.16) }};
+    swt-unselected-hot-tab-color-background: {{ color0 | blend(background) }};
     swt-selected-tab-highlight: {{ cursor }};
-    /* Le trait sous l'onglet, cote contenu. e4-dark_mac.css le met en bas pour
-     * les vues (false) et en haut pour l'editeur (true) : deux conventions dans
-     * la meme fenetre. On tranche pour le bas partout, sauf pour les onglets
-     * ancres en bas ou le contenu est au-dessus. */
     swt-selected-highlight-top: false;
+    swt-draw-custom-tab-content-background: false;
 }
-CTabFolder.active { background-color: {{ cursor }}; }
+CTabFolder Canvas,
+.MPartStack.active CTabFolder Canvas {
+    background-color: {{ background | darken(0.16) }};
+    color: {{ foreground }};
+}
+CTabFolder.active {
+    background-color: {{ background | darken(0.16) }};
+    swt-selected-tab-highlight: {{ cursor }};
+}
 CTabItem.busy { color: {{ color8 }}; }
-.MPartStack { background-color: {{ background | darken(0.16) }}; color: {{ color8 | blend(foreground) }}; }
-.MPartStack.active { background-color: {{ cursor }}; }
-
-/* e4-dark_mac.css met le bleu #2b79d7 en dur sur le trait de l'onglet actif, a
- * une specificite (0,2,0) que notre regle CTabFolder ne peut pas atteindre.
- * C'est la surface ou l'accent se voit le mieux : elle lui revient. Une pile
- * inactive, elle, ne porte pas l'accent -- sinon il ne signale plus rien. */
-.MPartStack { swt-selected-tab-highlight: {{ color0 | blend(color8) }}; }
-.MPartStack.active { swt-selected-tab-highlight: {{ cursor }}; }
-.MPartStack CTabFolder[style~='SWT.DOWN'][style~='SWT.BOTTOM'] {
+.MPartStack {
+    background-color: {{ background | darken(0.16) }};
+    color: {{ color8 | blend(foreground) }};
     swt-selected-tab-highlight: {{ color0 | blend(color8) }};
+    swt-draw-custom-tab-content-background: false;
+}
+.MPartStack.active {
+    background-color: {{ background | darken(0.16) }};
+    swt-selected-tab-highlight: {{ cursor }};
+}
+.MPartStack > CTabItem,
+.MPartStack.active > CTabItem {
+    background-color: {{ background | darken(0.16) }};
+}
+.MPartStack CTabFolder[style~='SWT.DOWN'][style~='SWT.BOTTOM'] {
+    swt-unselected-hot-tab-color-background: {{ color0 | blend(background) }};
+    swt-selected-tab-highlight: {{ color0 | blend(color8) }};
+    swt-selected-highlight-top: true;
 }
 .MPartStack.active CTabFolder[style~='SWT.DOWN'][style~='SWT.BOTTOM'] {
+    swt-unselected-hot-tab-color-background: {{ color0 | blend(background) }};
     swt-selected-tab-highlight: {{ cursor }};
+    swt-selected-highlight-top: true;
 }
+
 .MPart { background-color: {{ background }}; color: {{ foreground }}; }
 .MPart Composite, .MPart Composite > *, .MPart Composite > * > *,
 .MPart Composite > * > * > *, .MPart CLabel, .MPart Label {
     background-color: {{ background }};
     color: {{ foreground }};
 }
-.MPart Table, .MPart ViewForm, .MPart Browser {
+.MPart Table, .MPartStack.active Table, .MPart ViewForm, .MPart Browser {
     background-color: {{ background }};
     color: {{ foreground }};
 }
-.MPart Tree {
+.MPart Tree, .MPartStack.active Tree {
     background-color: {{ background }};
     color: {{ foreground }};
 }
 
-/* Le reste de la liste de e4-dark_partstyle.css, qui a une specificite plus
- * haute que nos selecteurs de type nus et gagnait donc avec ses gris en dur
- * (#2f2f2f, #313538, #383a3b, #3f4447). C'est ce qui laissait le bloc d'erreur
- * d'une vue, les formulaires et les arbres de section en gris Eclipse. */
 .MPart ScrolledForm, .MPart Form, .MPart Section, .MPart FormText,
 .MPart Link, .MPart Sash, .MPart Group, .MPart SashForm,
 .MPart FilteredTree, .MPart RegistryFilteredTree, .MPart PageSiteComposite,
@@ -497,6 +544,56 @@ CTabItem.busy { color: {{ color8 }}; }
     background-color: {{ background }};
     color: {{ foreground }};
 }
+
+/* Override e4-dark_win.css higher-specificity .MPartStack.active Form rules */
+.MPart Form Section,
+.MPart Form Label,
+.MPart Form FormText,
+.MPartStack .MPart Form MasterDetailsBlock-MDSashForm,
+.MPartStack .MPart Form SashForm,
+.MPartStack .MPart Form Sash,
+.MPart Form Button[style~='SWT.CHECK'],
+.MPart Form Button[style~='SWT.RADIO'],
+.MPartStack.active .MPart Form Section,
+.MPartStack.active .MPart Form Label,
+.MPartStack.active .MPart Form FormText,
+.MPartStack.active .MPart Form MasterDetailsBlock-MDSashForm,
+.MPartStack.active .MPart Form SashForm,
+.MPartStack.active .MPart Form Sash,
+.MPartStack.active .MPart Form Button[style~='SWT.CHECK'],
+.MPartStack.active .MPart Form Button[style~='SWT.RADIO'] {
+    background-color: inherit;
+    color: {{ foreground }};
+}
+
+.MPart Form,
+.MPart Form Link,
+.MPart Form Group,
+.MPart Form ScrolledPageBook,
+.MPart Form DependenciesComposite,
+.MPart Form ListEditorComposite,
+.MPart Form Text[style~='SWT.READ_ONLY'],
+.MPart Form DependenciesComposite > SashForm > Section > *,
+.MPartStack.active .MPart Form,
+.MPartStack.active .MPart Form Link,
+.MPartStack.active .MPart Form Group,
+.MPartStack.active .MPart Form ScrolledPageBook,
+.MPartStack.active .MPart Form DependenciesComposite,
+.MPartStack.active .MPart Form ListEditorComposite,
+.MPartStack.active .MPart Form Text[style~='SWT.READ_ONLY'],
+.MPartStack.active .MPart Form DependenciesComposite > SashForm > Section > *,
+.MPart Form Section Tree,
+.MPartStack.active .MPart Form Section Tree {
+    background-color: {{ background }};
+    color: {{ foreground }};
+}
+
+.MPart Form Button,
+.MPartStack.active .MPart Form Button {
+    background-color: {{ color0 | blend(background) }};
+    color: {{ foreground }};
+}
+
 .MPart Section > Label { background-color: {{ background }}; color: {{ color8 | blend(foreground) }}; }
 .MPart Combo, .MPart CCombo, .MPart Spinner, .MPart DatePicker, .MPart DatePicker > Text,
 .MPart ScheduleDatePicker, .MPart ScheduleDatePicker > Text,
@@ -516,8 +613,6 @@ Button.disabled {
     color: {{ color8 }};
 }
 
-/* Nos propres regles .MPart (0,1,1) battent `Button` (0,0,1) : sans ce rappel
- * les boutons des vues repartent sur le fond du panneau et disparaissent. */
 .MPart Button { background-color: {{ color0 | blend(background) }}; color: {{ foreground }}; }
 .MPart Button.disabled {
     background-color: {{ color0 | blend(background) }};
@@ -528,36 +623,17 @@ Button.disabled {
     color: {{ foreground }};
 }
 
-/* Le message d'erreur d'une vue ("Could not create the view: ...") et la zone de
- * message d'un TitleAreaDialog sont des Text READ_ONLY multi-lignes : la regle
- * des champs en lecture seule les mettait sur mantle. Dans un dialogue, ca
- * donnait une bande sombre et vide sous le titre. Un champ de saisie en lecture
- * seule reste sur mantle, lui, d'ou le MULTI qui separe les deux cas. */
 Text[style~='SWT.READ_ONLY'][style~='SWT.MULTI'],
 .MPart Text[style~='SWT.READ_ONLY'][style~='SWT.MULTI'] {
     background-color: {{ background }};
     color: {{ color8 | blend(foreground) }};
 }
 
-/* La barre d'onglets d'une vue melange deux fonds : les onglets et le vide
- * autour sont sur mantle, mais la petite barre d'outils logee a droite (les
- * engrenages) tombait sur base via `.MPart Composite > *`. Il faut une classe
- * dans le selecteur pour repasser devant, un `CTabFolder > ToolBar` (0,0,2)
- * perd contre (0,1,1). */
 .MPartStack ToolBar, .MPartStack ToolItem, .MPartStack CoolBar,
 .MPartStack > Canvas, .MPartStack > Composite > Canvas {
     background-color: {{ background | darken(0.16) }};
 }
 
-/* Les barres d'outils DANS un editeur -- celle de la grille, celle de l'ERD --
- * tombaient sur mantle par la regle ci-dessus, alors que le composite qui les
- * porte est sur base : la bande sortait donc bicolore, claire sous les icones
- * et sombre dans le vide a droite. Les peindre en surface0 n'a fait que la
- * rendre TRIcolore. Ce qui compte ici n'est pas de hierarchiser une barre par
- * rapport au contenu, c'est qu'elle soit d'un seul ton : on l'aligne donc sur
- * son conteneur. L'id de la pile d'editeurs (1,0,1) passe devant le
- * `.MPartStack ToolBar` (0,1,1) sans toucher aux barres d'onglets des vues, qui
- * elles doivent bien rester sur le mantle de leur bande. */
 #org-eclipse-ui-editorss ToolBar, #org-eclipse-ui-editorss CoolBar,
 #org-eclipse-ui-editorss ToolItem, #org-eclipse-ui-editorss Composite > ToolBar {
     background-color: {{ background }};
@@ -566,19 +642,19 @@ Text[style~='SWT.READ_ONLY'][style~='SWT.MULTI'],
 
 #org-eclipse-ui-editorss CTabFolder {
     background-color: {{ background | darken(0.16) }};
+    swt-selected-tab-fill: {{ background }};
+    swt-unselected-hot-tab-color-background: {{ color0 | blend(background) }};
     swt-selected-highlight-top: false;
+    swt-draw-custom-tab-content-background: false;
 }
-/* e4-dark_mac.css remplit l'onglet actif en #1E1F22 en dur. Sur base, l'onglet
- * se fond dans l'editeur au lieu de flotter dessus. */
-#org-eclipse-ui-editorss CTabFolder { swt-selected-tab-fill: {{ background }}; }
 #org-eclipse-ui-editorss CTabFolder.active {
-    background-color: {{ cursor }};
+    background-color: {{ background | darken(0.16) }};
+    swt-selected-tab-fill: {{ background }};
     swt-selected-tab-highlight: {{ cursor }};
+    swt-selected-highlight-top: false;
 }
 #org-eclipse-ui-editorss CTabItem:selected { color: {{ foreground }}; }
 
-/* Le rendu des onglets DBeaver : sans ce renderer, les onglets colores par type
- * de connexion perdent leur teinte. */
 .EditorStack, .MPartStack {
     swt-tab-renderer: url('bundleclass://org.jkiss.dbeaver.core/org.jkiss.dbeaver.ui.e4.DBeaverCTabFolderRenderer');
 }
@@ -591,16 +667,43 @@ Text[style~='SWT.READ_ONLY'][style~='SWT.MULTI'],
     swt-unselected-hot-tab-color-background: '#org-eclipse-ui-workbench-ACTIVE_TAB_BG_START';
 }
 
-/* FormToolkit peint ses widgets avec sa propre palette, blanche. Le moteur CSS
- * matche le nom de classe exact, pas les super-classes : chaque sous-classe de
- * Composite doit etre nommee, sinon elle reste blanche -- c'etait la moitie
- * droite de la boite "Tip of the day". */
-Form, FormHeading, FormBody, LayoutComposite, ScrolledFormText,
+/* Override FormToolkit and Eclipse dark global Form/Section/CategoryItem rules */
+Form {
+    background-color: {{ background }};
+    color: {{ foreground }};
+    text-background-color: {{ background }};
+    tb-toggle-color: {{ foreground }};
+    tb-toggle-hover-color: {{ cursor }};
+    h-hover-full-color: {{ color0 | blend(background) }};
+    h-hover-light-color: {{ color0 | blend(background) }};
+    h-bottom-keyline-1-color: {{ color0 | blend(background) }};
+    h-bottom-keyline-2-color: {{ color0 }};
+}
+FormHeading, FormBody, LayoutComposite, ScrolledFormText,
 SharedScrolledComposite, FormText, ScrolledPageBook, ScrolledForm {
     background-color: {{ background }};
     color: {{ foreground }};
 }
-Section { background-color: {{ background }}; color: {{ foreground }}; }
+Section {
+    background-color: {{ background }};
+    color: {{ foreground }};
+    background-color-titlebar: {{ color0 | blend(background) }};
+    background-color-gradient-titlebar: {{ color0 | blend(background) }};
+    border-color-titlebar: {{ color0 }};
+    swt-titlebar-color: {{ foreground }};
+    tb-toggle-color: {{ foreground }};
+    tb-toggle-hover-color: {{ cursor }};
+}
+CategoryItem > GradientCanvas,
+CategoryItem > GradientCanvas > Label,
+GradientCanvas,
+GradientCanvas > Label {
+    background-color: {{ color0 | blend(background) }};
+    color: {{ foreground }};
+}
+GradientCanvas, CategoryItem > GradientCanvas {
+    background: {{ color0 | blend(background) }};
+}
 ExpandableComposite, ExpandableCompositeEx {
     color: {{ color8 | blend(foreground) }};
     swt-titlebar-color: {{ color8 | blend(foreground) }};

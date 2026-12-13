@@ -4,6 +4,12 @@ Bundle-Name: Wallust for DBeaver
 Bundle-SymbolicName: io.github.wallust.dbeaver.theme;singleton:=true
 Bundle-Version: 1.0.0
 Bundle-Vendor: wallust
-Require-Bundle: org.eclipse.e4.ui.css.swt.theme
+Require-Bundle: org.eclipse.e4.ui.css.swt.theme,
+ org.jkiss.dbeaver.core;resolution:=optional,
+ org.jkiss.dbeaver.ui;resolution:=optional,
+ org.jkiss.dbeaver.ui.editors.sql;resolution:=optional,
+ org.jkiss.dbeaver.ui.editors.data;resolution:=optional,
+ org.jkiss.dbeaver.ui.editors.erd;resolution:=optional,
+ org.jkiss.dbeaver.ui.ai;resolution:=optional
 Eclipse-BundleShape: dir
 Automatic-Module-Name: io.github.wallust.dbeaver.theme

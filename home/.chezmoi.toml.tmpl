@@ -19,6 +19,10 @@ encryption = "age"
 [data]
     context = {{ $context | quote }}
     wsl = {{ $wsl }}
+
+[interpreters.nu]
+    command = "nu"
+    args = ["--no-config-file"]
 {{- if eq .chezmoi.os "windows" }}
 
 [interpreters.ps1]

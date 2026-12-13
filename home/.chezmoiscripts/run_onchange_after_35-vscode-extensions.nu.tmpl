@@ -1,0 +1,21 @@
+{{ if or (eq .chezmoi.os "windows") (and (eq .chezmoi.os "linux") (not .wsl)) -}}
+#!/usr/bin/env nu
+
+let wanted = [
+{{- $exts := .vscode.extensions.common -}}
+{{- if eq .chezmoi.os "windows" -}}
+{{-   $exts = concat $exts .vscode.extensions.windows -}}
+{{- end -}}
+{{- range $exts }}
+  {{ . | quote }}
+{{- end }}
+]
+
+let installed = ^code --list-extensions | lines | str lowercase
+let missing = $wanted | where {|ext| ($ext | str lowercase) not-in $installed }
+
+if ($missing | is-not-empty) {
+  let args = $missing | each {|ext| ["--install-extension" $ext] } | flatten
+  ^code ...$args
+}
+{{ end -}}

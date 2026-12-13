@@ -1,1 +1,1 @@
-@pwsh -NoProfile -ExecutionPolicy Bypass -File "%~dp0set_wall.ps1" %*
+@nu --no-config-file "%~dp0set_wall.nu" %*

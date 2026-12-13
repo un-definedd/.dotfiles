@@ -1,8 +1,0 @@
-{{ if eq .chezmoi.os "linux" -}}
-#!/usr/bin/env bash
-set -Eeuo pipefail
-PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
-pi_packages_sha256={{ (mergeOverwrite (deepCopy .pi.common) (deepCopy (index .pi .context))).packages | toJson | sha256sum }}
-
-pi update --extensions
-{{ end -}}

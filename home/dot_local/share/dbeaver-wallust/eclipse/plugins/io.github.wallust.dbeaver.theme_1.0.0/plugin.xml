@@ -2,17 +2,8 @@
 <?eclipse version="3.4"?>
 <plugin>
    <extension point="org.eclipse.e4.ui.css.swt.theme">
-    <theme
-        id="io.github.wallust.dbeaver.theme.dark"
-        label="Wallust"
-        os="win32"
-        basestylesheeturi="css/wallust_win.css">
-    </theme>
-    <theme
-        id="io.github.wallust.dbeaver.theme.dark"
-        label="Wallust"
-        os="linux"
-        basestylesheeturi="css/wallust_linux.css">
-    </theme>
+      <stylesheet uri="css/wallust.css">
+         <themeid refid="org.eclipse.e4.ui.css.theme.e4_dark"/>
+      </stylesheet>
    </extension>
 </plugin>
