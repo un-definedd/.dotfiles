@@ -2,12 +2,9 @@
 node = "26"
 bun = "latest"
 uv = "latest"
-{{- if or (ne .chezmoi.os "linux") .wsl }}
 python = "3.14"
-{{- end }}
 
 go = "latest"
-"go:golang.org/x/tools/gopls" = "latest"
 fd = "latest"
 {{- if .wsl }}
 bat = "0.26.1"
@@ -32,12 +29,16 @@ fastfetch = "latest"
 
 {{- if eq .chezmoi.os "linux" }}
 lazydocker = "latest"
+{{- if and .wsl (eq .context "work") }}
+java = ["temurin-11", "temurin-17", "temurin-21", "temurin-25"]
+{{- else }}
+java = "temurin-25" # jdtls needs a Java 25 runtime
+{{- end }}
 {{- end }}
 
 {{- if and (eq .chezmoi.os "linux") (not .wsl) }}
 zig = "latest"
 gofumpt = "latest"
-stylua = "latest"
 sqlc = "latest"
 pnpm = "latest"
 codex = "latest"
@@ -53,7 +54,6 @@ rclone = "latest"
 ripgrep = "latest"
 fzf = "latest"
 {{- if eq .context "work" }}
-java = ["temurin-11", "temurin-17", "temurin-21", "temurin-25"]
 copilot = "latest"
 cf = "latest"
 {{- end }}
