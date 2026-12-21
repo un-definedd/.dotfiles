@@ -1,0 +1,34 @@
+#!/usr/bin/env nu
+{{- if eq .chezmoi.os "linux" }}
+use std/util "path add"
+path add ($nu.home-dir | path join ".local" "share" "mise" "shims")
+path add ($nu.home-dir | path join ".local" "bin")
+{{- end }}
+
+let shared = $nu.home-dir | path join .agents skills
+let links = {{ index .skillLinks .context | toJson }}
+
+def ensure-skills [repo: string, skills: list<string>] {
+  let missing = $skills | where {|name| not ($shared | path join $name SKILL.md | path exists) }
+  if ($missing | is-not-empty) {
+    ^bunx skills@latest add $repo --global --yes --copy --agent pi --skill ...$missing
+  }
+  for name in $skills {
+    let source = $shared | path join $name
+    if not ($source | path join SKILL.md | path exists) {
+      error make {msg: $"Missing skill ($name) from ($repo)"}
+    }
+    for dir in $links {
+      let dest = $nu.home-dir | path join $dir $name
+      if ($dest | path join SKILL.md | path exists) { continue }
+      mkdir ($dest | path dirname)
+      ^ln -sT $source $dest
+    }
+  }
+}
+
+{{ range .skills -}}
+{{ if eq (dig "context" $.context .) $.context -}}
+ensure-skills {{ .repo | quote }} {{ .skills | toJson }}
+{{ end -}}
+{{ end -}}

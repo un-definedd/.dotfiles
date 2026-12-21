@@ -3,9 +3,11 @@ packages:
     common:
       - base-devel
       - git
+      - openssh
       - curl
       - jq
       - unzip
+      - tar
       - zip
       - unrar
       - tree
@@ -123,11 +125,36 @@ packages:
       - asusctl
       - rog-control-center
       - power-profiles-daemon
+      - upower
       - batsignal
       - tuf-fan-boost-notification-git
       - awww
     personal:
+      - acpid
+      - amberol
+      - bitwarden
       - cliamp-bin
+      - cowsay
+      - dnsmasq
+      - docker
+      - docker-compose
+      - flatpak
+      - gimp
+      - hwinfo
+      - libreoffice-fresh
+      - librewolf-bin
+      - localsend-bin
+      - loupe
+      - mediainfo
+      - notepadnext-bin
+      - perl-image-exiftool
+      - powertop
+      - qbittorrent
+      - qdirstat-bin
+      - steam
+      - t3code-nightly-bin
+      - vlc
+      - xdg-ninja
     work: []
 
   wsl:
@@ -228,3 +255,16 @@ packages:
       - nonportable/pgadmin4-np
       - extras/slack
       - extras/cloudfoundry-cli
+
+  flatpak:
+    personal:
+      - com.usebottles.bottles # Run Windows applications in Wine environments
+      - com.github.Matoking.protontricks # Apply Winetricks fixes to Steam games
+      - io.github.flattool.Warehouse # Manage Flatpak apps and their data
+      - io.github.limo_app.limo # Manage game mods
+      - io.github.nokse22.inspector # View system information
+      - net.lutris.Lutris # Install and launch games from multiple stores
+
+  uv:
+    personal:
+      onthespot-gui: git+https://github.com/ots-downloader/onthespot # Music downloader with GUI, CLI and web interfaces

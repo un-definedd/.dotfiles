@@ -1,0 +1,18 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $current := list -}}
+{{- if .chezmoi.stdin | trim }}{{ $current = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $bindings := includeTemplate "t3-keybindings.json" . | fromJson -}}
+{{- $managed := dict -}}
+{{- range $bindings -}}
+{{-   $_ := set $managed (toJson (list .key (get . "when"))) true -}}
+{{- end -}}
+{{- range $current -}}
+{{-   if not (hasKey $managed (toJson (list .key (get . "when")))) -}}
+{{-     $bindings = append $bindings . -}}
+{{-   end -}}
+{{- end -}}
+{{- if deepEqual $bindings $current -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ $bindings | toPrettyJson "  " }}
+{{ end -}}

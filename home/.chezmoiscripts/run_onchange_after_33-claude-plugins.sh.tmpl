@@ -1,0 +1,21 @@
+{{ if and (eq .chezmoi.os "linux") (not .wsl) (eq .context "personal") -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+
+# Declaring a marketplace in settings does not guarantee it has been cloned.
+marketplaces=$(claude plugin marketplace list --json)
+{{ range $name, $market := .agents.claude.extraKnownMarketplaces -}}
+if ! jq -e --arg name {{ $name | quote }} 'any(.[]; .name == $name)' <<< "$marketplaces" >/dev/null; then
+    claude plugin marketplace add {{ $market.source.repo | quote }}
+fi
+{{ end }}
+installed=$(claude plugin list --json)
+{{ range $id, $enabled := .agents.claude.enabledPlugins -}}
+{{ if $enabled -}}
+if ! jq -e --arg id {{ $id | quote }} 'any(.[]; .id == $id and .scope == "user")' <<< "$installed" >/dev/null; then
+    claude plugin install {{ $id | quote }}
+fi
+{{ end -}}
+{{ end -}}
+{{ end -}}

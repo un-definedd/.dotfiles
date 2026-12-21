@@ -1,0 +1,19 @@
+{{ if and (eq .chezmoi.os "linux") (not .wsl) (eq .context "personal") -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+
+flatpak remote-add --system --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+installed=$(flatpak list --system --app --columns=application)
+for app in {{ join " " .packages.flatpak.personal }}; do
+    if ! grep -Fxq "$app" <<< "$installed"; then
+        flatpak install --system --noninteractive flathub "$app"
+    fi
+done
+
+{{ range $name, $source := .packages.uv.personal -}}
+if ! command -v {{ $name | quote }} >/dev/null; then
+    uv tool install {{ $source | quote }}
+fi
+{{ end -}}
+{{ end -}}

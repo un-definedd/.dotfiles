@@ -64,3 +64,45 @@ Start a new login session afterwards. Terminal profiles must not explicitly laun
 ```nu
 for name in (pi mcp list --json | jq '.servers[] | select(.state == "needs-auth" or .state == "failed") | .name' | lines | str trim --char '"') { try { pi mcp login $name}}
 ```
+
+## Personal Arch audit
+
+Run `scripts/audit.nu` from this checkout. It reports missing (-) and additional (+)
+names, followed by chezmoi status. It never prunes packages. Arch dependencies
+satisfy declarations. Only explicitly installed packages count as extras.
+The mise check excludes tools declared in other tracked TOML projects.
+Flatpaks use system Flathub. The Python check accepts existing commands on PATH
+and lists additional uv tools. It does not inventory every pip environment.
+
+## Agent settings
+
+Edit `home/.chezmoidata/agents.yaml` for personal Arch. The Claude Code installer
+uses the declared marketplaces and enabled plugins. Chezmoi merges settings with local files so
+workspace trust, hook approvals and generated hooks stay local. To remove
+a setting, remove it from the manifest and the live file.
+
+Use `context: work` or `context: personal` on a skills.yaml entry to limit
+installation. Omit it for shared skills. Apply separately on Windows and WSL.
+Caveman uses only the Say Less skill. Use `/skill:caveman` in Pi, `$caveman`
+in Codex or `/caveman` in Claude Code. In Antigravity, ask for the caveman
+skill. There is no compression proxy or session hook.
+
+The skill installer checks the shared `~/.agents/skills` directory on every
+apply and downloads only missing skills. Pi, Copilot CLI, Codex and OpenCode
+read that directory. `skillLinks` in `skills.yaml` lists extra directories
+for providers such as Claude Code and Antigravity. Existing provider copies
+take precedence. The audit checks that every declared skill has a SKILL.md
+in each configured location.
+
+## T3 Code Nightly
+
+Edit `home/.chezmoidata/t3.yaml` for shared preferences and
+`home/.chezmoitemplates/t3-keybindings.json` for shortcuts. Bindings match
+by key and condition. Additional local bindings survive an apply.
+
+Close T3 before changing its settings. On work machines run `chezmoi apply`
+in both Windows and the selected WSL distro. Windows owns the client settings
+and enables WSL-only mode. WSL owns the server settings and keybindings.
+Personal Arch manages the client and server together. Each side uses its own
+`~/.t3/userdata` directory. Distro selection, provider accounts, browser profiles,
+window positions and secrets stay local.

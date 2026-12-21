@@ -4,10 +4,6 @@ use std/util "path add"
 path add ($nu.home-dir | path join ".local" "share" "mise" "shims")
 path add ($nu.home-dir | path join ".local" "bin")
 {{- end }}
-{{- if eq .chezmoi.os "windows" }}
-
-^bun add --global --ignore-scripts context-mode
-{{- end }}
 
 # pi_packages_sha256: {{ (mergeOverwrite (deepCopy .pi.common) (deepCopy (index .pi .context))).packages | toJson | sha256sum }}
 ^pi update --extensions

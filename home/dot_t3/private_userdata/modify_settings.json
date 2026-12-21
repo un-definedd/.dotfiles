@@ -3,10 +3,12 @@
 {{- if .chezmoi.stdin | trim -}}
 {{-   $current = fromJson .chezmoi.stdin -}}
 {{- end -}}
-{{- if eq (get $current "defaultTheme") "wallust" -}}
+{{- $merged := mergeOverwrite (deepCopy $current) .t3.server -}}
+{{- if ne (get $current "defaultTheme") $merged.defaultTheme -}}
+{{-   $_ := set $merged "defaultThemeSetAt" (dateInZone "2006-01-02T15:04:05.000Z" now "UTC") -}}
+{{- end -}}
+{{- if and (.chezmoi.stdin | trim) (eq (toJson $current) (toJson $merged)) -}}
 {{ .chezmoi.stdin }}
 {{- else -}}
-{{-   $_ := set $current "defaultTheme" "wallust" -}}
-{{-   $_ := set $current "defaultThemeSetAt" (dateInZone "2006-01-02T15:04:05.000Z" now "UTC") -}}
-{{ $current | toPrettyJson "  " }}
+{{ $merged | toPrettyJson "  " }}
 {{ end -}}

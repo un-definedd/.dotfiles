@@ -1,0 +1,11 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $current := dict -}}
+{{- if .chezmoi.stdin | trim -}}
+{{-   $current = fromToml .chezmoi.stdin -}}
+{{- end -}}
+{{- $merged := mergeOverwrite (deepCopy $current) .agents.codex -}}
+{{- if and (.chezmoi.stdin | trim) (deepEqual $current $merged) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ $merged | toToml }}
+{{ end -}}

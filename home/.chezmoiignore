@@ -59,7 +59,6 @@ AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settin
 {{- end }}
 
 {{- if not (eq .chezmoi.os "linux") }}
-.t3
 .claude/skills
 .config/zed
 .local/bin/gw
@@ -122,4 +121,21 @@ AppData/Roaming/flameshot
 .config/mimeapps.list
 .local/share/applications
 .local/share/mangologs
+{{- end }}
+
+{{- if not (and $arch (eq .context "personal")) }}
+.claude/settings.json
+.codex/config.toml
+.gemini/antigravity-cli/settings.json
+{{- end }}
+
+{{- if not (and $windows (eq .context "work")) }}
+.t3/userdata/desktop-settings.json
+{{- end }}
+{{- if $wsl }}
+.t3/userdata/client-settings.json
+{{- end }}
+{{- if and $windows (eq .context "work") }}
+.t3/userdata/settings.json
+.t3/userdata/keybindings.json
 {{- end }}

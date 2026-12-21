@@ -41,3 +41,12 @@ skills:
       ]
   - repo: github/awesome-copilot
     skills: [excalidraw-diagram-generator]
+  - repo: JuliusBrussee/caveman
+    skills: [caveman]
+
+# Pi, Copilot, Codex and OpenCode read ~/.agents/skills directly.
+skillLinks:
+  personal:
+    - .claude/skills
+    - .gemini/config/skills
+  work: []

@@ -1,0 +1,34 @@
+# T3 Nightly. Windows owns the desktop and WSL owns the server in work mode.
+t3:
+  server:
+    defaultTheme: wallust
+    idleCompaction: onReturn
+    snoozeLimitedThreads: true
+    autoResumeLimitedThreads: true
+  client:
+    chatWidth: wide
+    effortDisplay: label
+    confirmQuit: hold
+    confirmThreadArchive: false
+    confirmTerminalClose: true
+    confirmThreadDelete: true
+    confirmThreadUnpin: false
+    diffColorScheme: red-green
+    diffFilesCollapsed: true
+    diffIgnoreWhitespace: true
+    diffLayout: stacked
+    fontSizeInterface: 16
+    fontSizePrompt: 14
+    fontSizeCode: 13
+    fontSizeTerminal: 12
+    fontFamilyCode: JetBrainsMono Nerd Font Mono
+    fontSmoothing: true
+    composerRichTextEnabled: true
+    sendShortcut: enter
+    followUpBehavior: queue
+    showSkillsInSlashMenu: true
+    timestampFormat: locale
+    wordWrap: true
+  windows:
+    wslBackendEnabled: true
+    wslOnly: true
