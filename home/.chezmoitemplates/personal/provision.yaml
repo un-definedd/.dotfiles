@@ -1,4 +1,4 @@
-# Native Arch defaults. Override in the machine's [data.provision] table.
+# Personal Arch defaults. Override in the machine's [data.provision] table.
 provision:
   limineTargets:
     - /boot/EFI/limine/BOOTX64.EFI

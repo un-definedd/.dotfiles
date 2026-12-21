@@ -25,7 +25,7 @@ the monitor in the background.
 
 Waybar identifies the external monitor by its EDID serial because the dock's
 DP-MST bus number can change on reconnect. When replacing the monitor, update
-`hardware.external` in `home/.chezmoidata/hardware.yaml` and reapply chezmoi.
+`hardware.external` in `home/.chezmoitemplates/personal/hardware.yaml` and reapply chezmoi.
 
 Reload Waybar after configuration changes:
 

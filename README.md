@@ -1,7 +1,8 @@
 # Dotfiles
 
-Managed with [chezmoi](https://chezmoi.io). Source lives in `home/`; private values are age-encrypted
-(`home/private.yaml.age`), unlocked by `home/key.txt.age` + passphrase.
+Managed with [chezmoi](https://chezmoi.io). Source lives in `home/`.
+Each profile has a separate age identity and passphrase-protected key backup.
+Keep the personal and work passphrases separate.
 
 Contexts: Arch = `personal`, Windows / WSL = `work`.
 
@@ -21,7 +22,9 @@ Windows (non-admin PowerShell):
     git clone https://codeberg.org/un-defined/.dotfiles.git $HOME\.dotfiles
     chezmoi init --source $HOME\.dotfiles
     New-Item -ItemType Directory -Force $HOME\.config\chezmoi | Out-Null
-    chezmoi age decrypt --passphrase -o $HOME\.config\chezmoi\key.txt $HOME\.dotfiles\home\key.txt.age
+    $profileName = chezmoi execute-template '{{ .context }}'
+    chezmoi age decrypt --passphrase -o "$HOME\.config\chezmoi\key-$profileName.txt" "$HOME\.dotfiles\home\key-$profileName.txt.age"
+    if ($LASTEXITCODE -ne 0) { throw "Key recovery failed" }
     chezmoi apply
 }
 ```
@@ -40,18 +43,39 @@ Linux (Arch or WSL Ubuntu, from Bash):
     git clone https://codeberg.org/un-defined/.dotfiles.git ~/.dotfiles
     chezmoi init --source ~/.dotfiles
     mkdir -p ~/.config/chezmoi
-    chezmoi age decrypt --passphrase -o ~/.config/chezmoi/key.txt ~/.dotfiles/home/key.txt.age
-    chmod 600 ~/.config/chezmoi/key.txt
-    chezmoi apply
+    profile=$(chezmoi execute-template '{{ .context }}')
+    key="$HOME/.config/chezmoi/key-$profile.txt"
+    (umask 077 && chezmoi age decrypt --passphrase -o "$key" "$HOME/.dotfiles/home/key-$profile.txt.age") &&
+        chmod 600 "$key" && chezmoi apply
 }
 ```
 
 Start a new login session afterwards. Terminal profiles must not explicitly launch Bash.
 
+## Migrating an existing checkout
+
+After pulling the split profiles, run `chezmoi init` on each machine. Preserve
+any local overrides before regenerating the config. Check the active profile
+with `chezmoi execute-template '{{ .context }}'`. Restore only the matching
+key using the recovery lines above. On work machines, do this separately in
+Windows and WSL with the work passphrase. Skip recovery if that key already
+exists. Verify with `chezmoi apply --dry-run` before applying.
+
+The old `key.txt` can still decrypt the old combined file in Git history.
+Retire that identity after recovery and rotate historical tokens at their
+providers. Ignoring old files stops future management and leaves existing
+copies intact. Check old provider directories and skill links before removing
+anything you still use.
+
+`scripts/edit-private.nu` edits only `home/private-<context>.yaml.age`.
+Keep the single matching top-level key. The Nushell `git-id` command reports
+the current identity. Use `git-id --reset` to remove repository overrides.
+Use Git's local configuration for an intentional per-repository identity.
+
 ## Machine settings
 
-Before the first Arch apply, check `home/.chezmoidata/hardware.yaml` and
-`home/.chezmoidata/provision.yaml`. The defaults enable the Limine update hook
+Before the first personal Arch apply, check `home/.chezmoitemplates/personal/hardware.yaml` and
+`home/.chezmoitemplates/personal/provision.yaml`. The defaults enable the Limine update hook
 and the Wallust SDDM theme. To skip both on another machine, add this to
 `~/.config/chezmoi/chezmoi.toml` after init and before apply.
 
@@ -86,6 +110,15 @@ to absolute WSL paths. WSL apt sources live under `packages.wsl` in
 | Preview / apply | `chezmoi diff` / `chezmoi apply` |
 | Pull and apply | `chezmoi update` |
 
+Run `python3 scripts/check-profiles.py` to test all six platform/context
+combinations with synthetic private data. Windows branches are simulated.
+The checks never invoke installers or read real age keys.
+
+VS Code saves additions under `profiles.<platform>.<context>` in
+`home/.chezmoidata/vscode.yaml`. Edit the common and Windows lists manually
+to change shared defaults. Run `--save` and `--prune` on the host. Work WSL
+uses the Windows VS Code installation and can only report differences.
+
 ## Pi mcp login one-shot
 
 ```nu
@@ -103,7 +136,7 @@ and lists additional uv tools. It does not inventory every pip environment.
 
 ## Agent settings
 
-Edit `home/.chezmoidata/agents.yaml` for personal Arch. The Claude Code installer
+Edit `home/.chezmoitemplates/personal/agents.yaml` for personal Arch. The Claude Code installer
 uses the declared marketplaces and enabled plugins. Chezmoi merges settings with local files so
 workspace trust, hook approvals and generated hooks stay local. To remove
 a setting, remove it from the manifest and the live file.

@@ -1,0 +1,10 @@
+{{- if and (eq .chezmoi.os "linux") (not .wsl) (eq .context "personal") -}}
+  {{- $data := dict -}}
+  {{- range list "agents" "hardware" "provision" -}}
+    {{- $defaults := include (printf ".chezmoitemplates/personal/%s.yaml" .) | fromYaml -}}
+    {{- $_ := set $data . (mergeOverwrite (index $defaults .) (index $ . | default dict)) -}}
+  {{- end -}}
+  {{- $data | toJson -}}
+{{- else -}}
+  {"provision":{"limineTargets":[],"sddm":false}}
+{{- end -}}

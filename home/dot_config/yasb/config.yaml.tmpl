@@ -44,7 +44,9 @@ bars:
       center: ["date", "separator", "time"]
       right:
         [
+{{- if eq .context "work" }}
           "copilot_usage",
+{{- end }}
           "separator",
           "brightness",
           "separator",
@@ -245,6 +247,7 @@ widgets:
         offset_top: 0
       callbacks:
         on_right: "toggle_mute"
+{{- if eq .context "work" }}
   copilot_usage:
     type: "yasb.custom.CustomWidget"
     options:
@@ -261,6 +264,7 @@ widgets:
         on_left: "exec cmd.exe /c start https://github.com/settings/copilot"
         on_middle: "do_nothing"
         on_right: "do_nothing"
+{{- end }}
   battery:
     type: "yasb.battery.BatteryWidget"
     options:

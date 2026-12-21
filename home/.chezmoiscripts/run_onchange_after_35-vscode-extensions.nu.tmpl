@@ -6,7 +6,8 @@ let wanted = [
 {{- if eq .chezmoi.os "windows" -}}
 {{-   $exts = concat $exts .vscode.extensions.windows -}}
 {{- end -}}
-{{- range $exts }}
+{{- $host := ternary "windows" "arch" (eq .chezmoi.os "windows") -}}
+{{- range concat $exts (index .vscode.extensions.profiles $host .context) }}
   {{ . | quote }}
 {{- end }}
 ]

@@ -10,7 +10,7 @@ New-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Na
 
 {{ end -}}
 {{ if eq .context "work" -}}
-{{- $private := include "private.yaml.age" | decrypt | fromYaml }}
+{{- $private := includeTemplate "profile-private" . | fromJson }}
 $screenshots = {{ dig "work" "windows" "screenshots_dir" (joinPath .chezmoi.homeDir "Pictures" "Screenshots") $private | squote }}
 New-Item -ItemType Directory -Force -Path $screenshots | Out-Null
 New-ItemProperty -Path 'HKCU:\Control Panel\Keyboard' -Name 'PrintScreenKeyForSnippingEnabled' -PropertyType DWord -Value 0 -Force | Out-Null

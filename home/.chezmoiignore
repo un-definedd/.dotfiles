@@ -1,5 +1,5 @@
-key.txt.age
-private.yaml.age
+key-*.txt.age
+private-*.yaml.age
 
 .config/hypr/conf/monitor.lua
 {{- range $out := .wallust }}
@@ -36,6 +36,9 @@ AppData/Roaming/nushell/zoxide.nu
 {{- if not $wsl }}
 .config/nushell/wsl-env.nu
 .gradle
+{{- end }}
+
+{{- if not (and $wsl (eq .context "work")) }}
 .local/bin/wallust-sync
 .local/bin/code
 .local/bin/idea
@@ -59,7 +62,6 @@ AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settin
 {{- end }}
 
 {{- if not (eq .chezmoi.os "linux") }}
-.claude/skills
 .config/zed
 .local/bin/gw
 .config/nushell
@@ -75,6 +77,8 @@ AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settin
 {{- end }}
 
 {{- if not (and $windows (eq .context "work")) }}
+.config/yasb/copilot-usage.nu
+.config/yasb/copilot.svg
 AppData/Roaming/flameshot
 .config/ghw
 .local/share/dbeaver-wallust
@@ -92,6 +96,16 @@ AppData/Roaming/flameshot
 
 {{- if not (and $arch (eq .context "personal")) }}
 .config/wgetrc
+.claude
+.codex
+.gemini
+.config/scripts
+.config/hyprdynamicmonitors
+.config/waybar
+.config/wireplumber
+.config/hypr
+.local/bin/power-mode-watch
+.local/bin/voxtype-mic
 {{- end }}
 
 {{- if not $arch }}
@@ -103,30 +117,17 @@ AppData/Roaming/flameshot
 .local/bin/pomo
 .local/bin/set_wall
 .local/bin/set_theme
-.local/bin/voxtype-mic
 .local/bin/net-bt-notify
-.local/bin/power-mode-watch
 .config/rofi
-.config/scripts
 .config/satty
-.config/hypr
 .config/mako
 .config/wezterm/tui.lua
 .config/voxtype
-.config/wireplumber
-.config/waybar
-.config/hyprdynamicmonitors
 .config/xdg-desktop-portal
 .config/MangoHud
 .config/mimeapps.list
 .local/share/applications
 .local/share/mangologs
-{{- end }}
-
-{{- if not (and $arch (eq .context "personal")) }}
-.claude/settings.json
-.codex/config.toml
-.gemini/antigravity-cli/settings.json
 {{- end }}
 
 {{- if not (and $windows (eq .context "work")) }}

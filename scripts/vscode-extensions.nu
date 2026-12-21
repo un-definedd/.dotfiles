@@ -7,7 +7,14 @@ def main [--save, --prune] {
   let list_file = $env.FILE_PWD | path dirname | path join "home" ".chezmoidata" "vscode.yaml"
   let data = open $list_file
   let lists = $data.vscode.extensions
-  let wanted = if $nu.os-info.name == "windows" { $lists.common | append $lists.windows } else { $lists.common }
+  let machine = ^chezmoi data | from json
+  if $machine.wsl and ($save or $prune) {
+    error make {msg: "Run --save or --prune in Windows. WSL shares the Windows VS Code installation."}
+  }
+  let platform = if $machine.wsl or $nu.os-info.name == "windows" { "windows" } else { "arch" }
+  let shared = if $platform == "windows" { $lists.common | append $lists.windows } else { $lists.common }
+  let profile = [vscode extensions profiles $platform $machine.context] | into cell-path
+  let wanted = $shared | append ($data | get $profile)
   let installed = ^code --list-extensions | lines | str lowercase
 
   let extra = $installed | where {|ext| $ext not-in $wanted }
@@ -21,11 +28,9 @@ def main [--save, --prune] {
   }
 
   if $save {
-    let common = $lists.common | where {|ext| $ext not-in $missing } | append $extra | sort
-    let windows = $lists.windows | where {|ext| $ext not-in $missing and $ext not-in $common }
+    let local = $installed | where {|ext| $ext not-in $shared } | uniq | sort
     $data
-    | update vscode.extensions.common $common
-    | update vscode.extensions.windows $windows
+    | update $profile $local
     | to yaml
     | save -f $list_file
     print $"updated ($list_file)"

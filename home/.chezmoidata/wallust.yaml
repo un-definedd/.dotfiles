@@ -1,14 +1,17 @@
 wallust:
   - name: hyprland
+    context: personal
     template: hyprland
     linux: .config/hypr/conf/colors.lua
   - name: hyprlock
+    context: personal
     template: hyprlock.conf
     linux: .config/hypr/hyprlock-colors.conf
   - name: cava
     template: cava
     linux: .config/cava/config
   - name: waybar
+    context: personal
     template: css
     linux: .config/waybar/colors.css
   - name: mako

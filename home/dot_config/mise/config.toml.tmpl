@@ -41,10 +41,12 @@ zig = "latest"
 gofumpt = "latest"
 sqlc = "latest"
 pnpm = "latest"
+{{- if eq .context "personal" }}
 codex = "latest"
 claude = "latest"
 antigravity-cli = "latest"
 "aqua:anomalyco/opencode" = "latest"
+{{- end }}
 mkcert = "latest"
 rclone = "latest"
 "github:ameshkov/dnslookup" = "latest"

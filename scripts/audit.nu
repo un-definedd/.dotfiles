@@ -14,10 +14,11 @@ def main [] {
   if $data.context != personal or $data.wsl or $nu.os-info.name != linux or (which pacman | is-empty) {
     error make {msg: "This audit targets personal Arch installations."}
   }
+  let personal = ^chezmoi execute-template '{{ includeTemplate "personal-arch" . }}' | from json
   let p = $data.packages
   let system = [
-    ...(if ($data.provision.limineTargets | is-not-empty) { [limine] } else { [] })
-    ...(if $data.provision.sddm { [sddm] } else { [] })
+    ...(if ($personal.provision.limineTargets | is-not-empty) { [limine] } else { [] })
+    ...(if $personal.provision.sddm { [sddm] } else { [] })
   ]
   report Arch ($p.arch.common | append $p.arch.personal | append $system | append paru) (^pacman -Qq | lines) (^pacman -Qqe | lines)
   report Flatpak $p.flatpak.personal (^flatpak list --system --app --columns=application | lines)
@@ -41,9 +42,9 @@ def main [] {
   let wanted = $data.pi.personal.packages? | default $data.pi.common.packages
   report 'Pi packages' $wanted (if ($pi | path exists) { open $pi | get -o packages | default [] } else { [] })
   let plugins = $nu.home-dir | path join .claude plugins installed_plugins.json
-  let enabled = $data.agents.claude.enabledPlugins | transpose name enabled | where enabled | get name
+  let enabled = $personal.agents.claude.enabledPlugins | transpose name enabled | where enabled | get name
   report 'Claude plugins' $enabled (if ($plugins | path exists) { open $plugins | get plugins | columns } else { [] })
-  report VSCode $data.vscode.extensions.common (^code --list-extensions | lines | str lowercase)
+  report VSCode ($data.vscode.extensions.common | append $data.vscode.extensions.profiles.arch.personal) (^code --list-extensions | lines | str lowercase)
 
   let npm = ^npm ls --global --depth=0 --json | from json | get -o dependencies | default {} | columns
   report npm [npm] $npm

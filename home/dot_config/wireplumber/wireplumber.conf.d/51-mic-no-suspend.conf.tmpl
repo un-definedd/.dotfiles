@@ -1,7 +1,8 @@
+{{- $hardware := (includeTemplate "personal-arch" . | fromJson).hardware -}}
 monitor.alsa.rules = [
   {
     matches = [
-      { node.name = "{{ .hardware.microphone }}" }
+      { node.name = "{{ $hardware.microphone }}" }
     ]
     actions = {
       update-props = {

@@ -1,4 +1,4 @@
-{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+{{- $private := includeTemplate "profile-private" . | fromJson -}}
 {{- $dir := dig "work" "windows" "screenshots_dir" (joinPath .chezmoi.homeDir "Pictures" "Screenshots") $private -}}
 [General]
 savePath={{ $dir | replace "\\" "/" }}

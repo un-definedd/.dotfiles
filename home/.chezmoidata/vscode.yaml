@@ -36,7 +36,6 @@ vscode:
     - sumneko.lua
     - svelte.svelte-vscode
     - tamasfe.even-better-toml
-    - thqby.vscode-autohotkey2-lsp
     - usernamehw.errorlens
     - vitest.explorer
     - voidzero.vite-plus-extension-pack
@@ -44,6 +43,14 @@ vscode:
     - yoavbls.pretty-ts-errors
     - yzane.markdown-pdf
     - yzhang.markdown-all-in-one
+    profiles:
+      arch:
+        personal: []
+        work: []
+      windows:
+        personal: []
+        work: []
     windows:
+    - thqby.vscode-autohotkey2-lsp
     - ms-vscode-remote.remote-wsl
     - ms-vscode.powershell

@@ -1,6 +1,7 @@
+{{- $hardware := (includeTemplate "personal-arch" . | fromJson).hardware -}}
 [
   {
-    "output": {{ .hardware.laptop.connector | toJson }},
+    "output": {{ $hardware.laptop.connector | toJson }},
     "include": ["$HOME/.config/waybar/layout.jsonc"],
     "modules-right": [
       "backlight",
@@ -22,8 +23,8 @@
     "include": ["$HOME/.config/waybar/layout.jsonc"],
     "custom/brightness": {
       "exec": "$HOME/.config/waybar/scripts/brightness get external",
-      "on-scroll-up": "ddcutil --sn {{ .hardware.external.serial | squote }} setvcp 10 + 5 --noverify; pkill -RTMIN+8 -x waybar",
-      "on-scroll-down": "ddcutil --sn {{ .hardware.external.serial | squote }} setvcp 10 - 5 --noverify; pkill -RTMIN+8 -x waybar",
+      "on-scroll-up": "ddcutil --sn {{ $hardware.external.serial | squote }} setvcp 10 + 5 --noverify; pkill -RTMIN+8 -x waybar",
+      "on-scroll-down": "ddcutil --sn {{ $hardware.external.serial | squote }} setvcp 10 - 5 --noverify; pkill -RTMIN+8 -x waybar",
       "on-click": "$HOME/.config/waybar/scripts/brightness popup external"
     }
   }

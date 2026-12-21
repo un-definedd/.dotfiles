@@ -13,8 +13,8 @@ encryption = "age"
     pager = "delta"
 
 [age]
-    identity = {{ joinPath .chezmoi.homeDir ".config" "chezmoi" "key.txt" | quote }}
-    recipient = "age12a3q0pmspcgwllxdmungrxuzx0wzepmyhc38qc6pddqkr0pgte6qhp7j5k"
+    identity = {{ joinPath .chezmoi.homeDir ".config" "chezmoi" (printf "key-%s.txt" $context) | quote }}
+    recipient = {{ index (dict "personal" "age13ssuz653zg3vna3x4hez2g8h0uhmjz90ww322v6glc8j3cs8ud8q4tvf52" "work" "age12976kqnezcfvgf6j3vg4qv4qlxvyjdhyqcua50h7vxlrg4gqqucsqfkjlm") $context | quote }}
 
 [data]
     context = {{ $context | quote }}

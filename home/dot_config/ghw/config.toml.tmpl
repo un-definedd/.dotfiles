@@ -1,15 +1,15 @@
-{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+{{- $private := includeTemplate "profile-private" . | fromJson -}}
 {{- $orgs := dig "work" "github" "orgs" nil $private -}}
 {{- $distro := dig "work" "wsl" "default_distro" "name" "" $private -}}
 {{- $root := dig "work" "ghw" "root" "" $private -}}
 {{- $jira := dig "work" "jira" "project" "" $private -}}
 {{- range $key, $v := dict "github.orgs" $orgs "wsl.default_distro.name" $distro "ghw.root" $root "jira.project" $jira }}
-{{-   if not $v }}{{ fail (printf "private.yaml.age: set work.%s" $key) }}{{ end }}
+{{-   if not $v }}{{ fail (printf "private-work.yaml.age: set work.%s" $key) }}{{ end }}
 {{- end -}}
 {{- $orgNames := list -}}
 {{- range $org := $orgs }}
 {{-   $name := dig "name" "" $org }}
-{{-   if not $name }}{{ fail "private.yaml.age: each of work.github.orgs needs a name" }}{{ end }}
+{{-   if not $name }}{{ fail "private-work.yaml.age: each of work.github.orgs needs a name" }}{{ end }}
 {{-   $orgNames = append $orgNames $name }}
 {{- end -}}
 orgs = {{ $orgNames | toJson }}

@@ -1,9 +1,10 @@
 {{- /* chezmoi:modify-template */ -}}
+{{- $agents := (includeTemplate "personal-arch" . | fromJson).agents -}}
 {{- $current := dict -}}
 {{- if .chezmoi.stdin | trim -}}
 {{-   $current = fromToml .chezmoi.stdin -}}
 {{- end -}}
-{{- $merged := mergeOverwrite (deepCopy $current) .agents.codex -}}
+{{- $merged := mergeOverwrite (deepCopy $current) $agents.codex -}}
 {{- if and (.chezmoi.stdin | trim) (deepEqual $current $merged) -}}
 {{ .chezmoi.stdin }}
 {{- else -}}

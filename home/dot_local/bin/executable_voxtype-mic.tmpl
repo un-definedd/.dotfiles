@@ -1,5 +1,6 @@
+{{- $hardware := (includeTemplate "personal-arch" . | fromJson).hardware -}}
 #!/bin/sh
-src={{ .hardware.microphone }}
+src={{ $hardware.microphone }}
 pactl set-source-mute "$src" 0
 setsid -f sh -c '
   timeout 90 voxtype status --follow --format text | while read -r s; do

@@ -1,3 +1,4 @@
+{{- $hardware := (includeTemplate "personal-arch" . | fromJson).hardware -}}
 hl.on("hyprland.start", function()
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("awww-daemon")
@@ -5,8 +6,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("kanata")
 	hl.exec_cmd("kdeconnectd")
 	hl.exec_cmd("wl-paste --watch cliphist store")
-	hl.exec_cmd("pactl set-source-mute {{ .hardware.microphone }} 1")
-	hl.exec_cmd("GGML_DISABLE_VULKAN=1 PIPEWIRE_NODE={{ .hardware.microphone }} voxtype")
+	hl.exec_cmd("pactl set-source-mute {{ $hardware.microphone }} 1")
+	hl.exec_cmd("GGML_DISABLE_VULKAN=1 PIPEWIRE_NODE={{ $hardware.microphone }} voxtype")
 	local bin = (os.getenv("HOME") or "") .. "/.local/bin/"
 	hl.exec_cmd("mako")
 	hl.exec_cmd("batsignal -w 30 -c 20 -d 10 -m 60")

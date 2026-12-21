@@ -67,15 +67,15 @@ row.badge = {{ "{{if .current}}current{{end}}" | quote }}
 row.current = {{ "{{if .current}}yes{{end}}" | quote }}
 row.run = ["nu", "--no-config-file", '%USERPROFILE%\.local\bin\set_wall.nu', {{ "{{.path}}" | quote }}]
 {{- if eq .context "work" }}
-{{-   $private := include "private.yaml.age" | decrypt | fromYaml }}
+{{-   $private := includeTemplate "profile-private" . | fromJson }}
 
-{{- /* A source per GitHub org, with the prefix it has in private.yaml.age
+{{- /* A source per GitHub org, with the prefix it has in private-work.yaml.age
          (work.github.orgs: a list of name and prefix), and gh for all of
          them together. */}}
 {{-   $orgs := dig "work" "github" "orgs" list $private }}
 {{-   $orgNames := list }}
 {{-   range $org := $orgs }}
-{{-     if not (and (dig "name" "" $org) (dig "prefix" "" $org)) }}{{ fail "private.yaml.age: each of work.github.orgs needs a name and a prefix" }}{{ end }}
+{{-     if not (and (dig "name" "" $org) (dig "prefix" "" $org)) }}{{ fail "private-work.yaml.age: each of work.github.orgs needs a name and a prefix" }}{{ end }}
 
 [[source]]
 prefix = {{ $org.prefix | quote }}
@@ -99,7 +99,7 @@ owners = {{ $orgNames | toJson }}
 {{-   $distro := dig "work" "wsl" "default_distro" "name" "" $private }}
 {{-   if and $distro (hasKey $fly "target") (hasKey $fly "url") }}
 
-# Concourse pipelines of the fly target in the default WSL distro (private.yaml.age:
+# Concourse pipelines of the fly target in the default WSL distro (private-work.yaml.age:
 # work.fly.target and work.fly.url). The row.* settings are win-picker's own
 # Go templates, escaped so chezmoi leaves them alone.
 [[source]]
@@ -118,7 +118,7 @@ row.badge = {{ "{{if .paused}}paused{{end}}" | quote }}
 {{-   if and $distro (hasKey $jira "url") (hasKey $jira "project") }}
 
 {{- /* Jira work items assigned to me, from acli in the default WSL distro
-       (private.yaml.age: work.jira.url and work.jira.project): j for those
+       (private-work.yaml.age: work.jira.url and work.jira.project): j for those
        in an active sprint and not Accepted yet, ja for all of them. The badge is the key without
        the project's prefix: 1234 for TEAM-1234. */}}
 {{-     $searches := list
@@ -142,7 +142,7 @@ row.badge = {{ printf "{{.key | trimPrefix %q}}" (printf "%s-" $jira.project) | 
 {{-   $snDomain := dig "work" "servicenow" "domain" "" $private | trimPrefix "https://" | trimPrefix "http://" | trimSuffix "/" }}
 {{-   if $snDomain }}
 
-# ServiceNow lookups (private.yaml.age: work.servicenow.domain). The url
+# ServiceNow lookups (private-work.yaml.age: work.servicenow.domain). The url
 # templates are win-picker's own Go templates, escaped so chezmoi leaves
 # them alone.
 [[source]]

@@ -1,4 +1,4 @@
-{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+{{- $private := includeTemplate "profile-private" . | fromJson -}}
 {{- if ne .chezmoi.os "windows" -}}
 # >>> lig pre >>>
 const lig_pre_file = $nu.default-config-dir | path join lig-pre.nu
@@ -110,36 +110,21 @@ def o [target: string = "."] {
   }
 }
 
-def git-id [profile?: string@[personal work]] {
-  let ids = {
-    personal: {name: {{ $private.personal.git.name | toJson }}, email: {{ $private.personal.git.email | toJson }}}
-    work: {name: {{ $private.work.git.name | toJson }}, email: {{ $private.work.git.email | toJson }}}
-  }
-  let machine = {{ .context | toJson }}
+# Report the effective repository identity without storing the other profile.
+def git-id [--reset] {
   if (^git rev-parse --is-inside-work-tree | complete).exit_code != 0 {
     error make {msg: "not inside a git repository"}
   }
-  if $profile == null {
-    let name = ^git config --get user.name | complete | get stdout | str trim
-    let email = ^git config --show-scope --get user.email | complete | get stdout | str trim | split row "\t"
-    let address = $email | get 1? | default ""
-    let match = $ids | transpose profile id | where id.email == $address | get profile.0? | default "unknown"
-    return {profile: $match, name: $name, email: $address, from: ($email | get 0? | default "unset")}
-  }
-  if $profile not-in $ids {
-    error make {msg: $"unknown profile '($profile)', use personal or work"}
-  }
-  if $profile == $machine {
+  if $reset {
     for key in [user.name user.email commit.gpgsign] {
       ^git config --local --unset-all $key | complete | ignore
     }
-  } else {
-    let id = $ids | get $profile
-    ^git config --local user.name $id.name
-    ^git config --local user.email $id.email
-    if $machine == "personal" { ^git config --local commit.gpgsign false }
   }
-  git-id
+  let name = ^git config --get user.name | complete | get stdout | str trim
+  let email = ^git config --show-scope --get user.email | complete | get stdout | str trim | split row "\t"
+  let address = $email | get 1? | default ""
+  let profile = if $address == {{ (index $private .context).git.email | toJson }} { {{ .context | toJson }} } else { "unknown" }
+  {profile: $profile, name: $name, email: $address, from: ($email | get 0? | default "unset")}
 }
 
 def --env z [directory?: path] { if $directory == null { cd } else { cd $directory } }

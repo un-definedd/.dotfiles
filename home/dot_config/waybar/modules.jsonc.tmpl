@@ -1,3 +1,4 @@
+{{- $hardware := (includeTemplate "personal-arch" . | fromJson).hardware -}}
 {
   "clock": {
     "format": " {:%a, %b %d %I:%M %p}",
@@ -89,15 +90,15 @@
     "tooltip": false
   },
   "backlight": {
-    "device": "{{ .hardware.laptop.backlight }}",
+    "device": "{{ $hardware.laptop.backlight }}",
     "format": "{icon} {percent}%",
     "format-icons": [
       "󰃞",
       "󰃟",
       "󰃠"
     ],
-    "on-scroll-down": "brillo -s '{{ .hardware.laptop.backlight }}' -U 5 -q -u 150000",
-    "on-scroll-up": "brillo -s '{{ .hardware.laptop.backlight }}' -A 5 -q -u 150000",
+    "on-scroll-down": "brillo -s '{{ $hardware.laptop.backlight }}' -U 5 -q -u 150000",
+    "on-scroll-up": "brillo -s '{{ $hardware.laptop.backlight }}' -A 5 -q -u 150000",
     "on-click": "$HOME/.config/waybar/scripts/brightness popup laptop",
     "tooltip": false
   },

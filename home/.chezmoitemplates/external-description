@@ -1,3 +1,4 @@
-{{- with .hardware.external -}}
+{{- $hardware := (includeTemplate "personal-arch" . | fromJson).hardware -}}
+{{- with $hardware.external -}}
 {{ printf "%s %s %s" .manufacturer .model .serial }}
 {{- end -}}

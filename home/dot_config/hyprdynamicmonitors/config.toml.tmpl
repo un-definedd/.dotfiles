@@ -1,3 +1,4 @@
+{{- $hardware := (includeTemplate "personal-arch" . | fromJson).hardware -}}
 [general]
 destination = "$HOME/.config/hypr/conf/monitor.lua"
 
@@ -10,17 +11,17 @@ path = "/org/freedesktop/UPower/devices/line_power_{{ includeTemplate "power-ada
 object_path = "/org/freedesktop/UPower/devices/line_power_{{ includeTemplate "power-adapter" . }}"
 
 [static_template_values]
-laptop_mode_ac = "{{ .hardware.laptop.ac }}"
-laptop_mode_bat = "{{ .hardware.laptop.battery }}"
-external_mode = "{{ .hardware.external.mode }}"
-external_position = "{{ .hardware.external.position }}"
+laptop_mode_ac = "{{ $hardware.laptop.ac }}"
+laptop_mode_bat = "{{ $hardware.laptop.battery }}"
+external_mode = "{{ $hardware.external.mode }}"
+external_position = "{{ $hardware.external.position }}"
 
 [profiles.laptop-only]
 config_file = "profiles/laptop-only.lua.gotmpl"
 config_file_type = "template"
 
 [[profiles.laptop-only.conditions.required_monitors]]
-description = {{ .hardware.laptop.description | quote }}
+description = {{ $hardware.laptop.description | quote }}
 monitor_tag = "laptop"
 
 [profiles.monitor-only]
@@ -39,7 +40,7 @@ config_file_type = "template"
 lid_state = "Opened"
 
 [[profiles.dual.conditions.required_monitors]]
-description = {{ .hardware.laptop.description | quote }}
+description = {{ $hardware.laptop.description | quote }}
 monitor_tag = "laptop"
 
 [[profiles.dual.conditions.required_monitors]]

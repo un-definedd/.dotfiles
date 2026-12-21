@@ -246,13 +246,13 @@ packages:
       - extras/notepadplusplus
       - main/fastfetch
       - main/openssh
-      - extras/flameshot
       - main/less
     personal:
       - extras/kanata
       - extras/vcredist2022
       - extras/powertoys
     work:
+      - extras/flameshot
       - java/openjdk11
       - extras/dbeaver
       - extras/github-copilot
