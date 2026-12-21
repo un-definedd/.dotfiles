@@ -1,5 +1,5 @@
 {{ if or (eq .chezmoi.os "windows") (and (eq .chezmoi.os "linux") (not .wsl)) -}}
-{{- $sums := list -}}
+{{- $sums := list (includeTemplate "dot_config/wallust/wallust.toml.tmpl" . | sha256sum) -}}
 {{- range includeTemplate "wallust-templates" . | splitList "\n" -}}
 {{-   $sums = append $sums (include (joinPath $.chezmoi.sourceDir "dot_config/wallust/templates" .) | sha256sum) -}}
 {{- end -}}
@@ -22,29 +22,7 @@ if not ($scheme | path exists) { exit 0 }
 {{- if eq .chezmoi.os "windows" }}
 ^wallust cs $scheme -s -q -d $config
 
-let scoop = $env.SCOOP? | default ($nu.home-dir | path join "scoop")
-let dbeaver_bundle = $nu.home-dir | path join ".local" "share" "dbeaver-wallust" "eclipse" "plugins" "io.github.wallust.dbeaver.theme_1.0.0"
-let bundles_info = $scoop | path join "apps" "dbeaver" "current" "configuration" "org.eclipse.equinox.simpleconfigurator" "bundles.info"
-if ($bundles_info | path exists) and ($dbeaver_bundle | path exists) {
-  let uri_path = $dbeaver_bundle
-    | str replace --all '\' '/'
-    | str trim --right --char '/'
-    | str replace --all '%' '%25'
-    | str replace --all ' ' '%20'
-    | str replace --all '#' '%23'
-    | str replace --all '?' '%3F'
-  let entry = $"io.github.wallust.dbeaver.theme,1.0.0,file:/($uri_path)/,4,false"
-  let lines = open --raw $bundles_info | lines
-  if $entry not-in $lines {
-    $lines
-    | where {|l| not ($l | str starts-with "io.github.wallust.dbeaver.theme,") }
-    | append $entry
-    | str join (char nl)
-    | $"($in)(char nl)"
-    | save -f $bundles_info
-  }
-}
-
+{{ includeTemplate "dbeaver.nu" . }}
 {{- else }}
 ^wallust cs $scheme -qs
 {{- end }}

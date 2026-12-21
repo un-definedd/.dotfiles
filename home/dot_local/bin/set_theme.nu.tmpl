@@ -62,38 +62,14 @@ def main [
   mkdir ($state | path dirname)
   $"($theme)\n" | save -f $state
 
-  # Keep DBeaver's Wallust theme bundle registered in SimpleConfigurator's
-  # bundles.info across scoop updates (DBeaver CE doesn't auto-start the
-  # Equinox dropins reconciler, so dropins/*.link files are ignored).
-  let scoop = $env.SCOOP? | default ($nu.home-dir | path join "scoop")
-  let dbeaver_bundle = $nu.home-dir | path join ".local" "share" "dbeaver-wallust" "eclipse" "plugins" "io.github.wallust.dbeaver.theme_1.0.0"
-  let bundles_info = $scoop | path join "apps" "dbeaver" "current" "configuration" "org.eclipse.equinox.simpleconfigurator" "bundles.info"
-  if ($bundles_info | path exists) and ($dbeaver_bundle | path exists) {
-    let uri_path = $dbeaver_bundle
-      | str replace --all '\' '/'
-      | str trim --right --char '/'
-      | str replace --all '%' '%25'
-      | str replace --all ' ' '%20'
-      | str replace --all '#' '%23'
-      | str replace --all '?' '%3F'
-    let entry = $"io.github.wallust.dbeaver.theme,1.0.0,file:/($uri_path)/,4,false"
-    let lines = open --raw $bundles_info | lines
-    if $entry not-in $lines {
-      $lines
-      | where {|l| not ($l | str starts-with "io.github.wallust.dbeaver.theme,") }
-      | append $entry
-      | str join (char nl)
-      | $"($in)(char nl)"
-      | save -f $bundles_info
-    }
-  }
+{{ includeTemplate "dbeaver.nu" . | indent 2 }}
 
+{{- with includeTemplate "wsl-distro" . }}
   if (which wsl.exe | is-not-empty) {
-    let lxss = ^reg query 'HKCU\Software\Microsoft\Windows\CurrentVersion\Lxss' | complete
-    if $lxss.exit_code == 0 and ($lxss.stdout | lines | any {|l| $l | str starts-with 'HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Lxss\' }) {
-      ^wsl.exe --exec sh -c '$HOME/.local/bin/wallust-sync' | complete | ignore
-    }
+    let sync = ^wsl.exe -d {{ . | quote }} --exec sh -c '$HOME/.local/bin/wallust-sync' | complete
+    if $sync.exit_code != 0 { print -e $"WSL theme sync failed: ($sync.stderr)" }
   }
+{{- end }}
 
   let wall_args = if ($wallpaper | is-not-empty) { [$wallpaper] } else { [] }
   let wall = ^$nu.current-exe --no-config-file ($env.FILE_PWD | path join "set_wall.nu") ...$wall_args | complete

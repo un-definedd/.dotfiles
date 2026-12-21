@@ -1,3 +1,4 @@
+{{- $distro := includeTemplate "wsl-distro" . -}}
 local wezterm = require("wezterm")
 local act = wezterm.action
 
@@ -75,20 +76,22 @@ local palette = {
 	{ label = "Open nvim config in new tab", action = act.SpawnCommandInNewTab({ cwd = nvim_dir }) },
 }
 
+{{- if $distro }}
 if is_windows then
 	table.insert(palette, {
-		label = "Open WSL (work) in new tab",
-		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, cwd = "~" }),
+		label = "Open WSL ({{ $distro }}) in new tab",
+		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:{{ $distro }}" }, cwd = "~" }),
 	})
 	table.insert(palette, {
 		label = "Open WSL dotfiles in new tab",
-		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "nu", "-e", "cd ~/.dotfiles" } }),
+		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:{{ $distro }}" }, args = { "nu", "-e", "cd ~/.dotfiles" } }),
 	})
 	table.insert(palette, {
 		label = "Open WSL nvim config in new tab",
-		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:work" }, args = { "nu", "-e", "cd ~/.config/nvim" } }),
+		action = act.SpawnCommandInNewTab({ domain = { DomainName = "WSL:{{ $distro }}" }, args = { "nu", "-e", "cd ~/.config/nvim" } }),
 	})
 end
+{{- end }}
 
 local function open_palette(window, pane)
 	local choices = {}
@@ -118,15 +121,17 @@ return {
 
 	default_prog = is_windows and { "nu" } or nil,
 
+{{- if $distro }}
 	-- WSL
 	wsl_domains = {
 		{
-			name = "WSL:work",
-			distribution = "work",
+			name = "WSL:{{ $distro }}",
+			distribution = {{ $distro | quote }},
 			default_cwd = "~",
 		},
 	},
 
+{{- end }}
 	-- Fonts
 	font = wezterm.font({
 		family = "JetBrainsMono Nerd Font Mono",

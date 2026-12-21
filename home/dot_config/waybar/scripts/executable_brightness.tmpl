@@ -10,12 +10,12 @@ import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
-TARGETS = ("laptop", "lenovo")
-LABELS = {"laptop": "Laptop", "lenovo": "Lenovo R27q-30"}
+TARGETS = ("laptop", "external")
+LABELS = {"laptop": "Laptop", "external": {{ .hardware.external.label | toJson }}}
 MINIMUM = 5
 MAXIMUM = 100
-LENOVO_SERIAL = "U533MLPB"
-DDC_DISPLAY = ("--sn", LENOVO_SERIAL)
+EXTERNAL_SERIAL = {{ .hardware.external.serial | toJson }}
+DDC_DISPLAY = ("--sn", EXTERNAL_SERIAL)
 SIGNAL = 8
 
 
@@ -28,7 +28,7 @@ def command(args):
 
 def read(target):
     if target == "laptop":
-        result = command(["brillo", "-s", "intel_backlight", "-p", "-G"])
+        result = command(["brillo", "-s", {{ .hardware.laptop.backlight | toJson }}, "-p", "-G"])
         if result.returncode:
             raise RuntimeError(result.stderr.strip() or "cannot read laptop brightness")
         return float(result.stdout.strip()), 100
@@ -37,10 +37,10 @@ def read(target):
         "ddcutil", *DDC_DISPLAY, "getvcp", "10", "--terse",
     ])
     if result.returncode:
-        raise RuntimeError(result.stderr.strip() or "cannot read Lenovo brightness")
+        raise RuntimeError(result.stderr.strip() or "cannot read external brightness")
     match = re.search(r"VCP\s+10\s+C\s+(\d+)\s+(\d+)", result.stdout)
     if not match:
-        raise RuntimeError("cannot parse Lenovo brightness")
+        raise RuntimeError("cannot parse external brightness")
     current, maximum = map(int, match.groups())
     return current * 100 / maximum, maximum
 
@@ -48,7 +48,7 @@ def read(target):
 def write_command(target, value, maximum=100):
     value = max(MINIMUM, min(MAXIMUM, float(value)))
     if target == "laptop":
-        return ["brillo", "-s", "intel_backlight", "-p", "-S", f"{value:.0f}"]
+        return ["brillo", "-s", {{ .hardware.laptop.backlight | toJson }}, "-p", "-S", f"{value:.0f}"]
     raw = max(1, min(maximum, round(value * maximum / 100)))
     return [
         "ddcutil", *DDC_DISPLAY, "setvcp", "10", str(raw), "--noverify",
@@ -96,9 +96,9 @@ def monitor_geometry(target):
         raise RuntimeError(result.stderr.strip() or "cannot read monitor layout")
     outputs = json.loads(result.stdout)
     for output in outputs:
-        if target == "laptop" and output.get("name") == "eDP-1":
+        if target == "laptop" and output.get("name") == {{ .hardware.laptop.connector | toJson }}:
             return output
-        if target == "lenovo" and output.get("model") == "R27q-30" and output.get("serial") == LENOVO_SERIAL:
+        if target == "external" and output.get("model") == {{ .hardware.external.model | toJson }} and output.get("serial") == EXTERNAL_SERIAL:
             return output
     raise RuntimeError(f"{LABELS[target]} is not connected")
 
@@ -175,7 +175,7 @@ class BrightnessPopup:
             self.close()
             return 0
         if len(args) != 2 or args[0] != "popup" or args[1] not in TARGETS:
-            print("Usage: brightness popup {laptop,lenovo} | close", file=sys.stderr)
+            print("Usage: brightness popup {laptop,external} | close", file=sys.stderr)
             return 2
         if self.target == args[1] and self.window:
             self.close()
@@ -356,7 +356,7 @@ def main():
         if extra == ["close"]:
             return run_popup([sys.argv[0], "close"])
         if len(extra) != 1 or extra[0] not in TARGETS:
-            print("Usage: brightness popup {laptop,lenovo} | close", file=sys.stderr)
+            print("Usage: brightness popup {laptop,external} | close", file=sys.stderr)
             return 2
         return run_popup([sys.argv[0], "popup", extra[0]])
     if extra:

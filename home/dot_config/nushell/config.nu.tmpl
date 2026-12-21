@@ -68,7 +68,7 @@ def copy [] {
   if $nu.os-info.name == "windows" {
     $in | ^clip
   } else if ($env.WSL_DISTRO_NAME? | is-not-empty) {
-    $in | ^/mnt/c/Windows/System32/clip.exe
+    $in | ^{{ .windowsMount }}/Windows/System32/clip.exe
   } else {
     $in | ^wl-copy
   }
@@ -106,7 +106,7 @@ def o [target: string = "."] {
     start $target
   } else {
     let arg = if ($target =~ '^[a-z]+://') { $target } else { ^wslpath -w ($target | path expand) }
-    ^/mnt/c/Windows/explorer.exe $arg | complete | ignore
+    ^{{ .windowsMount }}/Windows/explorer.exe $arg | complete | ignore
   }
 }
 

@@ -1,15 +1,5 @@
 local function read_mode()
-	local runtime = os.getenv("XDG_RUNTIME_DIR") or "/tmp"
-	local f = io.open(runtime .. "/hypr-power-mode", "r")
-	if f then
-		local mode = f:read("*l")
-		f:close()
-		if mode == "ac" or mode == "bat" then
-			return mode
-		end
-	end
-
-	local ac = io.open("/sys/class/power_supply/AC0/online", "r")
+	local ac = io.open("/sys/class/power_supply/{{ includeTemplate "power-adapter" . }}/online", "r")
 	if ac then
 		local val = ac:read("*l")
 		ac:close()

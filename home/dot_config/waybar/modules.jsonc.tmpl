@@ -89,15 +89,15 @@
     "tooltip": false
   },
   "backlight": {
-    "device": "intel_backlight",
+    "device": "{{ .hardware.laptop.backlight }}",
     "format": "{icon} {percent}%",
     "format-icons": [
       "󰃞",
       "󰃟",
       "󰃠"
     ],
-    "on-scroll-down": "brillo -U 5 -q -u 150000",
-    "on-scroll-up": "brillo -A 5 -q -u 150000",
+    "on-scroll-down": "brillo -s '{{ .hardware.laptop.backlight }}' -U 5 -q -u 150000",
+    "on-scroll-up": "brillo -s '{{ .hardware.laptop.backlight }}' -A 5 -q -u 150000",
     "on-click": "$HOME/.config/waybar/scripts/brightness popup laptop",
     "tooltip": false
   },

@@ -6,7 +6,7 @@ import subprocess
 from gi.repository import Gio, GLib
 
 UPOWER_BUS = "org.freedesktop.UPower"
-UPOWER_AC_PATH = "/org/freedesktop/UPower/devices/line_power_AC0"
+UPOWER_AC_PATH = "/org/freedesktop/UPower/devices/line_power_{{ includeTemplate "power-adapter" . }}"
 UPOWER_DEV_IFACE = "org.freedesktop.UPower.Device"
 PROPS_IFACE = "org.freedesktop.DBus.Properties"
 
@@ -30,7 +30,7 @@ class PowerModeWatcher:
         self.bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
         self.online = self._read_online()
 
-        # Hyprland boots in AC config by default; apply battery mode if starting unplugged.
+        # Stop AC-only services when starting unplugged.
         if self.online is False:
             apply_mode(False)
 

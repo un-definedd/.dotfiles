@@ -23,7 +23,7 @@ end
 hl.monitor({
 	output = "desc:{{ $external.Description }}",
 	mode = "{{ .external_mode }}",
-	position = off and "0x0" or "1920x-180",
+	position = off and "0x0" or "{{ .external_position }}",
 	scale = "1",
 	cm = "srgb",
 	supports_hdr = -1,

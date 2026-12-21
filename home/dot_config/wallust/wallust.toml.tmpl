@@ -5,6 +5,7 @@ palette = "dark"
 [templates]
 {{- $os := ternary "windows" "linux" (eq .chezmoi.os "windows") }}
 {{- range $out := .wallust }}
+{{-   if and (eq $out.name "sddm") (not $.provision.sddm) }}{{ continue }}{{ end }}
 {{-   $target := index $out $os }}
 {{-   if and $target (eq (index $out "context" | default $.context) $.context) }}
 {{ $out.name }} = { template = {{ $out.template | squote }}, target = {{ ternary $target (printf "~/%s" $target) (hasPrefix "/" $target) | squote }} }
@@ -13,7 +14,7 @@ palette = "dark"
 {{- if eq $os "windows" }}
 {{-   range $out := .wallust }}
 {{-     if index $out "wsl" }}
-wsl-{{ $out.name }} = { template = {{ $out.template | squote }}, target = {{ printf "~/.cache/wallust-wsl/%s" $out.template | squote }} }
+wsl-{{ $out.name }} = { template = {{ $out.template | squote }}, target = {{ printf "~/%s/%s" $.wslThemeCache $out.template | squote }} }
 {{-     end }}
 {{-   end }}
 {{- end }}

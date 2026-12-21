@@ -1,0 +1,4 @@
+{{- if and (eq .chezmoi.os "windows") (eq .context "work") -}}
+  {{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+  {{- dig "work" "wsl" "default_distro" "name" "" $private -}}
+{{- end -}}

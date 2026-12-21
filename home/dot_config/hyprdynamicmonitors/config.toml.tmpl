@@ -4,22 +4,23 @@ destination = "$HOME/.config/hypr/conf/monitor.lua"
 [power_events]
 
 [power_events.dbus_query_object]
-path = "/org/freedesktop/UPower/devices/line_power_AC0"
+path = "/org/freedesktop/UPower/devices/line_power_{{ includeTemplate "power-adapter" . }}"
 
 [[power_events.dbus_signal_match_rules]]
-object_path = "/org/freedesktop/UPower/devices/line_power_AC0"
+object_path = "/org/freedesktop/UPower/devices/line_power_{{ includeTemplate "power-adapter" . }}"
 
 [static_template_values]
-laptop_mode_ac = "1920x1080@144"
-laptop_mode_bat = "1920x1080@60"
-external_mode = "2560x1440@165"
+laptop_mode_ac = "{{ .hardware.laptop.ac }}"
+laptop_mode_bat = "{{ .hardware.laptop.battery }}"
+external_mode = "{{ .hardware.external.mode }}"
+external_position = "{{ .hardware.external.position }}"
 
 [profiles.laptop-only]
 config_file = "profiles/laptop-only.lua.gotmpl"
 config_file_type = "template"
 
 [[profiles.laptop-only.conditions.required_monitors]]
-description = "Chimei Innolux Corporation 0x1521"
+description = {{ .hardware.laptop.description | quote }}
 monitor_tag = "laptop"
 
 [profiles.monitor-only]
@@ -27,7 +28,7 @@ config_file = "profiles/monitor-only.lua.gotmpl"
 config_file_type = "template"
 
 [[profiles.monitor-only.conditions.required_monitors]]
-description = "Lenovo Group Limited R27q-30 U533MLPB"
+description = {{ includeTemplate "external-description" . | toJson }}
 monitor_tag = "external"
 
 [profiles.dual]
@@ -38,11 +39,11 @@ config_file_type = "template"
 lid_state = "Opened"
 
 [[profiles.dual.conditions.required_monitors]]
-description = "Chimei Innolux Corporation 0x1521"
+description = {{ .hardware.laptop.description | quote }}
 monitor_tag = "laptop"
 
 [[profiles.dual.conditions.required_monitors]]
-description = "Lenovo Group Limited R27q-30 U533MLPB"
+description = {{ includeTemplate "external-description" . | toJson }}
 monitor_tag = "external"
 
 [fallback_profile]

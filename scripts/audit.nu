@@ -15,7 +15,11 @@ def main [] {
     error make {msg: "This audit targets personal Arch installations."}
   }
   let p = $data.packages
-  report Arch ($p.arch.common | append $p.arch.personal | append paru) (^pacman -Qq | lines) (^pacman -Qqe | lines)
+  let system = [
+    ...(if ($data.provision.limineTargets | is-not-empty) { [limine] } else { [] })
+    ...(if $data.provision.sddm { [sddm] } else { [] })
+  ]
+  report Arch ($p.arch.common | append $p.arch.personal | append $system | append paru) (^pacman -Qq | lines) (^pacman -Qqe | lines)
   report Flatpak $p.flatpak.personal (^flatpak list --system --app --columns=application | lines)
 
   let global = ^chezmoi cat ($nu.home-dir | path join .config mise config.toml) | from toml | get tools | columns

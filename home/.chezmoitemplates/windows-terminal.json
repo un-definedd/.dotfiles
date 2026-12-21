@@ -1,3 +1,4 @@
+{{- $distro := includeTemplate "wsl-distro" . -}}
 {
   "$schema": "https://aka.ms/terminal-profiles-schema",
   "defaultProfile": "{9096ee8a-e384-4125-9604-e7447f0a418c}",
@@ -51,12 +52,12 @@
         "name": "Nushell",
         "commandline": "nu.exe",
         "startingDirectory": "%USERPROFILE%"
-      },
+      }{{ if $distro }},
       {
         "guid": "{e7bda8ad-1d35-4e4b-b84b-e5ceca8d4914}",
-        "name": "WSL (work)",
-        "commandline": "wsl.exe -d work --cd ~"
-      }
+        "name": "WSL ({{ $distro }})",
+        "commandline": "wsl.exe -d \"{{ $distro }}\" --cd ~"
+      }{{ end }}
     ]
   },
 
@@ -111,22 +112,22 @@
       "name": "Open nvim config in new tab",
       "id": "User.OpenNvimConfig",
       "command": { "action": "newTab", "profile": "Nushell", "startingDirectory": "%LOCALAPPDATA%\\nvim" }
-    },
+    }{{ if $distro }},
     {
-      "name": "Open WSL (work) in new tab",
+      "name": "Open WSL ({{ $distro }}) in new tab",
       "id": "User.OpenWsl",
-      "command": { "action": "newTab", "profile": "WSL (work)" }
+      "command": { "action": "newTab", "profile": "WSL ({{ $distro }})" }
     },
     {
       "name": "Open WSL dotfiles in new tab",
       "id": "User.OpenWslDotfiles",
-      "command": { "action": "newTab", "profile": "WSL (work)", "commandline": "wsl.exe -d work --cd ~ -- nu -e 'cd ~/.dotfiles'" }
+      "command": { "action": "newTab", "profile": "WSL ({{ $distro }})", "commandline": "wsl.exe -d \"{{ $distro }}\" --cd ~ -- nu -e 'cd ~/.dotfiles'" }
     },
     {
       "name": "Open WSL nvim config in new tab",
       "id": "User.OpenWslNvimConfig",
-      "command": { "action": "newTab", "profile": "WSL (work)", "commandline": "wsl.exe -d work --cd ~ -- nu -e 'cd ~/.config/nvim'" }
-    }
+      "command": { "action": "newTab", "profile": "WSL ({{ $distro }})", "commandline": "wsl.exe -d \"{{ $distro }}\" --cd ~ -- nu -e 'cd ~/.config/nvim'" }
+    }{{ end }}
   ],
 
   "keybindings": [

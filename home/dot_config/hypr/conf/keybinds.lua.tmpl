@@ -70,10 +70,10 @@ hl.bind("SUPER + bracketRight", hl.dsp.exec_cmd("playerctl next"))
 hl.bind("SUPER + bracketLeft", hl.dsp.exec_cmd("playerctl previous"))
 
 -- Laptop brightness
-hl.bind("xf86monbrightnessup", hl.dsp.exec_cmd("brillo -A 5 -q -u 150000"), { repeating = true })
-hl.bind("xf86monbrightnessdown", hl.dsp.exec_cmd("brillo -U 5 -q -u 150000"), { repeating = true })
-hl.bind("SUPER + d", hl.dsp.exec_cmd("brillo -U 5 -q -u 150000"), { repeating = true })
-hl.bind("SUPER + i", hl.dsp.exec_cmd("brillo -A 5 -q -u 150000"), { repeating = true })
+hl.bind("xf86monbrightnessup", hl.dsp.exec_cmd("brillo -s '{{ .hardware.laptop.backlight }}' -A 5 -q -u 150000"), { repeating = true })
+hl.bind("xf86monbrightnessdown", hl.dsp.exec_cmd("brillo -s '{{ .hardware.laptop.backlight }}' -U 5 -q -u 150000"), { repeating = true })
+hl.bind("SUPER + d", hl.dsp.exec_cmd("brillo -s '{{ .hardware.laptop.backlight }}' -U 5 -q -u 150000"), { repeating = true })
+hl.bind("SUPER + i", hl.dsp.exec_cmd("brillo -s '{{ .hardware.laptop.backlight }}' -A 5 -q -u 150000"), { repeating = true })
 hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("~/.config/scripts/toggle_laptop_display"))
 
 -- Toggle mic

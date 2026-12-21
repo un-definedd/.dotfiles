@@ -1,22 +1,14 @@
 #!/usr/bin/env bash
 
-state_file="${XDG_RUNTIME_DIR:-/tmp}/hypr-power-mode"
-
 case $1 in
 ac)
-	printf 'ac\n' >"$state_file"
 	hyprctl reload
 	pgrep -x kdeconnectd >/dev/null || setsid -f kdeconnectd >/dev/null 2>&1
 	systemctl --user start syncthing.service
 	notify-send -a Power "Switched to AC mode"
 	;;
 bat)
-	printf 'bat\n' >"$state_file"
-	hyprctl eval 'hl.config({
-		animations = { enabled = false },
-		decoration = { blur = { enabled = false }, rounding = 0 },
-		general = { gaps_in = 0, gaps_out = 0, border_size = 1 },
-	})'
+	hyprctl reload
 	systemctl --user stop syncthing.service
 	pkill -x kdeconnectd
 	notify-send -a Power -u low "Switched to Battery mode"

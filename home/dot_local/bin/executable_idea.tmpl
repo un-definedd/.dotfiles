@@ -1,6 +1,7 @@
-{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+{{- $paths := includeTemplate "windows-paths" . | fromJson -}}
 #!/bin/sh
 set -eu
 target=$(wslpath -w "$(realpath "${1:-.}")")
-cd /mnt/c
-exec /mnt/c/Windows/System32/cmd.exe /c start "" "C:\\Users\\{{ $private.work.windows.user }}\\scoop\\apps\\idea\\current\\IDE\\bin\\idea64.exe" "$target"
+idea=$(wslpath -w {{ joinPath $paths.scoop "apps/idea/current/IDE/bin/idea64.exe" | squote }})
+cd {{ .windowsMount | squote }}
+exec ./Windows/System32/cmd.exe /c start "" "$idea" "$target"

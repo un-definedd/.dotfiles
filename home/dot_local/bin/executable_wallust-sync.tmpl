@@ -1,11 +1,11 @@
-{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+{{- $paths := includeTemplate "windows-paths" . | fromJson -}}
 #!/usr/bin/env bash
 set -euo pipefail
 
-src="/mnt/c/Users/{{ $private.work.windows.user }}/.cache/wallust-wsl"
+src={{ joinPath $paths.home .wslThemeCache | squote }}
 
 if [ ! -d "$src" ]; then
-	echo "No colours in $src. Run set_wall on Windows first." >&2
+	echo "No colours in $src. Run set_theme on Windows first." >&2
 	exit 1
 fi
 

@@ -1,0 +1,4 @@
+{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
+{{- $windows := $private.work.windows -}}
+{{- $home := index $windows "home" | default (printf "%s/Users/%s" .windowsMount $windows.user) -}}
+{{- dict "home" $home "scoop" (index $windows "scoop" | default (joinPath $home "scoop")) | toJson -}}

@@ -1,0 +1,17 @@
+hardware:
+  # Empty selects the first Mains supply in sysfs.
+  powerAdapter: ""
+  microphone: alsa_input.pci-0000_00_1f.3.analog-stereo
+  laptop:
+    connector: eDP-1
+    description: Chimei Innolux Corporation 0x1521
+    backlight: intel_backlight
+    ac: 1920x1080@144
+    battery: 1920x1080@60
+  external:
+    manufacturer: Lenovo Group Limited
+    model: R27q-30
+    serial: U533MLPB
+    label: Lenovo R27q-30
+    mode: 2560x1440@165
+    position: 1920x-180

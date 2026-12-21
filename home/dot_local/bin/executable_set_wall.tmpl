@@ -63,7 +63,9 @@ wall=$(realpath "$wall")
 ln -sf "$wall" "$HOME/.cache/wallpaper"
 mkdir -p "${saved%/*}"
 printf '%s\n' "$wall" >"$saved"
+{{- if .provision.sddm }}
 sddm=/usr/share/sddm/themes/wallust/bg.jpg
 if [ -w "$sddm" ]; then
 	setsid -f nice -n 19 magick "$wall" -resize '3840x3840>' "$sddm"
 fi
+{{- end }}

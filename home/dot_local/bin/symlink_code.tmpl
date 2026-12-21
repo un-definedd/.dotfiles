@@ -1,2 +1,2 @@
-{{- $private := include "private.yaml.age" | decrypt | fromYaml -}}
-/mnt/c/Users/{{ $private.work.windows.user }}/scoop/apps/vscode/current/bin/code
+{{- $paths := includeTemplate "windows-paths" . | fromJson -}}
+{{ joinPath $paths.scoop "apps/vscode/current/bin/code" }}

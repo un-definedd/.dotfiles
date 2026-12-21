@@ -94,8 +94,6 @@ packages:
       - tesseract
       - tesseract-data-eng
       - imagemagick
-      - limine
-      - sddm
       - weston
       - qt6-svg
       - gnome-keyring
@@ -158,6 +156,16 @@ packages:
     work: []
 
   wsl:
+    ppas: [git-core/ppa]
+    repositories:
+      fury-nushell:
+        key: https://apt.fury.io/nushell/gpg.key
+        dearmor: true
+        source: https://apt.fury.io/nushell/ /
+      lig:
+        key: https://kevengoncalves.github.io/lig/apt/lig.gpg
+        dearmor: false
+        source: https://kevengoncalves.github.io/lig/apt stable main
     common:
       - ca-certificates
       - curl

@@ -1,0 +1,10 @@
+{{- $adapter := .hardware.powerAdapter -}}
+{{- if not $adapter -}}
+  {{- range glob "/sys/class/power_supply/*" -}}
+    {{- if eq (include (joinPath . "type") | trim) "Mains" -}}
+      {{- $adapter = base . -}}
+      {{- break -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $adapter | default "AC0" -}}

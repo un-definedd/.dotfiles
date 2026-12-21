@@ -1,0 +1,30 @@
+[
+  {
+    "output": {{ .hardware.laptop.connector | toJson }},
+    "include": ["$HOME/.config/waybar/layout.jsonc"],
+    "modules-right": [
+      "backlight",
+      "custom/separator",
+      "pulseaudio#microphone",
+      "pulseaudio",
+      "custom/separator",
+      "battery",
+      "custom/separator",
+      "network#wlan",
+      "network#active",
+      "bluetooth",
+      "tray"
+    ]
+  },
+  {
+    // Match the monitor identity, not its changeable Thunderbolt/MST port name.
+    "output": {{ includeTemplate "external-description" . | toJson }},
+    "include": ["$HOME/.config/waybar/layout.jsonc"],
+    "custom/brightness": {
+      "exec": "$HOME/.config/waybar/scripts/brightness get external",
+      "on-scroll-up": "ddcutil --sn {{ .hardware.external.serial | squote }} setvcp 10 + 5 --noverify; pkill -RTMIN+8 -x waybar",
+      "on-scroll-down": "ddcutil --sn {{ .hardware.external.serial | squote }} setvcp 10 - 5 --noverify; pkill -RTMIN+8 -x waybar",
+      "on-click": "$HOME/.config/waybar/scripts/brightness popup external"
+    }
+  }
+]

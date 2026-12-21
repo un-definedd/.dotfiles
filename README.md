@@ -48,6 +48,33 @@ Linux (Arch or WSL Ubuntu, from Bash):
 
 Start a new login session afterwards. Terminal profiles must not explicitly launch Bash.
 
+## Machine settings
+
+Before the first Arch apply, check `home/.chezmoidata/hardware.yaml` and
+`home/.chezmoidata/provision.yaml`. The defaults enable the Limine update hook
+and the Wallust SDDM theme. To skip both on another machine, add this to
+`~/.config/chezmoi/chezmoi.toml` after init and before apply.
+
+```toml
+[data.provision]
+limineTargets = []
+sddm = false
+```
+
+These settings skip future provisioning. Existing packages, hooks and system
+files stay in place. SDDM reads the theme from `/etc/sddm.conf.d/90-wallust.conf`.
+An existing `Current` setting in `/etc/sddm.conf` takes precedence.
+
+The power adapter defaults to the first Mains supply in sysfs, falling back
+to `AC0`. Override `powerAdapter` in `[data.hardware]` if needed. Display
+settings include the external monitor's position relative to the laptop.
+
+Windows work tools use `work.wsl.default_distro.name` in the encrypted private
+data. WSL derives the Windows home from `windowsMount` and `work.windows.user`.
+For custom installations, set `work.windows.home` or `work.windows.scoop`
+to absolute WSL paths. WSL apt sources live under `packages.wsl` in
+`home/.chezmoidata/packages.yaml`.
+
 ## Day to day
 
 | Task | Command |

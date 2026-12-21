@@ -1,0 +1,6 @@
+# Native Arch defaults. Override in the machine's [data.provision] table.
+provision:
+  limineTargets:
+    - /boot/EFI/limine/BOOTX64.EFI
+    - /boot/EFI/BOOT/BOOTX64.EFI
+  sddm: true

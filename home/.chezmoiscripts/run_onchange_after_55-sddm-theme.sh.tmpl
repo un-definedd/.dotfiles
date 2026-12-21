@@ -1,4 +1,4 @@
-{{ if and (eq .chezmoi.os "linux") (not .wsl) -}}
+{{ if and (eq .chezmoi.os "linux") (not .wsl) .provision.sddm -}}
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
@@ -10,6 +10,6 @@ theme=/usr/share/sddm/themes/wallust
 sudo install -Dm644 -t "$theme" "$src/Main.qml" "$src/metadata.desktop"
 sudo touch "$theme/theme.conf" "$theme/bg.jpg"
 sudo chown "$USER" "$theme/theme.conf" "$theme/bg.jpg"
-printf '[Theme]\nCurrent=wallust\n' | sudo tee /etc/sddm.conf >/dev/null
+printf '[Theme]\nCurrent=wallust\n' | sudo install -Dm644 /dev/stdin /etc/sddm.conf.d/90-wallust.conf
 "$HOME/.local/bin/set_wall" || true
 {{ end -}}
