@@ -32,6 +32,10 @@ def check(tmp, platform, context):
 
     files = set(subprocess.check_output(command + ["managed"], text=True).splitlines())
     data = json.loads(subprocess.check_output(command + ["data"]))
+    assert "scoop" not in files
+    assert (".t3/userdata/client-settings.json" in files) == (not wsl)
+    assert (".t3/userdata/desktop-settings.json" in files) == (windows and not personal)
+    assert (".t3/userdata/settings.json" in files) == (not windows or personal)
     assert not {"hardware", "agents", "provision"}.intersection(data)
     assert not any(f.startswith(("private-", "key-")) for f in files)
     for name in [".claude", ".codex", ".gemini", ".config/hypr", ".config/waybar",
@@ -65,6 +69,39 @@ def check(tmp, platform, context):
     print(f"{platform}/{context} passed")
 
 
+def check_scoop(tmp):
+    # Use a separate source so a plain apply can run without provisioning scripts.
+    src, dest = tmp / "source", tmp / "dest"
+    for name in [".chezmoidata", ".chezmoitemplates", "dot_t3", "scoop"]:
+        shutil.copytree(HOME / name, src / name)
+    prefix = '{{ $_ := set .chezmoi "os" "windows" }}'
+    (src / ".chezmoiignore").write_text(prefix + (HOME / ".chezmoiignore").read_text())
+    config = tmp / "work.toml"
+    config.write_text('[data]\ncontext="work"\nwsl=false\n')
+    command = ["chezmoi", "-S", src, "-D", dest, "-c", config,
+               "--persistent-state", tmp / "state.boltdb"]
+    user = dest / "scoop/persist/t3code/user"
+    settings = user / "userdata"
+    settings.mkdir(parents=True)
+    link = dest / ".t3"
+    link.symlink_to(user, target_is_directory=True)
+    client = settings / "client-settings.json"
+    client.write_text('{"localSetting":true}')
+    server = settings / "settings.json"
+    server.write_text('{"untouched":true}')
+    files = set(subprocess.check_output(command + ["managed"], text=True).splitlines())
+    assert ".t3" not in files
+    subprocess.run(command + ["apply"], check=True)
+    assert link.is_symlink() and link.resolve() == user
+    assert json.loads(client.read_text())["localSetting"]
+    assert json.loads(client.read_text())["chatWidth"] == "wide"
+    assert json.loads((settings / "desktop-settings.json").read_text())["wslOnly"]
+    assert server.read_text() == '{"untouched":true}'
+    assert not (settings / "keybindings.json").exists()
+    assert not subprocess.check_output(command + ["status"])
+    print("windows/work Scoop link passed")
+
+
 def main():
     with tempfile.TemporaryDirectory() as directory:
         tmp = Path(directory)
@@ -84,6 +121,7 @@ def main():
         for platform in ["arch", "wsl", "windows"]:
             for context in ["personal", "work"]:
                 check(tmp, platform, context)
+        check_scoop(tmp / "scoop-test")
 
 
 if __name__ == "__main__":

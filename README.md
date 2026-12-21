@@ -166,3 +166,8 @@ and enables WSL-only mode. WSL owns the server settings and keybindings.
 Personal Arch manages the client and server together. Each side uses its own
 `~/.t3/userdata` directory. Distro selection, provider accounts, browser profiles,
 window positions and secrets stay local.
+
+When Scoop links `~/.t3` to `~/scoop/persist/t3code/user`, chezmoi manages
+the settings in the existing Scoop directory directly. Leave the junction
+intact. If the link uses another location, check `chezmoi managed` before
+applying. The fallback supports the default Scoop path only.

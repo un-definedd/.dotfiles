@@ -130,13 +130,26 @@ AppData/Roaming/flameshot
 .local/share/mangologs
 {{- end }}
 
+{{- /* Scoop owns the Windows junction. Manage its backing directory directly. */}}
+{{- $t3 := ".t3" }}
+{{- if $windows }}
+{{-   with lstat (joinPath .chezmoi.destDir ".t3") }}
+{{-     if not .isDir }}
+.t3
+{{-       $t3 = "scoop/persist/t3code/user" }}
+{{-     end }}
+{{-   end }}
+{{- end }}
+{{- if or (eq $t3 ".t3") (not (get (stat (joinPath .chezmoi.destDir $t3) | default dict) "isDir")) }}
+scoop
+{{- end }}
 {{- if not (and $windows (eq .context "work")) }}
-.t3/userdata/desktop-settings.json
+{{ $t3 }}/userdata/desktop-settings.json
 {{- end }}
 {{- if $wsl }}
-.t3/userdata/client-settings.json
+{{ $t3 }}/userdata/client-settings.json
 {{- end }}
 {{- if and $windows (eq .context "work") }}
-.t3/userdata/settings.json
-.t3/userdata/keybindings.json
+{{ $t3 }}/userdata/settings.json
+{{ $t3 }}/userdata/keybindings.json
 {{- end }}
