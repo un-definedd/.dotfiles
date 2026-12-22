@@ -1,0 +1,12 @@
+{{ if and (eq .chezmoi.os "linux") (not .wsl) -}}
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+modprobe_sha256={{ include ".system/nvidia-power/nvidia.conf" | sha256sum }}
+udev_sha256={{ include ".system/nvidia-power/80-nvidia-pm.rules" | sha256sum }}
+src={{ joinPath .chezmoi.sourceDir ".system" "nvidia-power" | squote }}
+
+sudo install -Dm644 "$src/nvidia.conf" /etc/modprobe.d/nvidia.conf
+sudo install -Dm644 "$src/80-nvidia-pm.rules" /etc/udev/rules.d/80-nvidia-pm.rules
+sudo udevadm control --reload-rules
+{{ end -}}
