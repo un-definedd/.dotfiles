@@ -130,7 +130,7 @@ packages:
     personal:
       - acpid
       - amberol
-      - bitwarden
+      - bitwarden-bin
       - cliamp-bin
       - cowsay
       - dnsmasq
