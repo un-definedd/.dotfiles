@@ -130,6 +130,7 @@ packages:
       - acpid
       - amberol
       - bitwarden-bin
+      - bitwarden-cli
       - cliamp-bin
       - cowsay
       - dnsmasq
