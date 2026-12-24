@@ -11,6 +11,10 @@ encryption = "age"
 
 [diff]
     pager = "delta"
+    exclude = ["always"]
+
+[status]
+    exclude = ["always"]
 
 [age]
     identity = {{ joinPath .chezmoi.homeDir ".config" "chezmoi" (printf "key-%s.txt" $context) | quote }}
