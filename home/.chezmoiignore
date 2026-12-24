@@ -105,7 +105,6 @@ AppData/Roaming/flameshot
 .config/wireplumber
 .config/hypr
 .local/bin/power-mode-watch
-.local/bin/voxtype-mic
 {{- end }}
 
 {{- if not $arch }}
@@ -122,7 +121,6 @@ AppData/Roaming/flameshot
 .config/satty
 .config/mako
 .config/wezterm/tui.lua
-.config/voxtype
 .config/xdg-desktop-portal
 .config/MangoHud
 .config/mimeapps.list

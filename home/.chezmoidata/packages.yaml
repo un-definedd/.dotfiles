@@ -85,7 +85,7 @@ packages:
       - libva-nvidia-driver
       - wl-clipboard
       - wtype
-      - voxtype-bin
+      - hex-bin
       - libnotify
       - xdg-utils
       - grim
