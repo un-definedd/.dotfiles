@@ -12,5 +12,6 @@ sudo install -Dm644 -t "$theme" "$src/Main.qml" "$src/metadata.desktop"
 sudo touch "$theme/theme.conf" "$theme/bg.jpg"
 sudo chown "$USER" "$theme/theme.conf" "$theme/bg.jpg"
 printf '[Theme]\nCurrent=wallust\n' | sudo install -Dm644 /dev/stdin /etc/sddm.conf.d/90-wallust.conf
+printf '[Wayland]\nCompositorCommand=/usr/bin/env __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json weston --shell=kiosk\n' | sudo install -Dm644 /dev/stdin /etc/sddm.conf.d/20-weston-intel.conf
 "$HOME/.local/bin/set_wall" || true
 {{ end -}}

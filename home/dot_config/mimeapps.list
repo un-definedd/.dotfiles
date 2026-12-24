@@ -60,3 +60,6 @@ application/yaml=nvim.desktop
 application/x-yaml=nvim.desktop
 application/javascript=nvim.desktop
 application/x-shellscript=nvim.desktop
+x-scheme-handler/bitwarden=bitwarden.desktop
+
+[Added Associations]
