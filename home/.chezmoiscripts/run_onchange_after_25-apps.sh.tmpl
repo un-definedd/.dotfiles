@@ -16,4 +16,9 @@ if ! command -v {{ $name | quote }} >/dev/null; then
     uv tool install {{ $source | quote }}
 fi
 {{ end -}}
+
+# QuickBuds updates itself, so install it only when missing.
+if [[ ! -x "$HOME/.local/share/quickbuds/QuickBuds.AppImage" ]]; then
+    curl -fsSL https://raw.githubusercontent.com/spizganed/QuickBuds/v6.6.4/scripts/install-linux.sh | sh
+fi
 {{ end -}}
