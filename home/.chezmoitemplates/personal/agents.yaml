@@ -4,7 +4,7 @@ agents:
     model: claude-opus-5-5
     theme: dark
     awaySummaryEnabled: false
-    autoMemoryEnabled: false
+    autoMemoryEnabled: true
     modelSettings:
       claude-opus-5-5:
         effortLevel: medium
