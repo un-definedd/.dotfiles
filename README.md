@@ -148,8 +148,8 @@ in Codex or `/caveman` in Claude Code. In Antigravity, ask for the caveman
 skill. There is no compression proxy or session hook.
 
 The skill installer checks the shared `~/.agents/skills` directory on every
-apply and downloads only missing skills. Pi, Copilot CLI, Codex and OpenCode
-read that directory. `skillLinks` in `skills.yaml` lists extra directories
+apply and downloads only missing skills. Pi, Copilot CLI and Codex read that
+directory. `skillLinks` in `skills.yaml` lists extra directories
 for providers such as Claude Code and Antigravity. Existing provider copies
 take precedence. The audit checks that every declared skill has a SKILL.md
 in each configured location.

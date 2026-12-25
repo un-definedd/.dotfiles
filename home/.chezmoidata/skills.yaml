@@ -44,7 +44,7 @@ skills:
   - repo: JuliusBrussee/caveman
     skills: [caveman]
 
-# Pi, Copilot, Codex and OpenCode read ~/.agents/skills directly.
+# Pi, Copilot and Codex read ~/.agents/skills directly.
 skillLinks:
   personal:
     - .claude/skills
