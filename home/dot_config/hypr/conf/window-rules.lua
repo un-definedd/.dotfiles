@@ -32,13 +32,7 @@ hl.window_rule({
 	center = true,
 })
 
-hl.window_rule({
-	match = {
-		title = "Bitwarden",
-	},
-	float = true,
-})
-
+-- Bitwarden browser extension
 hl.window_rule({
 	match = {
 		class = ".*nngceckbapebfimnlniiiahkandclblb.*",
@@ -47,12 +41,15 @@ hl.window_rule({
 	center = true,
 })
 
+-- Ardia picture-in-picture
 hl.window_rule({
 	match = {
-		class = "^(Bitwarden)$",
+		class = "^ardia-pip-.*$",
 	},
-	size = "(monitor_w*0.55) (monitor_h*0.7)",
-	center = true,
+	float = true,
+	pin = true,
+	size = "(monitor_w*0.16) (monitor_h*0.16)",
+	move = "(monitor_w-window_w-24) (monitor_h-window_h-24)",
 })
 
 hl.window_rule({
