@@ -5,6 +5,7 @@ agents:
     theme: dark
     awaySummaryEnabled: false
     autoMemoryEnabled: true
+    cleanupPeriodDays: 185
     modelSettings:
       claude-opus-5-5:
         effortLevel: medium
@@ -18,4 +19,7 @@ agents:
   codex:
     model: gpt-6.3-astra
     model_reasoning_effort: medium
-  antigravity: {} # Keep trustedWorkspaces local.
+    history:
+      persistence: save-all
+  antigravity: # Keep trustedWorkspaces local.
+    historySize: -1
