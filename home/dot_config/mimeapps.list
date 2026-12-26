@@ -1,10 +1,10 @@
 [Default Applications]
 inode/directory=org.gnome.Nautilus.desktop
-text/html=brave-browser.desktop
-x-scheme-handler/http=brave-browser.desktop
-x-scheme-handler/https=brave-browser.desktop
-x-scheme-handler/about=brave-browser.desktop
-x-scheme-handler/unknown=brave-browser.desktop
+text/html=ardia.desktop
+x-scheme-handler/http=ardia.desktop
+x-scheme-handler/https=ardia.desktop
+x-scheme-handler/about=ardia.desktop
+x-scheme-handler/unknown=ardia.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
 x-scheme-handler/t3code=com.t3tools.T3Code.desktop
 application/pdf=org.pwmt.zathura-pdf-mupdf.desktop
