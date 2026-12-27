@@ -42,6 +42,7 @@ gofumpt = "latest"
 sqlc = "latest"
 pnpm = "latest"
 {{- if eq .context "personal" }}
+"forgejo:gitea/cli" = { version = "latest", api_url = "https://gitea.com/api/v1", bin = "gt" }
 codex = "latest"
 claude = "latest"
 antigravity-cli = "latest"
