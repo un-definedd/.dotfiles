@@ -15,7 +15,8 @@ tools:
       agent-browser: {version: "0.45.1"}
     desktop:
       forgejo-mcp: {package: "go:git.b4mad.industries/agentic-forges/forgejo-mcp/v3", version: latest}
-    server: {}
+    server:
+      bun: {version: "1.5.0"}
   work:
     shared: {}
     windows: {} # Native packages live in packages.yaml.
