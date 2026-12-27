@@ -14,8 +14,7 @@ agents:
       command: >-
         printf '[%s@%s %s]' "$(whoami)" "$(hostname -s)" "$(basename "$(pwd)")"
     extraKnownMarketplaces: {}
-    enabledPlugins:
-      gopls-lsp@claude-plugins-official: true
+    enabledPlugins: {}
   codex:
     model: gpt-6.3-astra
     model_reasoning_effort: medium
