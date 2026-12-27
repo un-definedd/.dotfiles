@@ -1,5 +1,5 @@
 {{- $provision := (includeTemplate "personal-arch" . | fromJson).provision -}}
-{{ if and (eq .chezmoi.os "linux") (not .wsl) $provision.limineTargets -}}
+{{ if and (includeTemplate "is-arch" .) $provision.limineTargets -}}
 #!/usr/bin/env bash
 set -Eeuo pipefail
 

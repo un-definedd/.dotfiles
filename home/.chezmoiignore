@@ -26,7 +26,7 @@ AppData/Roaming/nushell/zoxide.nu
 
 {{- $windows := eq .chezmoi.os "windows" }}
 {{- $wsl := and (eq .chezmoi.os "linux") .wsl }}
-{{- $arch := and (eq .chezmoi.os "linux") (not .wsl) }}
+{{- $arch := includeTemplate "is-arch" . }}
 
 .config/wallust/templates/*
 {{- range includeTemplate "wallust-templates" . | splitList "\n" }}

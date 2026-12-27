@@ -1,69 +1,58 @@
+{{- $tools := deepCopy .tools.shared -}}
+{{- $personalDesktop := and (eq .context "personal") (includeTemplate "is-arch" .) -}}
+{{- $workWSL := and (eq .context "work") .wsl -}}
+{{- if $personalDesktop -}}
+  {{- $_ := mergeOverwrite $tools .tools.personal.shared .tools.personal.desktop -}}
+{{- else if eq .context "work" -}}
+  {{- $_ := mergeOverwrite $tools .tools.work.shared -}}
+  {{- if .wsl }}{{ $_ := mergeOverwrite $tools .tools.work.wsl }}{{ end -}}
+{{- end -}}
 [tools]
+# Linux workstation defaults. Headless machines consume the catalog directly.
 node = "26"
 bun = "latest"
 uv = "latest"
 python = "3.14"
-
 go = "latest"
 fd = "latest"
-{{- if .wsl }}
-bat = "0.26.1"
-{{- else }}
-bat = "latest"
-{{- end }}
 zoxide = "latest"
 eza = "latest"
 "aqua:gokcehan/lf" = "latest"
 lazygit = "latest"
 delta = "latest"
 difftastic = "latest"
-gh = "latest"
 neovim = "latest"
 tree-sitter = "latest"
 "aqua:joshmedeski/sesh" = "latest"
 fastfetch = "latest"
-
-{{- if eq .context "personal" }}
-"go:git.b4mad.industries/agentic-forges/forgejo-mcp/v3" = "latest"
-{{- end }}
-
-{{- if eq .chezmoi.os "linux" }}
 lazydocker = "latest"
-{{- if and .wsl (eq .context "work") }}
-java = ["temurin-11", "temurin-17", "temurin-21", "temurin-25"]
-{{- else }}
-java = "temurin-25" # jdtls needs a Java 25 runtime
+"npm:@earendil-works/pi-coding-agent" = "latest"
+{{- if not $workWSL }}
+java = "temurin-25"
+bat = {{ if .wsl }}"0.26.1"{{ else }}"latest"{{ end }}
 {{- end }}
+{{- if not $personalDesktop }}
+"npm:agent-browser" = "latest"
 {{- end }}
-
-{{- if and (eq .chezmoi.os "linux") (not .wsl) }}
+{{- if includeTemplate "is-arch" . }}
 zig = "latest"
 gofumpt = "latest"
 sqlc = "latest"
 pnpm = "latest"
-{{- if eq .context "personal" }}
-"forgejo:gitea/cli" = { version = "latest", api_url = "https://gitea.com/api/v1", bin = "gt" }
-codex = "latest"
-claude = "latest"
-antigravity-cli = "latest"
-{{- end }}
 mkcert = "latest"
 rclone = "latest"
 "github:ameshkov/dnslookup" = "latest"
-{{- end }}
-
-{{- if .wsl }}
+{{- else if and .wsl (not $workWSL) }}
+# Preserve existing personal WSL installs.
 ripgrep = "latest"
 fzf = "latest"
-{{- if eq .context "work" }}
-copilot = "latest"
-cf = "latest"
-{{- end }}
+{{- $mcp := index .tools.personal.desktop "forgejo-mcp" }}
+{{ $mcp.package | quote }} = {{ $mcp.version | toJson }}
 {{- end }}
 
-"npm:@earendil-works/pi-coding-agent" = "latest"
-"npm:agent-browser" = "latest"
-
+{{ range $name, $spec := $tools -}}
+{{ get $spec "package" | default $name | quote }} = {{ if get $spec "options" }}{ version = {{ $spec.version | toJson }}{{ range $key, $value := $spec.options }}, {{ $key }} = {{ $value | toJson }}{{ end }} }{{ else }}{{ $spec.version | toJson }}{{ end }}
+{{ end }}
 [settings]
 npm.package_manager = "bun"
 minimum_release_age = "0s"

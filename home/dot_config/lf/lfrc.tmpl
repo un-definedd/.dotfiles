@@ -1,6 +1,6 @@
 # chezmoi:template:left-delimiter="[[" right-delimiter="]]"
 [[- $windows := eq .chezmoi.os "windows" -]]
-[[- $arch := and (eq .chezmoi.os "linux") (not .wsl) -]]
+[[- $arch := includeTemplate "is-arch" . -]]
 [[- if $windows -]]
 set shell nu
 set shellopts '--no-config-file'

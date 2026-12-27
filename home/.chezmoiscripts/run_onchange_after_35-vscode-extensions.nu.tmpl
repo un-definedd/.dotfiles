@@ -1,4 +1,4 @@
-{{ if or (eq .chezmoi.os "windows") (and (eq .chezmoi.os "linux") (not .wsl)) -}}
+{{ if or (eq .chezmoi.os "windows") (includeTemplate "is-arch" .) -}}
 #!/usr/bin/env nu
 
 let wanted = [

@@ -6,7 +6,7 @@ path add ($nu.home-dir | path join ".local" "bin")
 {{- end }}
 
 let shared = $nu.home-dir | path join .agents skills
-let links = {{ if and (eq .chezmoi.os "linux") (not .wsl) (eq .context "personal") }}{{ .skillLinks.personal | toJson }}{{ else }}[]{{ end }}
+let links = {{ if and (includeTemplate "is-arch" .) (eq .context "personal") }}{{ .skillLinks.personal | toJson }}{{ else }}[]{{ end }}
 
 def ensure-skills [repo: string, skills: list<string>] {
   let missing = $skills | where {|name| not ($shared | path join $name SKILL.md | path exists) }

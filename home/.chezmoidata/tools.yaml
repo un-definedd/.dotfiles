@@ -1,0 +1,28 @@
+# Keys are executable names. Omit package when it matches the mise package.
+# The common baseline applies to mise-managed Linux machines. Windows uses Scoop.
+tools:
+  shared:
+    gh: {version: "2.108.0"}
+  personal:
+    shared:
+      gt:
+        package: forgejo:gitea/cli
+        version: "2.3.0"
+        options: {api_url: "https://gitea.com/api/v1", bin: gt}
+      claude: {version: "2.1.358"}
+      codex: {version: "0.180.0"}
+      agy: {package: antigravity-cli, version: "1.6.4"}
+      agent-browser: {version: "0.45.1"}
+    desktop:
+      forgejo-mcp: {package: "go:git.b4mad.industries/agentic-forges/forgejo-mcp/v3", version: latest}
+    server: {}
+  work:
+    shared: {}
+    windows: {} # Native packages live in packages.yaml.
+    wsl:
+      copilot: {version: latest}
+      cf: {version: latest}
+      java: {version: [temurin-11, temurin-17, temurin-21, temurin-25]}
+      bat: {version: "0.26.1"}
+      rg: {package: ripgrep, version: latest}
+      fzf: {version: latest}

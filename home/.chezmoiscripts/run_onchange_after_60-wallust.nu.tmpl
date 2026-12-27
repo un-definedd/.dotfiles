@@ -1,4 +1,4 @@
-{{ if or (eq .chezmoi.os "windows") (and (eq .chezmoi.os "linux") (not .wsl)) -}}
+{{ if or (eq .chezmoi.os "windows") (includeTemplate "is-arch" .) -}}
 {{- $sums := list (includeTemplate "dot_config/wallust/wallust.toml.tmpl" . | sha256sum) -}}
 {{- range includeTemplate "wallust-templates" . | splitList "\n" -}}
 {{-   $sums = append $sums (include (joinPath $.chezmoi.sourceDir "dot_config/wallust/templates" .) | sha256sum) -}}

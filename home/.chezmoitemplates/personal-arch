@@ -1,4 +1,4 @@
-{{- if and (eq .chezmoi.os "linux") (not .wsl) (eq .context "personal") -}}
+{{- if and (includeTemplate "is-arch" .) (eq .context "personal") -}}
   {{- $data := dict -}}
   {{- range list "agents" "hardware" "provision" -}}
     {{- $defaults := include (printf ".chezmoitemplates/personal/%s.yaml" .) | fromYaml -}}

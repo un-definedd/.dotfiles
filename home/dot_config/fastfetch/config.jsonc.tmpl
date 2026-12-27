@@ -1,6 +1,6 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
-{{- if and (eq .chezmoi.os "linux") (not .wsl) }}
+{{- if includeTemplate "is-arch" . }}
   "logo": {
     "type": "file-raw",
     "source": {{ joinPath .chezmoi.homeDir ".config/fastfetch/cat.ans" | toJson }},

@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "home"
@@ -16,7 +17,8 @@ def check(tmp, platform, context):
     wsl = platform == "wsl"
     personal = context == "personal"
     desktop = platform == "arch" and personal
-    prefix = '{{ $_ := set .chezmoi "os" "windows" }}' if windows else ""
+    prefix = ('{{ $_ := set .chezmoi "os" "windows" }}' if windows else
+              '{{ $_ := set .chezmoi "osRelease" (dict "id" "arch") }}')
     (src / ".chezmoiignore").write_text(prefix + (HOME / ".chezmoiignore").read_text())
     config = tmp / "test.toml"
     config.write_text(f'[data]\ncontext="{context}"\nwsl={str(wsl).lower()}\n')
@@ -32,6 +34,31 @@ def check(tmp, platform, context):
 
     files = set(subprocess.check_output(command + ["managed"], text=True).splitlines())
     data = json.loads(subprocess.check_output(command + ["data"]))
+    assert (".config/mise/config.toml" in files) == (not windows)
+    if not windows:
+        tools = tomllib.loads(render("dot_config/mise/config.toml.tmpl"))["tools"]
+        catalog = data["tools"]
+        assert tools["gh"] == catalog["shared"]["gh"]["version"]
+        for name, spec in catalog["personal"]["shared"].items():
+            package = spec.get("package", name)
+            assert (package in tools) == desktop, package
+            if desktop:
+                expected = spec["version"]
+                if "options" in spec:
+                    expected = dict(spec["options"], version=expected)
+                assert tools[package] == expected
+        assert ("copilot" in tools) == (wsl and not personal)
+        assert ("cf" in tools) == (wsl and not personal)
+        if wsl:
+            assert tools["bat"] == "0.26.1" and "ripgrep" in tools
+            if not personal:
+                assert tools["java"] == [f"temurin-{n}" for n in (11, 17, 21, 25)]
+        if desktop:
+            prefix = '{{ $_ := set .chezmoi "osRelease" (dict "id" "debian") }}'
+            assert not script("10-packages-arch").strip()
+            assert not script("50-limine").strip()
+            assert not script("58-nvidia-power").strip()
+            prefix = '{{ $_ := set .chezmoi "osRelease" (dict "id" "arch") }}'
     assert "scoop" not in files
     assert (".t3/userdata/client-settings.json" in files) == (not wsl)
     assert (".t3/userdata/desktop-settings.json" in files) == (windows and not personal)
