@@ -256,8 +256,6 @@ packages:
       - extras/flameshot
       - java/openjdk11
       - extras/dbeaver
-      - extras/github-copilot
-      - main/copilot-cli
       - extras/sqldeveloper
       - extras/bruno
       - extras/altair
