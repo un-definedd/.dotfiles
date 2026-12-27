@@ -1,22 +1,42 @@
 # Keys are executable names. Omit package when it matches the mise package.
 # The common baseline applies to mise-managed Linux machines. Windows uses Scoop.
+# Version policy: `latest` by default, the major version for runtimes that projects
+# build on, and an exact version only for a known breakage, with the reason beside it.
 tools:
   shared:
-    gh: {version: "2.108.0"}
+    gh: {version: latest}
   personal:
     shared:
       gt:
         package: forgejo:gitea/cli
-        version: "2.3.0"
+        version: latest
         options: {api_url: "https://gitea.com/api/v1", bin: gt}
-      claude: {version: "2.1.358"}
-      codex: {version: "0.180.0"}
-      agy: {package: antigravity-cli, version: "1.6.4"}
-      agent-browser: {version: "0.45.1"}
+      claude: {version: latest}
+      codex: {version: latest}
+      agy: {package: antigravity-cli, version: latest}
+      agent-browser: {version: latest}
     desktop:
       forgejo-mcp: {package: "go:git.b4mad.industries/agentic-forges/forgejo-mcp/v3", version: latest}
     server:
-      bun: {version: "1.5.0"}
+      # Each command of a package needs its own entry. Commands of one package share its version.
+      bun: &bun {package: bun, version: "1"}
+      bunx: *bun
+      node: &node {package: node, version: "26"}
+      npm: *node
+      npx: *node
+      pnpm: {version: "12"}
+      go: &go {package: go, version: "1"}
+      gofmt: *go
+      gopls: {package: "go:golang.org/x/tools/gopls", version: latest}
+      uv: &uv {package: uv, version: latest}
+      uvx: *uv
+      delta: {version: latest}
+      lazygit: {version: latest}
+      just: {version: latest}
+      tokei: {version: latest}
+      cloc: {version: latest}
+      yt-dlp: {version: latest}
+      ccusage: {package: "npm:ccusage", version: latest}
   work:
     shared: {}
     windows: {} # Native packages live in packages.yaml.
@@ -24,6 +44,6 @@ tools:
       copilot: {version: latest}
       cf: {version: latest}
       java: {version: [temurin-11, temurin-17, temurin-21, temurin-25]}
-      bat: {version: "0.26.1"}
+      bat: {version: "0.26.1"} # Newer builds need a newer glibc than WSL has.
       rg: {package: ripgrep, version: latest}
       fzf: {version: latest}

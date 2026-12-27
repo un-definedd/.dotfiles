@@ -114,17 +114,21 @@ executable name in one place.
 | Work Linux defaults and WSL overrides | `work.shared` then `work.wsl` |
 | Native Windows | Use the Scoop lists in [packages.yaml](home/.chezmoidata/packages.yaml) |
 
-More specific entries override shared values. Pin exact server versions.
+More specific entries override shared values. Use `latest` by default, a major
+version for runtimes such as Node, and an exact version only for a known
+breakage. Servers follow new releases every hour. On Arch and WSL run `mise up`.
 Linux workstation defaults that servers do not need stay in the
 [mise template](home/dot_config/mise/config.toml.tmpl). Windows skips mise.
 Existing WSL and Windows machines keep their context, keys and installation
 commands. Run `chezmoi diff` and `chezmoi apply` after pulling on WSL.
-The common GitHub CLI is now pinned. No reinitialization is necessary.
+No reinitialization is necessary.
 
 For servers use the agent play in home-server, never a desktop apply.
 From its ansible directory, preview with `./run agents audit --tags tools`
 and deploy with `./run agents apply --tags tools --limit HOST`.
-The Pi monitors the published profile. Deployment remains explicit.
+Hosts enrolled in automatic synchronization apply a push to `main` within the
+hour. The Pi monitors the result. Each command needs its own entry, so a
+package with several commands (`node`, `npm`, `npx`) shares one YAML anchor.
 
 ## Day to day
 
@@ -136,6 +140,7 @@ The Pi monitors the published profile. Deployment remains explicit.
 | Add packages | edit `home/.chezmoidata/packages.yaml` or `home/dot_config/mise/config.toml.tmpl`, then `chezmoi apply` |
 | Preview / apply | `chezmoi diff` / `chezmoi apply` |
 | Pull and apply | `chezmoi update` |
+| Upgrade mise tools | `mise up` |
 
 Run `python3 scripts/check-profiles.py` to test all six platform/context
 combinations with synthetic private data. Windows branches are simulated.
