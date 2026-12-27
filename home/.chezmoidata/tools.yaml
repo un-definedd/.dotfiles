@@ -33,7 +33,7 @@ tools:
       delta: {version: latest}
       lazygit: {version: latest}
       just: {version: latest}
-      tokei: {version: latest}
+      tokei: {package: "conda:tokei", version: latest} # Upstream has no Linux builds, and this needs no Rust.
       cloc: {version: latest}
       yt-dlp: {version: latest}
       ccusage: {package: "npm:ccusage", version: latest}
