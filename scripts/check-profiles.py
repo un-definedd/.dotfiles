@@ -87,7 +87,7 @@ def check(tmp, platform, context):
         assert ("PersonalEmail" in text) == personal
         assert ("WorkEmail" in text) != personal
     mcp = json.loads(render("dot_pi/agent/mcp.json.tmpl"))["mcpServers"]
-    assert ("forgejo" in mcp) == personal
+    assert bool(mcp) != personal
     assert ("work-github" in mcp) != personal
     assert ("sonarqube-local" in mcp) == (wsl and not personal)
     extensions = script("35-vscode-extensions")
@@ -139,9 +139,7 @@ def main():
         helper.write_text(helper.read_text().replace(" | decrypt |", " |"))
         for context in ["personal", "work"]:
             profile = {"git": {"name": "Test", "email": context.title() + "Email"}}
-            if context == "personal":
-                profile["forgejo"] = {"token": "fixture"}
-            else:
+            if context == "work":
                 profile.update(windows={"user": "WorkWindows"}, sonarqube_mcp_token="fixture",
                                mcp={"common": "https://example.org", "obsv": "https://example.org"})
             (src / f"private-{context}.yaml.age").write_text(json.dumps({context: profile}))

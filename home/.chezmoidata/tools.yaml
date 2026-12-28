@@ -15,8 +15,6 @@ tools:
       codex: {version: latest}
       agy: {package: antigravity-cli, version: latest}
       agent-browser: {version: latest}
-    desktop:
-      forgejo-mcp: {package: "go:git.b4mad.industries/agentic-forges/forgejo-mcp/v3", version: latest}
     server:
       # Each command of a package needs its own entry. Commands of one package share its version.
       bun: &bun {package: bun, version: "1"}

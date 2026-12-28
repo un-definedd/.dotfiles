@@ -1,17 +1,6 @@
 {{- $private := includeTemplate "profile-private" . | fromJson -}}
 {
   "mcpServers": {
-{{- if eq .context "personal" }}
-    "forgejo": {
-      "command": "forgejo-mcp",
-      "lifecycle": "lazy",
-      "args": ["--transport", "stdio", "--url", "https://codeberg.org"],
-      "env": {
-        "FORGEJO_ACCESS_TOKEN": {{ $private.personal.forgejo.token | toJson }},
-        "FORGEJO_USER_AGENT": "forgejo-mcp/1.0.0"
-      }
-    }
-{{- end }}
 {{- if eq .context "work" }}
     "work-jira-cloud": {
       "enabled": true,

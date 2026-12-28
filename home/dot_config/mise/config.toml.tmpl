@@ -2,7 +2,7 @@
 {{- $personalDesktop := and (eq .context "personal") (includeTemplate "is-arch" .) -}}
 {{- $workWSL := and (eq .context "work") .wsl -}}
 {{- if $personalDesktop -}}
-  {{- $_ := mergeOverwrite $tools .tools.personal.shared .tools.personal.desktop -}}
+  {{- $_ := mergeOverwrite $tools .tools.personal.shared -}}
 {{- else if eq .context "work" -}}
   {{- $_ := mergeOverwrite $tools .tools.work.shared -}}
   {{- if .wsl }}{{ $_ := mergeOverwrite $tools .tools.work.wsl }}{{ end -}}
@@ -46,8 +46,6 @@ rclone = "latest"
 # Preserve existing personal WSL installs.
 ripgrep = "latest"
 fzf = "latest"
-{{- $mcp := index .tools.personal.desktop "forgejo-mcp" }}
-{{ $mcp.package | quote }} = {{ $mcp.version | toJson }}
 {{- end }}
 
 {{ range $name, $spec := $tools -}}

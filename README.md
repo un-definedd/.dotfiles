@@ -61,11 +61,9 @@ key using the recovery lines above. On work machines, do this separately in
 Windows and WSL with the work passphrase. Skip recovery if that key already
 exists. Verify with `chezmoi apply --dry-run` before applying.
 
-The old `key.txt` can still decrypt the old combined file in Git history.
-Retire that identity after recovery and rotate historical tokens at their
-providers. Ignoring old files stops future management and leaves existing
-copies intact. Check old provider directories and skill links before removing
-anything you still use.
+Public recipients live in `home/.age-recipients/`. After a key changes, pull, delete the old
+`~/.config/chezmoi/key-<context>.txt`, recover the new one, then run `chezmoi init`. The keys
+are post-quantum, so update chezmoi first if it reports an unknown recipient or identity type.
 
 `scripts/edit-private.nu` edits only `home/private-<context>.yaml.age`.
 Keep the single matching top-level key. The Nushell `git-id` command reports
@@ -109,7 +107,6 @@ executable name in one place.
 |---|---|
 | All managed Linux development profiles | `shared` |
 | Personal Arch and personal servers | `personal.shared` |
-| Personal Arch only | `personal.desktop` |
 | Personal servers only | `personal.server` |
 | Work Linux defaults and WSL overrides | `work.shared` then `work.wsl` |
 | Native Windows | Use the Scoop lists in [packages.yaml](home/.chezmoidata/packages.yaml) |
