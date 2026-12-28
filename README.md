@@ -19,7 +19,7 @@ Windows (non-admin PowerShell):
     irm get.scoop.sh | iex
     scoop install git
     scoop install chezmoi
-    git clone https://github.com/Keshav13142/.dotfiles.git $HOME\.dotfiles
+    git clone https://github.com/un-definedd/.dotfiles.git $HOME\.dotfiles
     chezmoi init --source $HOME\.dotfiles
     New-Item -ItemType Directory -Force $HOME\.config\chezmoi | Out-Null
     $profileName = chezmoi execute-template '{{ .context }}'
@@ -40,7 +40,7 @@ Linux (Arch or WSL Ubuntu, from Bash):
         sudo pacman -S --needed git chezmoi
     fi
     export PATH="$HOME/.local/bin:$PATH"
-    git clone https://github.com/Keshav13142/.dotfiles.git ~/.dotfiles
+    git clone https://github.com/un-definedd/.dotfiles.git ~/.dotfiles
     chezmoi init --source ~/.dotfiles
     mkdir -p ~/.config/chezmoi
     profile=$(chezmoi execute-template '{{ .context }}')
@@ -119,7 +119,7 @@ Existing WSL and Windows machines keep their context, keys and installation
 commands. Run `chezmoi diff` and `chezmoi apply` after pulling on WSL.
 No reinitialization is necessary.
 
-For servers use the agent play in [infra](https://github.com/Keshav13142/infra), never a desktop apply.
+For servers use the agent play in [infra](https://github.com/un-definedd/infra), never a desktop apply.
 From its ansible directory, preview with `./run agents audit --tags tools`
 and deploy with `./run agents apply --tags tools --limit HOST`.
 Hosts enrolled in automatic synchronization apply a push to `main` within the
