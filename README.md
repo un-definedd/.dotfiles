@@ -100,8 +100,7 @@ to absolute WSL paths. WSL apt sources live under `packages.wsl` in
 ## Choosing where to add a tool
 
 Edit [tools.yaml](home/.chezmoidata/tools.yaml). Each entry uses its command
-name as the key. For instance, `gt` includes its mise backend, API URL and
-executable name in one place.
+name as the key. For instance, `nvim` uses the mise package `neovim` on personal servers.
 
 | Audience | Section under `tools` |
 |---|---|

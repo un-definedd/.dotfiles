@@ -7,10 +7,6 @@ tools:
     gh: {version: latest}
   personal:
     shared:
-      gt:
-        package: forgejo:gitea/cli
-        version: latest
-        options: {api_url: "https://gitea.com/api/v1", bin: gt}
       claude: {version: latest}
       codex: {version: latest}
       agy: {package: antigravity-cli, version: latest}
@@ -28,6 +24,7 @@ tools:
       gopls: {package: "go:golang.org/x/tools/gopls", version: latest}
       uv: &uv {package: uv, version: latest}
       uvx: *uv
+      nvim: {package: neovim, version: latest}
       delta: {version: latest}
       lazygit: {version: latest}
       just: {version: latest}

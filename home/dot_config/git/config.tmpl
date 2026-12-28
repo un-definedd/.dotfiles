@@ -3,9 +3,6 @@
 [user]
     name = {{ $id.name }}
     email = {{ $id.email }}
-{{- if eq .context "personal" }}
-    signingKey = ~/.ssh/git_signing.pub
-{{- end }}
 
 [alias]
     br = branch
@@ -29,9 +26,6 @@
 
 [commit]
     verbose = true
-{{- if eq .context "personal" }}
-    gpgsign = true
-{{- end }}
 
 [core]
     editor = nvim
@@ -51,12 +45,6 @@
 
 [github]
     user = keshav13142
-
-[gpg]
-    format = ssh
-
-[gpg "ssh"]
-    allowedSignersFile = ~/.ssh/allowed_signers
 {{- end }}
 
 [init]
