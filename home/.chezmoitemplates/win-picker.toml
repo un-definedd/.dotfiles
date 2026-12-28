@@ -1,4 +1,4 @@
-# win-picker: https://codeberg.org/un-defined/win-picker
+# win-picker: https://github.com/Keshav13142/win-picker
 # Reloaded each time the palette opens; a hotkey change needs a restart.
 
 # Takes over alt+space, Windows' window menu (right-click a title bar instead).

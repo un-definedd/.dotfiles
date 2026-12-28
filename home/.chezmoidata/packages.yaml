@@ -198,7 +198,7 @@ packages:
 
   windows:
     buckets:
-      dotfiles: https://codeberg.org/un-defined/.dotfiles
+      dotfiles: https://github.com/Keshav13142/.dotfiles
     common:
       - main/git
       - main/fd
