@@ -120,7 +120,7 @@ Existing WSL and Windows machines keep their context, keys and installation
 commands. Run `chezmoi diff` and `chezmoi apply` after pulling on WSL.
 No reinitialization is necessary.
 
-For servers use the agent play in home-server, never a desktop apply.
+For servers use the agent play in [infra](https://codeberg.org/un-defined/infra), never a desktop apply.
 From its ansible directory, preview with `./run agents audit --tags tools`
 and deploy with `./run agents apply --tags tools --limit HOST`.
 Hosts enrolled in automatic synchronization apply a push to `main` within the
