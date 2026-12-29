@@ -1,16 +1,11 @@
 #!/usr/bin/env nu
 def main [
-  --prune # Remove skills not tracked in skills.yaml or home/dot_agents/skills
+  --prune # Remove skills not tracked in skills.yaml
 ] {
   let root = $env.FILE_PWD | path dirname
   let list_file = $root | path join "home" ".chezmoidata" "skills.yaml"
-  let local_dir = $root | path join "home" "dot_agents" "skills"
   let context = ^chezmoi data | from json | get context
-  let remote = open $list_file | get skills | where {|s| ($s.context? | default $context) == $context } | each {|entry| $entry.skills | each {|name| {name: $name, source: $entry.repo} } } | flatten
-  let local = if ($local_dir | path exists) {
-    ls $local_dir | where type == dir | each {|d| {name: ($d.name | path basename), source: "local"} }
-  } else { [] }
-  let tracked = $remote | append $local
+  let tracked = open $list_file | get skills | where {|s| ($s.context? | default $context) == $context } | each {|entry| $entry.skills | each {|name| {name: $name, source: $entry.repo} } } | flatten
   let installed = ^bunx skills@latest ls --global --json | from json
   let present = $installed | where {|skill| ($skill.status? | default "") != "missing" }
 

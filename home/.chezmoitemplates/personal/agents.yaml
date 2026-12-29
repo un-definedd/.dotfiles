@@ -5,6 +5,7 @@ agents:
     theme: dark
     awaySummaryEnabled: false
     autoMemoryEnabled: true
+    syncClaudeAiSkills: false
     cleanupPeriodDays: 185
     modelSettings:
       claude-opus-5-5:

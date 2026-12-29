@@ -31,9 +31,8 @@ def main [] {
   report mise $global $installed ($installed | where {|x| $x not-in $projects })
 
   let remote = $data.skills | where {|s| ($s.context? | default $data.context) == $data.context } | get skills | flatten
-  let local = glob ($home | path join dot_agents skills '*' SKILL.md) | each { path dirname | path basename }
   let skills = glob ($nu.home-dir | path join .agents skills '*' SKILL.md) | each { path dirname | path basename }
-  report skills ($remote | append $local) $skills
+  report skills $remote $skills
   for dir in $data.skillLinks.personal {
     let visible = $remote | where {|name| $nu.home-dir | path join $dir $name SKILL.md | path exists }
     report $dir $remote $visible
