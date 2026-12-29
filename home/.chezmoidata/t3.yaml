@@ -2,12 +2,23 @@
 t3:
   server:
     defaultTheme: wallust
+    defaultThreadEnvMode: worktree
     idleCompaction: onReturn
     snoozeLimitedThreads: true
     autoResumeLimitedThreads: true
+    threadGroupsEnabled: true
+    storageCleanup:
+      worktreeAfterDays: 20
+      worktreeSettledAfterDays: 20
+      worktreeOnMerge: true
+      worktreeOnDelete: true
+      browserArtifactsAfterDays: 8
+      logsAfterDays: 8
   client:
     chatWidth: wide
     effortDisplay: label
+    loadBalancingEnabled: true
+    sidebarProjectGroupingMode: repository
     confirmQuit: hold
     confirmThreadArchive: false
     confirmTerminalClose: true
