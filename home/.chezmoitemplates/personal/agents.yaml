@@ -4,7 +4,7 @@ agents:
     model: claude-opus-5-5
     theme: dark
     awaySummaryEnabled: false
-    autoMemoryEnabled: true
+    autoMemoryEnabled: false
     syncClaudeAiSkills: false
     cleanupPeriodDays: 185
     modelSettings:
@@ -21,5 +21,10 @@ agents:
     model_reasoning_effort: medium
     history:
       persistence: save-all
+    features:
+      memories: false
+    memories:
+      generate_memories: false
+      use_memories: false
   antigravity: # Keep trustedWorkspaces local.
     historySize: -1
