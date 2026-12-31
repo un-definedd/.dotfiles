@@ -85,7 +85,7 @@ hl.window_rule({
 -- Transparency
 hl.window_rule({
 	match = {
-		class = "^(Code)$",
+		class = "com.microsoft.VSCode",
 	},
 	opacity = 0.95,
 })
