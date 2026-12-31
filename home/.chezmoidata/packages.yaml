@@ -118,6 +118,7 @@ packages:
       - bluez-utils
       - bluetui
       - kdeconnect
+      - hypr-kdeconnect-fix-git
       - tailscale
       - syncthing
       - asusctl
