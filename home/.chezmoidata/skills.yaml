@@ -4,16 +4,9 @@ skills:
   - repo: https://github.com/cursor/plugins/tree/main/pstack
     skills: [unslop, technical-writing]
   - repo: https://github.com/cursor/plugins/tree/main/cursor-team-kit
-    skills: [thermo-nuclear-code-quality-review, deslop]
+    skills: [thermo-nuclear-code-quality-review]
   - repo: mattpocock/skills
-    skills:
-      [
-        codebase-design,
-        grilling,
-        improve-codebase-architecture,
-        wait-what,
-        writing-for-agents,
-      ]
+    skills: [grilling, wait-what, writing-for-agents]
   - repo: JuliusBrussee/caveman
     skills: [caveman]
 
