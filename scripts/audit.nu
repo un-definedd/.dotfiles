@@ -11,14 +11,13 @@ def report [label: string, wanted: list, installed: list, explicit?: list] {
 def main [] {
   let home = $env.FILE_PWD | path dirname | path join home
   let data = ^chezmoi data | from json
-  if $data.context != personal or $data.wsl or $nu.os-info.name != linux or (which pacman | is-empty) {
+  if $data.profile != personal or $data.wsl or $nu.os-info.name != linux or (which pacman | is-empty) {
     error make {msg: "This audit targets personal Arch installations."}
   }
-  let personal = ^chezmoi execute-template '{{ includeTemplate "personal-arch" . }}' | from json
   let p = $data.packages
   let system = [
-    ...(if ($personal.provision.limineTargets | is-not-empty) { [limine] } else { [] })
-    ...(if $personal.provision.sddm { [sddm] } else { [] })
+    ...(if ($data.provision.limineTargets | is-not-empty) { [limine] } else { [] })
+    ...(if $data.provision.sddm { [sddm] } else { [] })
   ]
   report Arch ($p.arch.common | append $p.arch.personal | append $system | append paru) (^pacman -Qq | lines) (^pacman -Qqe | lines)
   report Flatpak $p.flatpak.personal (^flatpak list --system --app --columns=application | lines)
@@ -30,10 +29,10 @@ def main [] {
   let installed = ^mise ls --installed --json | from json | columns
   report mise $global $installed ($installed | where {|x| $x not-in $projects })
 
-  let remote = $data.skills | where {|s| ($s.context? | default $data.context) == $data.context } | get skills | flatten
+  let remote = $data.skills | where {|s| ($s.profile? | default $data.profile) == $data.profile } | get skills | flatten
   let skills = glob ($nu.home-dir | path join .agents skills '*' SKILL.md) | each { path dirname | path basename }
   report skills $remote $skills
-  for dir in $data.skillLinks.personal {
+  for dir in $data.skillLinks {
     let visible = $remote | where {|name| $nu.home-dir | path join $dir $name SKILL.md | path exists }
     report $dir $remote $visible
   }
@@ -41,7 +40,7 @@ def main [] {
   let wanted = $data.pi.personal.packages? | default $data.pi.common.packages
   report 'Pi packages' $wanted (if ($pi | path exists) { open $pi | get -o packages | default [] } else { [] })
   let plugins = $nu.home-dir | path join .claude plugins installed_plugins.json
-  let enabled = $personal.agents.claude.enabledPlugins | transpose name enabled | where enabled | get name
+  let enabled = $data.agents.claude.enabledPlugins | transpose name enabled | where enabled | get name
   report 'Claude plugins' $enabled (if ($plugins | path exists) { open $plugins | get plugins | columns } else { [] })
   report VSCode ($data.vscode.extensions.common | append $data.vscode.extensions.profiles.arch.personal) (^code --list-extensions | lines | str lowercase)
 

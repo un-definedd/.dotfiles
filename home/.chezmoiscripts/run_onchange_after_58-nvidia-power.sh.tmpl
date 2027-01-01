@@ -1,4 +1,3 @@
-{{ if includeTemplate "is-arch" . -}}
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
@@ -9,4 +8,3 @@ src={{ joinPath .chezmoi.sourceDir ".system" "nvidia-power" | squote }}
 sudo install -Dm644 "$src/nvidia.conf" /etc/modprobe.d/nvidia.conf
 sudo install -Dm644 "$src/80-nvidia-pm.rules" /etc/udev/rules.d/80-nvidia-pm.rules
 sudo udevadm control --reload-rules
-{{ end -}}

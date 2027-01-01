@@ -4,8 +4,8 @@ def main [
 ] {
   let root = $env.FILE_PWD | path dirname
   let list_file = $root | path join "home" ".chezmoidata" "skills.yaml"
-  let context = ^chezmoi data | from json | get context
-  let tracked = open $list_file | get skills | where {|s| ($s.context? | default $context) == $context } | each {|entry| $entry.skills | each {|name| {name: $name, source: $entry.repo} } } | flatten
+  let profile = ^chezmoi data | from json | get profile
+  let tracked = open $list_file | get skills | where {|s| ($s.profile? | default $profile) == $profile } | each {|entry| $entry.skills | each {|name| {name: $name, source: $entry.repo} } } | flatten
   let installed = ^bunx skills@latest ls --global --json | from json
   let present = $installed | where {|skill| ($skill.status? | default "") != "missing" }
 

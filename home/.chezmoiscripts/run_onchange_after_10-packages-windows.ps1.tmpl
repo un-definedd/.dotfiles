@@ -1,4 +1,3 @@
-{{ if eq .chezmoi.os "windows" -}}
 $ErrorActionPreference = 'Stop'
 $failed = @()
 
@@ -16,7 +15,7 @@ $bucketUrls = @{
 }
 
 $packages = @(
-{{- range concat .packages.windows.common (index .packages.windows .context) }}
+{{- range concat .packages.windows.common (index .packages.windows .profile) }}
     {{ . | squote }}
 {{- end }}
 )
@@ -42,4 +41,3 @@ foreach ($package in $packages) {
 
 foreach ($item in $failed) { Write-Warning "FAILED: $item" }
 if ($failed.Count) { exit 1 }
-{{ end -}}

@@ -1,7 +1,7 @@
 {{- $private := includeTemplate "profile-private" . | fromJson -}}
 {
   "mcpServers": {
-{{- if eq .context "work" }}
+{{- if eq .profile "work" }}
     "work-jira-cloud": {
       "enabled": true,
       "url": {{ printf "%s/jira-cloud/mcp" $private.work.mcp.common | toJson }},

@@ -1,17 +1,17 @@
 wallust:
   - name: hyprland
-    context: personal
+    profile: personal
     template: hyprland
     linux: .config/hypr/conf/colors.lua
   - name: hyprlock
-    context: personal
+    profile: personal
     template: hyprlock.conf
     linux: .config/hypr/hyprlock-colors.conf
   - name: cava
     template: cava
     linux: .config/cava/config
   - name: waybar
-    context: personal
+    profile: personal
     template: css
     linux: .config/waybar/colors.css
   - name: mako
@@ -51,7 +51,7 @@ wallust:
   - name: ghw
     template: gui-theme.toml
     windows: .config/ghw/wallust.toml
-    context: work
+    profile: work
   - name: delta
     template: delta.gitconfig
     linux: .config/delta/wallust.gitconfig
@@ -96,8 +96,8 @@ wallust:
   - name: dbeaver
     template: dbeaver.css
     windows: .local/share/dbeaver-wallust/eclipse/plugins/io.github.wallust.dbeaver.theme_1.0.0/css/wallust.css
-    context: work
+    profile: work
   - name: slack
     template: slack-theme.txt
     windows: .cache/wallust/slack-theme.txt
-    context: work
+    profile: work

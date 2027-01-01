@@ -1,5 +1,4 @@
-{{- $hardware := (includeTemplate "personal-arch" . | fromJson).hardware -}}
-{{- $adapter := $hardware.powerAdapter -}}
+{{- $adapter := $.hardware.powerAdapter -}}
 {{- if not $adapter -}}
   {{- range glob "/sys/class/power_supply/*" -}}
     {{- if eq (include (joinPath . "type") | trim) "Mains" -}}

@@ -1,5 +1,5 @@
 {{- $private := includeTemplate "profile-private" . | fromJson -}}
-{{- $id := (index $private .context).git -}}
+{{- $id := (index $private .profile).git -}}
 [user]
     name = {{ $id.name }}
     email = {{ $id.email }}
@@ -41,7 +41,7 @@
 [interactive]
     diffFilter = delta --color-only
 
-{{- if eq .context "personal" }}
+{{- if eq .profile "personal" }}
 
 [github]
     user = un-definedd

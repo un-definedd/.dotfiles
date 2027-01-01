@@ -1,4 +1,3 @@
-{{ if and (includeTemplate "is-arch" .) (eq .context "personal") -}}
 #!/usr/bin/env bash
 set -Eeuo pipefail
 export PATH="$HOME/.local/share/mise/shims:$PATH"
@@ -21,4 +20,3 @@ fi
 if [[ ! -x "$HOME/.local/share/quickbuds/QuickBuds.AppImage" ]]; then
     curl -fsSL https://raw.githubusercontent.com/spizganed/QuickBuds/v6.6.4/scripts/install-linux.sh | sh
 fi
-{{ end -}}

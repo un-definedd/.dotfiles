@@ -1,3 +1,24 @@
+{{ if eq .profile "personal-server" }}
+# Only what is listed here reaches a server.
+**
+!.config
+!.config/mise
+!.config/mise/config.toml
+!.claude
+!.claude/settings.json
+!.codex
+!.codex/config.toml
+!.gemini
+!.gemini/antigravity-cli
+!.gemini/antigravity-cli/settings.json
+!.t3
+!.t3/userdata
+!.t3/userdata/settings.json
+!.chezmoiscripts
+!.chezmoiscripts/20-mise.sh
+!.chezmoiscripts/31-skills.nu
+!.chezmoiscripts/33-claude-plugins.sh
+{{ else }}
 key-*.txt.age
 private-*.yaml.age
 
@@ -33,18 +54,30 @@ AppData/Roaming/nushell/zoxide.nu
 !.config/wallust/templates/{{ . }}
 {{- end }}
 
-{{- if not $wsl }}
+{{- if $wsl }}
+.chezmoiscripts/35-vscode-extensions.nu
+.chezmoiscripts/60-wallust.nu
+{{- else }}
+.chezmoiscripts/10-packages-wsl.sh
 .config/nushell/wsl-env.nu
 .gradle
 {{- end }}
 
-{{- if not (and $wsl (eq .context "work")) }}
+{{- if not (and $wsl (eq .profile "work")) }}
 .local/bin/wallust-sync
 .local/bin/code
 .local/bin/idea
 {{- end }}
 
-{{- if not $windows }}
+{{- if $windows }}
+.chezmoiscripts/15-default-shell.sh
+.chezmoiscripts/20-mise.sh
+# Temporarily let Windows Terminal own its settings file.
+AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json
+{{- else }}
+.chezmoiscripts/10-packages-windows.ps1
+.chezmoiscripts/40-autostart.ps1
+.chezmoiscripts/45-powershell-profile.ps1
 AppData
 .config/powershell
 .config/yasb
@@ -54,11 +87,6 @@ AppData
 .local/bin/set_wall.cmd
 .local/bin/set_theme.nu
 .local/bin/set_theme.cmd
-{{- end }}
-
-{{- if $windows }}
-# Temporarily let Windows Terminal own its settings file.
-AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settings.json
 {{- end }}
 
 {{- if not (eq .chezmoi.os "linux") }}
@@ -72,11 +100,11 @@ AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/LocalState/settin
 .config/btop
 {{- end }}
 
-{{- if or $wsl (and $windows (eq .context "work")) }}
+{{- if or $wsl (and $windows (eq .profile "work")) }}
 .config/kanata
 {{- end }}
 
-{{- if not (and $windows (eq .context "work")) }}
+{{- if not (and $windows (eq .profile "work")) }}
 .config/yasb/copilot-usage.nu
 .config/yasb/copilot.svg
 AppData/Roaming/flameshot
@@ -94,7 +122,11 @@ AppData/Roaming/flameshot
 .config/ideavim
 {{- end }}
 
-{{- if not (and $arch (eq .context "personal")) }}
+{{- if not $arch }}
+.chezmoiscripts/10-packages-arch.sh
+.chezmoiscripts/25-apps.sh
+.chezmoiscripts/33-claude-plugins.sh
+.chezmoiscripts/58-nvidia-power.sh
 .config/wgetrc
 .claude
 .codex
@@ -105,9 +137,6 @@ AppData/Roaming/flameshot
 .config/wireplumber
 .config/hypr
 .local/bin/power-mode-watch
-{{- end }}
-
-{{- if not $arch }}
 .config/Code
 .config/brave-flags.conf
 .config/cava
@@ -128,6 +157,13 @@ AppData/Roaming/flameshot
 .local/share/mangologs
 {{- end }}
 
+{{- if not (and $arch .provision.limineTargets) }}
+.chezmoiscripts/50-limine.sh
+{{- end }}
+{{- if not (and $arch .provision.sddm) }}
+.chezmoiscripts/55-sddm-theme.sh
+{{- end }}
+
 {{- /* Scoop owns the Windows junction. Manage its backing directory directly. */}}
 {{- $t3 := ".t3" }}
 {{- if $windows }}
@@ -141,13 +177,14 @@ AppData/Roaming/flameshot
 {{- if or (eq $t3 ".t3") (not (get (stat (joinPath .chezmoi.destDir $t3) | default dict) "isDir")) }}
 scoop
 {{- end }}
-{{- if not (and $windows (eq .context "work")) }}
+{{- if not (and $windows (eq .profile "work")) }}
 {{ $t3 }}/userdata/desktop-settings.json
 {{- end }}
 {{- if $wsl }}
 {{ $t3 }}/userdata/client-settings.json
 {{- end }}
-{{- if and $windows (eq .context "work") }}
+{{- if and $windows (eq .profile "work") }}
 {{ $t3 }}/userdata/settings.json
 {{ $t3 }}/userdata/keybindings.json
 {{- end }}
+{{ end }}

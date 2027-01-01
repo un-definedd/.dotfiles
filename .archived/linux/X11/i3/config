@@ -1,6 +1,0 @@
-include $HOME/.config/i3/options.conf
-include $HOME/.config/i3/rules.conf
-include $HOME/.config/i3/theme.conf
-
-# Autostart stuff
-exec --no-startup-id ~/.config/scripts/startup

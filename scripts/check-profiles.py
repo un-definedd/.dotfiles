@@ -1,33 +1,49 @@
 #!/usr/bin/env python3
 """Exercise chezmoi's platform branches using isolated, synthetic profile data."""
+
 import json
-from pathlib import Path
+import os
 import shutil
 import subprocess
 import tempfile
 import tomllib
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "home"
 
 
-def check(tmp, platform, context):
+def check(tmp, platform, profile):
     src = tmp / "src"
     windows = platform == "windows"
     wsl = platform == "wsl"
-    personal = context == "personal"
-    desktop = platform == "arch" and personal
-    prefix = ('{{ $_ := set .chezmoi "os" "windows" }}' if windows else
-              '{{ $_ := set .chezmoi "osRelease" (dict "id" "arch") }}')
+    personal = profile == "personal"
+    desktop = platform == "arch"
+    prefix = (
+        '{{ $_ := set .chezmoi "os" "windows" }}'
+        if windows
+        else '{{ $_ := set .chezmoi "osRelease" (dict "id" "arch") }}'
+    )
     (src / ".chezmoiignore").write_text(prefix + (HOME / ".chezmoiignore").read_text())
     config = tmp / "test.toml"
-    config.write_text(f'[data]\ncontext="{context}"\nwsl={str(wsl).lower()}\n')
-    command = ["chezmoi", "-S", src, "-D", tmp, "-c", config,
-               "--persistent-state", tmp / "state.boltdb"]
+    config.write_text(f'[data]\nprofile="{profile}"\nwsl={str(wsl).lower()}\n')
+    command = [
+        "chezmoi",
+        "-S",
+        src,
+        "-D",
+        tmp,
+        "-c",
+        config,
+        "--persistent-state",
+        tmp / "state.boltdb",
+    ]
 
     def render(path):
         template = prefix + (src / path).read_text()
-        return subprocess.check_output(command + ["execute-template"], text=True, input=template)
+        return subprocess.check_output(
+            command + ["execute-template"], text=True, input=template
+        )
 
     def script(name):
         return render(next(src.glob(f".chezmoiscripts/*_{name}.*")).relative_to(src))
@@ -37,48 +53,62 @@ def check(tmp, platform, context):
     assert (".config/mise/config.toml" in files) == (not windows)
     if not windows:
         tools = tomllib.loads(render("dot_config/mise/config.toml.tmpl"))["tools"]
-        catalog = data["tools"]
-        assert tools["gh"] == catalog["shared"]["gh"]["version"]
-        for name, spec in catalog["personal"]["shared"].items():
-            package = spec.get("package", name)
-            assert (package in tools) == desktop, package
-            if desktop:
-                expected = spec["version"]
-                if "options" in spec:
-                    expected = dict(spec["options"], version=expected)
-                assert tools[package] == expected
-        assert ("copilot" in tools) == (wsl and not personal)
-        assert ("cf" in tools) == (wsl and not personal)
-        if wsl:
-            assert tools["bat"] == "0.26.1" and "ripgrep" in tools
-            if not personal:
-                assert tools["java"] == [f"temurin-{n}" for n in (11, 17, 21, 25)]
-        if desktop:
-            prefix = '{{ $_ := set .chezmoi "osRelease" (dict "id" "debian") }}'
-            assert not script("10-packages-arch").strip()
-            assert not script("50-limine").strip()
-            assert not script("58-nvidia-power").strip()
-            prefix = '{{ $_ := set .chezmoi "osRelease" (dict "id" "arch") }}'
+        groups = data["tools"]
+        assert tools["gh"] == groups["shared"]["gh"]
+        assert ("claude" in tools) == desktop
+        assert ("copilot" in tools) == ("cf" in tools) == (not personal)
+        assert ("zig" in tools) == desktop
+        assert ("ripgrep" in tools) == wsl
+        assert tools["bat"] == (groups["wsl"] if wsl else groups["workstation"])["bat"]
+        java = groups["workstation"] if personal else groups["work"]
+        assert tools["java"] == java["java"]
     assert "scoop" not in files
     assert (".t3/userdata/client-settings.json" in files) == (not wsl)
     assert (".t3/userdata/desktop-settings.json" in files) == (windows and not personal)
     assert (".t3/userdata/settings.json" in files) == (not windows or personal)
-    assert not {"hardware", "agents", "provision"}.intersection(data)
     assert not any(f.startswith(("private-", "key-")) for f in files)
-    for name in [".claude", ".codex", ".gemini", ".config/hypr", ".config/waybar",
-                 ".config/hyprdynamicmonitors", ".local/bin/power-mode-watch"]:
+    for name in [
+        ".claude",
+        ".codex",
+        ".gemini",
+        ".config/hypr",
+        ".config/waybar",
+        ".config/hyprdynamicmonitors",
+        ".local/bin/power-mode-watch",
+    ]:
         assert (name in files) == desktop, name
     for name in [".local/bin/idea", ".local/bin/code", ".local/bin/wallust-sync"]:
         assert (name in files) == (wsl and not personal), name
-    assert bool(script("50-limine").strip()) == desktop
-    assert bool(script("55-sddm-theme").strip()) == desktop
-    assert bool(script("33-claude-plugins").strip()) == desktop
-    assert ("limine" in script("10-packages-arch")) == desktop
+    scripts = {f.removeprefix(".chezmoiscripts/") for f in files if "scripts/" in f}
+    expected = {"30-ai.nu", "31-skills.nu"}
+    if windows:
+        expected |= {"10-packages-windows.ps1", "40-autostart.ps1"}
+        expected |= {"45-powershell-profile.ps1"}
+    else:
+        expected |= {"15-default-shell.sh", "20-mise.sh"}
+    if wsl:
+        expected |= {"10-packages-wsl.sh"}
+    else:
+        expected |= {"35-vscode-extensions.nu", "60-wallust.nu"}
+    if desktop:
+        expected |= {"10-packages-arch.sh", "25-apps.sh", "33-claude-plugins.sh"}
+        expected |= {"50-limine.sh", "55-sddm-theme.sh", "58-nvidia-power.sh"}
+        assert "limine" in script("10-packages-arch")
+        config.write_text(
+            config.read_text() + "[data.provision]\nlimineTargets=[]\nsddm=false\n"
+        )
+        managed = subprocess.check_output(command + ["managed"], text=True)
+        assert "limine" not in managed and "sddm" not in managed
+    assert {s for s in scripts if "/" not in s and s[0].isdigit()} == expected, scripts
     assert (".claude/skills" in script("31-skills")) == desktop
-    assert ("extras/flameshot" in script("10-packages-windows")) == (windows and not personal)
+    if windows:
+        packages = script("10-packages-windows")
+        assert ("extras/flameshot" in packages) != personal
     assert (".config/yasb/copilot-usage.nu" in files) == (windows and not personal)
     if windows:
-        assert ("copilot_usage" in render("dot_config/yasb/config.yaml.tmpl")) == (not personal)
+        assert ("copilot_usage" in render("dot_config/yasb/config.yaml.tmpl")) == (
+            not personal
+        )
     if wsl and not personal:
         assert "WorkWindows" in render("dot_local/bin/symlink_code.tmpl")
     shell = render("dot_config/nushell/config.nu.tmpl")
@@ -90,10 +120,10 @@ def check(tmp, platform, context):
     assert bool(mcp) != personal
     assert ("work-github" in mcp) != personal
     assert ("sonarqube-local" in mcp) == (wsl and not personal)
-    extensions = script("35-vscode-extensions")
-    assert ("ms-vscode-remote.remote-wsl" in extensions) == windows
-    assert bool(extensions.strip()) == (not wsl)
-    print(f"{platform}/{context} passed")
+    if not wsl:
+        extensions = script("35-vscode-extensions")
+        assert ("ms-vscode-remote.remote-wsl" in extensions) == windows
+    print(f"{platform}/{profile} passed")
 
 
 def check_scoop(tmp):
@@ -104,9 +134,18 @@ def check_scoop(tmp):
     prefix = '{{ $_ := set .chezmoi "os" "windows" }}'
     (src / ".chezmoiignore").write_text(prefix + (HOME / ".chezmoiignore").read_text())
     config = tmp / "work.toml"
-    config.write_text('[data]\ncontext="work"\nwsl=false\n')
-    command = ["chezmoi", "-S", src, "-D", dest, "-c", config,
-               "--persistent-state", tmp / "state.boltdb"]
+    config.write_text('[data]\nprofile="work"\nwsl=false\n')
+    command = [
+        "chezmoi",
+        "-S",
+        src,
+        "-D",
+        dest,
+        "-c",
+        config,
+        "--persistent-state",
+        tmp / "state.boltdb",
+    ]
     user = dest / "scoop/persist/t3code/user"
     settings = user / "userdata"
     settings.mkdir(parents=True)
@@ -129,24 +168,98 @@ def check_scoop(tmp):
     print("windows/work Scoop link passed")
 
 
+def check_server(dest):
+    dest.mkdir()
+    src = dest / ".dotfiles"
+    src.mkdir()
+    shutil.copy(ROOT / ".chezmoiroot", src)
+    shutil.copytree(
+        HOME, src / "home", ignore=shutil.ignore_patterns("*.age", "*.jpg", "*.png")
+    )
+    env = {
+        key: value
+        for key, value in os.environ.items()
+        if not key.startswith(("XDG_", "CHEZMOI_"))
+    }
+    env["HOME"] = str(dest)
+
+    def chezmoi(*args):
+        return subprocess.check_output(["chezmoi", *args], cwd=dest, env=env, text=True)
+
+    def select(profile):
+        chezmoi(
+            "init", "--source", src, "--prompt", "--promptChoice", f"Profile={profile}"
+        )
+        assert json.loads(chezmoi("data"))["profile"] == profile
+
+    for profile in ["personal-server", "work", "personal", "personal-server"]:
+        select(profile)
+    chezmoi("init")
+    files = set(chezmoi("managed", "--include=files,scripts").splitlines())
+    assert files == {
+        ".claude/settings.json",
+        ".codex/config.toml",
+        ".gemini/antigravity-cli/settings.json",
+        ".t3/userdata/settings.json",
+        ".config/mise/config.toml",
+        ".chezmoiscripts/20-mise.sh",
+        ".chezmoiscripts/31-skills.nu",
+        ".chezmoiscripts/33-claude-plugins.sh",
+    }, files
+    codex = dest / ".codex/config.toml"
+    codex.parent.mkdir()
+    codex.write_text('[projects.demo]\ntrust_level = "trusted"\n')
+    chezmoi("apply", "--exclude=scripts", "--no-tty")
+    assert (
+        tomllib.loads(codex.read_text())["projects"]["demo"]["trust_level"] == "trusted"
+    )
+    tools = tomllib.loads((dest / ".config/mise/config.toml").read_text())["tools"]
+    assert {"gh", "codex", "nushell", "node", "bun"} <= tools.keys()
+    assert "fastfetch" not in tools
+    assert "defaultTheme" not in json.loads(
+        (dest / ".t3/userdata/settings.json").read_text()
+    )
+    assert not chezmoi("status", "--exclude=scripts")
+    print("personal-server passed")
+
+
 def main():
     with tempfile.TemporaryDirectory() as directory:
         tmp = Path(directory)
         src = tmp / "src"
-        shutil.copytree(HOME, src, ignore=shutil.ignore_patterns(
-            "*.age", "*.jpg", "*.png", ".chezmoiexternal.toml.tmpl"))
+        shutil.copytree(
+            HOME,
+            src,
+            ignore=shutil.ignore_patterns(
+                "*.age", "*.jpg", "*.png", ".chezmoiexternal.toml.tmpl"
+            ),
+        )
         helper = src / ".chezmoitemplates/profile-private"
         helper.write_text(helper.read_text().replace(" | decrypt |", " |"))
-        for context in ["personal", "work"]:
-            profile = {"git": {"name": "Test", "email": context.title() + "Email"}}
-            if context == "work":
-                profile.update(windows={"user": "WorkWindows"}, sonarqube_mcp_token="fixture",
-                               mcp={"common": "https://example.org", "obsv": "https://example.org"})
-            (src / f"private-{context}.yaml.age").write_text(json.dumps({context: profile}))
-        for platform in ["arch", "wsl", "windows"]:
-            for context in ["personal", "work"]:
-                check(tmp, platform, context)
+        for profile in ["personal", "work"]:
+            private = {"git": {"name": "Test", "email": profile.title() + "Email"}}
+            if profile == "work":
+                private.update(
+                    windows={"user": "WorkWindows"},
+                    sonarqube_mcp_token="fixture",
+                    mcp={
+                        "common": "https://example.org",
+                        "obsv": "https://example.org",
+                    },
+                )
+            (src / f"private-{profile}.yaml.age").write_text(
+                json.dumps({profile: private})
+            )
+        for platform, profile in [
+            ("arch", "personal"),
+            ("wsl", "personal"),
+            ("wsl", "work"),
+            ("windows", "personal"),
+            ("windows", "work"),
+        ]:
+            check(tmp, platform, profile)
         check_scoop(tmp / "scoop-test")
+        check_server(tmp / "server-test")
 
 
 if __name__ == "__main__":

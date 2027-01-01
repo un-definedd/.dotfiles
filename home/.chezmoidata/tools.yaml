@@ -1,44 +1,71 @@
-# Keys are executable names. Omit package when it matches the mise package.
-# The common baseline applies to mise-managed Linux machines. Windows uses Scoop.
-# Version policy: `latest` by default, the major version for runtimes that projects
-# build on, and an exact version only for a known breakage, with the reason beside it.
+# mise tools. Every group that applies to a machine is merged, later groups winning.
+# Use `latest`, a major version for runtimes, or an exact version for a known breakage.
 tools:
   shared:
-    gh: {version: latest}
-  personal:
-    shared:
-      claude: {version: latest}
-      codex: {version: latest}
-      agy: {package: antigravity-cli, version: latest}
-      agent-browser: {version: latest}
-    server:
-      # Each command of a package needs its own entry. Commands of one package share its version.
-      bun: &bun {package: bun, version: "1"}
-      bunx: *bun
-      node: &node {package: node, version: "26"}
-      npm: *node
-      npx: *node
-      pnpm: {version: "12"}
-      go: &go {package: go, version: "1"}
-      gofmt: *go
-      gopls: {package: "go:golang.org/x/tools/gopls", version: latest}
-      uv: &uv {package: uv, version: latest}
-      uvx: *uv
-      nvim: {package: neovim, version: latest}
-      delta: {version: latest}
-      lazygit: {version: latest}
-      just: {version: latest}
-      tokei: {package: "conda:tokei", version: latest} # Upstream has no Linux builds, and this needs no Rust.
-      cloc: {version: latest}
-      yt-dlp: {version: latest}
-      ccusage: {package: "npm:ccusage", version: latest}
+    gh: latest
+
+  personal: # Arch and personal-server
+    agent-browser: latest
+    antigravity-cli: latest
+    claude: latest
+    codex: latest
+
+  server:
+    bun: "1"
+    chezmoi: latest
+    cloc: latest
+    conda:tokei: latest # Upstream has no Linux builds, and this needs no Rust.
+    delta: latest
+    go: "1"
+    go:golang.org/x/tools/gopls: latest
+    just: latest
+    lazygit: latest
+    neovim: latest
+    node: "26"
+    npm:ccusage: latest
+    nushell: latest
+    pnpm: "12"
+    uv: latest
+    yt-dlp: latest
+
+  workstation: # Arch and WSL
+    aqua:gokcehan/lf: latest
+    aqua:joshmedeski/sesh: latest
+    bat: latest
+    bun: latest
+    delta: latest
+    difftastic: latest
+    eza: latest
+    fastfetch: latest
+    fd: latest
+    go: latest
+    java: temurin-25
+    lazydocker: latest
+    lazygit: latest
+    neovim: latest
+    node: "26"
+    npm:@earendil-works/pi-coding-agent: latest
+    python: "3.14"
+    tree-sitter: latest
+    uv: latest
+    zoxide: latest
+
+  arch:
+    github:ameshkov/dnslookup: latest
+    gofumpt: latest
+    mkcert: latest
+    pnpm: latest
+    rclone: latest
+    sqlc: latest
+    zig: latest
+
+  wsl:
+    bat: "0.26.1" # Newer builds need a newer glibc than WSL has.
+    fzf: latest
+    npm:agent-browser: latest
+    ripgrep: latest
+
   work:
-    shared: {}
-    windows: {} # Native packages live in packages.yaml.
-    wsl:
-      copilot: {version: latest}
-      cf: {version: latest}
-      java: {version: [temurin-11, temurin-17, temurin-21, temurin-25]}
-      bat: {version: "0.26.1"} # Newer builds need a newer glibc than WSL has.
-      rg: {package: ripgrep, version: latest}
-      fzf: {version: latest}
+    cf: latest
+    copilot: latest
+    java: [temurin-11, temurin-17, temurin-21, temurin-25]

@@ -1,56 +1,18 @@
-{{- $tools := deepCopy .tools.shared -}}
-{{- $personalDesktop := and (eq .context "personal") (includeTemplate "is-arch" .) -}}
-{{- $workWSL := and (eq .context "work") .wsl -}}
-{{- if $personalDesktop -}}
-  {{- $_ := mergeOverwrite $tools .tools.personal.shared -}}
-{{- else if eq .context "work" -}}
-  {{- $_ := mergeOverwrite $tools .tools.work.shared -}}
-  {{- if .wsl }}{{ $_ := mergeOverwrite $tools .tools.work.wsl }}{{ end -}}
+{{- $groups := list "shared" "workstation" "personal" "arch" -}}
+{{- if eq .profile "personal-server" -}}
+{{-   $groups = list "shared" "personal" "server" -}}
+{{- else if .wsl -}}
+{{-   $groups = list "shared" "workstation" "wsl" -}}
+{{-   if eq .profile "work" }}{{ $groups = append $groups "work" }}{{ end -}}
 {{- end -}}
+{{- $tools := dict -}}
+{{- range $groups }}{{ $tools = merge (deepCopy (index $.tools .)) $tools }}{{ end -}}
+# Generated from .chezmoidata/tools.yaml.
 [tools]
-# Linux workstation defaults. Headless machines consume the catalog directly.
-node = "26"
-bun = "latest"
-uv = "latest"
-python = "3.14"
-go = "latest"
-fd = "latest"
-zoxide = "latest"
-eza = "latest"
-"aqua:gokcehan/lf" = "latest"
-lazygit = "latest"
-delta = "latest"
-difftastic = "latest"
-neovim = "latest"
-tree-sitter = "latest"
-"aqua:joshmedeski/sesh" = "latest"
-fastfetch = "latest"
-lazydocker = "latest"
-"npm:@earendil-works/pi-coding-agent" = "latest"
-{{- if not $workWSL }}
-java = "temurin-25"
-bat = {{ if .wsl }}"0.26.1"{{ else }}"latest"{{ end }}
-{{- end }}
-{{- if not $personalDesktop }}
-"npm:agent-browser" = "latest"
-{{- end }}
-{{- if includeTemplate "is-arch" . }}
-zig = "latest"
-gofumpt = "latest"
-sqlc = "latest"
-pnpm = "latest"
-mkcert = "latest"
-rclone = "latest"
-"github:ameshkov/dnslookup" = "latest"
-{{- else if and .wsl (not $workWSL) }}
-# Preserve existing personal WSL installs.
-ripgrep = "latest"
-fzf = "latest"
+{{- range $name, $version := $tools }}
+{{ $name | quote }} = {{ $version | toJson }}
 {{- end }}
 
-{{ range $name, $spec := $tools -}}
-{{ get $spec "package" | default $name | quote }} = {{ if get $spec "options" }}{ version = {{ $spec.version | toJson }}{{ range $key, $value := $spec.options }}, {{ $key }} = {{ $value | toJson }}{{ end }} }{{ else }}{{ $spec.version | toJson }}{{ end }}
-{{ end }}
 [settings]
 npm.package_manager = "bun"
 minimum_release_age = "0s"

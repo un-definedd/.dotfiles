@@ -1,5 +1,5 @@
 {{- range .wallust -}}
-{{- if and (eq .name "dbeaver") (eq .context $.context) -}}
+{{- if and (eq .name "dbeaver") (eq .profile $.profile) -}}
 {{- $bundle := dir (dir .windows) | replace "\\" "/" -}}
 {{- $parts := splitList "_" (base $bundle) -}}
 {{- $id := first $parts -}}

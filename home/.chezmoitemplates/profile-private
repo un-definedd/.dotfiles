@@ -1,4 +1,4 @@
-{{- if not (has .context (list "personal" "work")) }}{{ fail "Invalid machine context" }}{{ end -}}
-{{- $data := include (printf "private-%s.yaml.age" .context) | decrypt | fromYaml -}}
-{{- if or (ne (len $data) 1) (not (hasKey $data .context)) }}{{ fail "Private data does not match this profile" }}{{ end -}}
+{{- if not (has .profile (list "personal" "work")) }}{{ fail "This profile has no private data" }}{{ end -}}
+{{- $data := include (printf "private-%s.yaml.age" .profile) | decrypt | fromYaml -}}
+{{- if or (ne (len $data) 1) (not (hasKey $data .profile)) }}{{ fail "Private data does not match this profile" }}{{ end -}}
 {{- $data | toJson -}}

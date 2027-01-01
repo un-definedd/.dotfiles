@@ -1,7 +1,6 @@
-{{ if eq .chezmoi.os "windows" -}}
 $ErrorActionPreference = 'Stop'
 
-{{ if eq .context "personal" -}}
+{{ if eq .profile "personal" -}}
 $scoop = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
 $kanata = Join-Path $scoop 'apps\kanata\current\kanata_windows_gui_winIOv2_x64.exe'
 $config = Join-Path $HOME '.config\kanata\kanata.kbd'
@@ -9,7 +8,7 @@ New-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Na
     -Value "`"$kanata`" --cfg `"$config`"" | Out-Null
 
 {{ end -}}
-{{ if eq .context "work" -}}
+{{ if eq .profile "work" -}}
 {{- $private := includeTemplate "profile-private" . | fromJson }}
 $screenshots = {{ dig "work" "windows" "screenshots_dir" (joinPath .chezmoi.homeDir "Pictures" "Screenshots") $private | squote }}
 New-Item -ItemType Directory -Force -Path $screenshots | Out-Null
@@ -41,4 +40,3 @@ if (Test-Path $winPicker) {
 } else {
     Write-Warning "win-picker not installed at $winPicker; no autostart shortcut"
 }
-{{ end -}}

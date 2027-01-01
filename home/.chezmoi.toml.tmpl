@@ -1,27 +1,27 @@
-{{- $context := promptChoiceOnce . "context" "Machine context" (list "work" "personal") -}}
+{{- $profile := promptChoiceOnce . "profile" "Profile" (list "personal" "work" "personal-server") -}}
+{{- $server := eq $profile "personal-server" -}}
 {{- $wsl := false -}}
 {{- if eq .chezmoi.os "linux" -}}
-{{-   if .chezmoi.kernel.osrelease | lower | contains "microsoft" -}}
-{{-     $wsl = true -}}
-{{-   end -}}
+{{-   $wsl = .chezmoi.kernel.osrelease | lower | contains "microsoft" -}}
 {{- end -}}
-
 sourceDir = {{ joinPath .chezmoi.homeDir ".dotfiles" | quote }}
+{{- if not $server }}
 encryption = "age"
+
+[age]
+    identity = {{ joinPath .chezmoi.homeDir ".config" "chezmoi" (printf "key-%s.txt" $profile) | quote }}
+    recipient = {{ include (printf ".age-recipients/%s.txt" $profile) | trim | quote }}
 
 [diff]
     pager = "delta"
     exclude = ["always"]
+{{- end }}
 
 [status]
     exclude = ["always"]
 
-[age]
-    identity = {{ joinPath .chezmoi.homeDir ".config" "chezmoi" (printf "key-%s.txt" $context) | quote }}
-    recipient = {{ include (printf ".age-recipients/%s.txt" $context) | trim | quote }}
-
 [data]
-    context = {{ $context | quote }}
+    profile = {{ $profile | quote }}
     wsl = {{ $wsl }}
 
 [interpreters.nu]

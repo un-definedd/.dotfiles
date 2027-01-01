@@ -1,6 +1,6 @@
 {{- $java11 := "" -}}
 {{- $java17 := "" -}}
-{{- if and .wsl (eq .context "work") -}}
+{{- if and .wsl (eq .profile "work") -}}
 {{-   $java11 = joinPath .chezmoi.homeDir ".local/share/mise/installs/java/temurin-11" -}}
 {{-   $java17 = joinPath .chezmoi.homeDir ".local/share/mise/installs/java/temurin-17" -}}
 {{- end -}}

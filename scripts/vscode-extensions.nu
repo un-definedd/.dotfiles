@@ -13,7 +13,7 @@ def main [--save, --prune] {
   }
   let platform = if $machine.wsl or $nu.os-info.name == "windows" { "windows" } else { "arch" }
   let shared = if $platform == "windows" { $lists.common | append $lists.windows } else { $lists.common }
-  let profile = [vscode extensions profiles $platform $machine.context] | into cell-path
+  let profile = [vscode extensions profiles $platform $machine.profile] | into cell-path
   let wanted = $shared | append ($data | get $profile)
   let installed = ^code --list-extensions | lines | str lowercase
 

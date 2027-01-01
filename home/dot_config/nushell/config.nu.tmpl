@@ -123,7 +123,7 @@ def git-id [--reset] {
   let name = ^git config --get user.name | complete | get stdout | str trim
   let email = ^git config --show-scope --get user.email | complete | get stdout | str trim | split row "\t"
   let address = $email | get 1? | default ""
-  let profile = if $address == {{ (index $private .context).git.email | toJson }} { {{ .context | toJson }} } else { "unknown" }
+  let profile = if $address == {{ (index $private .profile).git.email | toJson }} { {{ .profile | toJson }} } else { "unknown" }
   {profile: $profile, name: $name, email: $address, from: ($email | get 0? | default "unset")}
 }
 

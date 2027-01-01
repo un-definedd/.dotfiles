@@ -1,10 +1,9 @@
-{{- $provision := (includeTemplate "personal-arch" . | fromJson).provision -}}
 {{- $os := ternary "windows" "linux" (eq .chezmoi.os "windows") }}
 {{- $names := list }}
 {{- range $out := .wallust }}
-{{-   if and (eq $out.name "sddm") (not $provision.sddm) }}{{ continue }}{{ end }}
-{{-   $native := and (index $out $os) (eq (index $out "context" | default $.context) $.context) }}
-{{-   $forWsl := and (eq $os "windows") (eq $.context "work") (index $out "wsl") }}
+{{-   if and (eq $out.name "sddm") (not $.provision.sddm) }}{{ continue }}{{ end }}
+{{-   $native := and (index $out $os) (eq (index $out "profile" | default $.profile) $.profile) }}
+{{-   $forWsl := and (eq $os "windows") (eq $.profile "work") (index $out "wsl") }}
 {{-   if or $native $forWsl }}
 {{-     $names = append $names $out.template }}
 {{-   end }}

@@ -1,4 +1,3 @@
-{{ if eq .chezmoi.os "linux" -}}
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
@@ -7,4 +6,3 @@ grep -Fxq "$nu" /etc/shells || echo "$nu" | sudo tee -a /etc/shells >/dev/null
 if [ "$(getent passwd "$USER" | cut -d: -f7)" != "$nu" ]; then
     sudo chsh -s "$nu" "$USER"
 fi
-{{ end -}}

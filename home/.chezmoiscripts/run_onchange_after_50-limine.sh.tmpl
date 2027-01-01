@@ -1,5 +1,3 @@
-{{- $provision := (includeTemplate "personal-arch" . | fromJson).provision -}}
-{{ if and (includeTemplate "is-arch" .) $provision.limineTargets -}}
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
@@ -13,6 +11,5 @@ Target = limine
 [Action]
 Description = Deploying Limine after upgrade...
 When = PostTransaction
-Exec = /usr/bin/sh -ec 'for target do cp /usr/share/limine/BOOTX64.EFI "$target"; done' sh{{ range $provision.limineTargets }} {{ . | quote }}{{ end }}
+Exec = /usr/bin/sh -ec 'for target do cp /usr/share/limine/BOOTX64.EFI "$target"; done' sh{{ range $.provision.limineTargets }} {{ . | quote }}{{ end }}
 HOOK
-{{ end -}}

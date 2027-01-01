@@ -1,7 +1,13 @@
 # T3 Nightly. Windows owns the desktop and WSL owns the server in work mode.
 t3:
-  server:
+  workstation:
     defaultTheme: wallust
+  headless:
+    providerInstances:
+      antigravity:
+        driver: antigravity
+        enabled: true
+  server:
     defaultThreadEnvMode: worktree
     idleCompaction: onReturn
     snoozeLimitedThreads: true

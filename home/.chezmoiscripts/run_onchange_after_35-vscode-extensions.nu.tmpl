@@ -1,4 +1,3 @@
-{{ if or (eq .chezmoi.os "windows") (includeTemplate "is-arch" .) -}}
 #!/usr/bin/env nu
 
 let wanted = [
@@ -7,7 +6,7 @@ let wanted = [
 {{-   $exts = concat $exts .vscode.extensions.windows -}}
 {{- end -}}
 {{- $host := ternary "windows" "arch" (eq .chezmoi.os "windows") -}}
-{{- range concat $exts (index .vscode.extensions.profiles $host .context) }}
+{{- range concat $exts (index .vscode.extensions.profiles $host .profile) }}
   {{ . | quote }}
 {{- end }}
 ]
@@ -19,4 +18,3 @@ if ($missing | is-not-empty) {
   let args = $missing | each {|ext| ["--install-extension" $ext] } | flatten
   ^code ...$args
 }
-{{ end -}}

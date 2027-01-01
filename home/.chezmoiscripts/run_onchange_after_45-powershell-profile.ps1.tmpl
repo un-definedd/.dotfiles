@@ -1,4 +1,3 @@
-{{ if eq .chezmoi.os "windows" -}}
 $ErrorActionPreference = 'Stop'
 
 $scoop = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
@@ -14,4 +13,3 @@ if ((Test-Path -LiteralPath $target) -and "$(Get-Content -LiteralPath $target -R
 
 New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
 Set-Content -LiteralPath $target -Value $stub
-{{ end -}}

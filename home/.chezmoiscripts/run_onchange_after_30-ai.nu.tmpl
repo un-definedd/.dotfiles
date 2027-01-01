@@ -5,5 +5,5 @@ path add ($nu.home-dir | path join ".local" "share" "mise" "shims")
 path add ($nu.home-dir | path join ".local" "bin")
 {{- end }}
 
-# pi_packages_sha256: {{ (mergeOverwrite (deepCopy .pi.common) (deepCopy (index .pi .context))).packages | toJson | sha256sum }}
+# pi_packages_sha256: {{ (mergeOverwrite (deepCopy .pi.common) (deepCopy (index .pi .profile))).packages | toJson | sha256sum }}
 ^pi update --extensions

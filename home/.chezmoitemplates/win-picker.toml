@@ -66,7 +66,7 @@ row.icon = {{ "{{.path}}" | quote }}
 row.badge = {{ "{{if .current}}current{{end}}" | quote }}
 row.current = {{ "{{if .current}}yes{{end}}" | quote }}
 row.run = ["nu", "--no-config-file", '%USERPROFILE%\.local\bin\set_wall.nu', {{ "{{.path}}" | quote }}]
-{{- if eq .context "work" }}
+{{- if eq .profile "work" }}
 {{-   $private := includeTemplate "profile-private" . | fromJson }}
 
 {{- /* A source per GitHub org, with the prefix it has in private-work.yaml.age
