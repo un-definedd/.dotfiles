@@ -6,6 +6,7 @@ agents:
     awaySummaryEnabled: false
     autoMemoryEnabled: false
     syncClaudeAiSkills: false
+    attribution: {commit: "", pr: ""} # no Claude line in commits and pull requests
     cleanupPeriodDays: 185
     modelSettings:
       claude-opus-5-5:
